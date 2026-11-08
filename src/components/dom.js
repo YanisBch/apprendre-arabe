@@ -40,6 +40,16 @@ export function append(element, ...children) {
 }
 
 /**
+ * Remplace tout le contenu d'un élément (mêmes règles que `append`).
+ * @param {HTMLElement} element
+ * @param {...any} children
+ */
+export function replace(element, ...children) {
+  element.replaceChildren();
+  appendChildren(element, children);
+}
+
+/**
  * @param {HTMLElement} element
  * @param {Array<any>} children
  */

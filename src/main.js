@@ -8,30 +8,62 @@ import './styles/main.css';
 
 import { arabic, h } from './components/dom.js';
 import { startRouter } from './router.js';
+import { alphabetHubView } from './views/alphabetHub.js';
 import { dashboardView } from './views/dashboard.js';
 import { discoveryStartView, discoveryView } from './views/discovery.js';
+import { harakaDiscoveryStartView, harakaDiscoveryView } from './views/harakat/discovery.js';
+import { harakatHubView } from './views/harakat/hub.js';
+import { harakaRecognitionView } from './views/harakat/recognition.js';
 import { matchingView } from './views/matching.js';
+import { dictationView } from './views/reading/dictation.js';
+import { guidedReadingView } from './views/reading/guided.js';
+import { readingHubView } from './views/reading/hub.js';
 import { recognitionView } from './views/recognition.js';
 
-/** @type {import('./router.js').Route[]} */
+/**
+ * Routes de l'application. `nav` indique l'onglet de la barre du bas à mettre en évidence.
+ * Les routes de la v1 (alphabet) sont inchangées.
+ * @type {import('./router.js').Route[]}
+ */
 const routes = [
   { pattern: '/', view: dashboardView, title: 'Accueil', nav: 'home' },
-  { pattern: '/decouverte', view: discoveryStartView, title: 'Découverte', nav: 'discovery' },
-  { pattern: '/decouverte/:id', view: discoveryView, title: 'Découverte', nav: 'discovery' },
+  // Module Alphabet (v1)
+  { pattern: '/alphabet', view: alphabetHubView, title: 'Alphabet', nav: 'alphabet' },
+  { pattern: '/decouverte', view: discoveryStartView, title: 'Découverte', nav: 'alphabet' },
+  { pattern: '/decouverte/:id', view: discoveryView, title: 'Découverte', nav: 'alphabet' },
+  { pattern: '/reconnaissance', view: recognitionView, title: 'Reconnaissance', nav: 'alphabet' },
+  { pattern: '/association', view: matchingView, title: 'Association', nav: 'alphabet' },
+  // Module Harakāt (v2)
+  { pattern: '/harakat', view: harakatHubView, title: 'Harakāt', nav: 'harakat' },
   {
-    pattern: '/reconnaissance',
-    view: recognitionView,
-    title: 'Reconnaissance',
-    nav: 'recognition',
+    pattern: '/harakat/decouverte',
+    view: harakaDiscoveryStartView,
+    title: 'Découverte des harakāt',
+    nav: 'harakat',
   },
-  { pattern: '/association', view: matchingView, title: 'Association', nav: 'matching' },
+  {
+    pattern: '/harakat/decouverte/:id',
+    view: harakaDiscoveryView,
+    title: 'Découverte des harakāt',
+    nav: 'harakat',
+  },
+  {
+    pattern: '/harakat/reconnaissance',
+    view: harakaRecognitionView,
+    title: 'Reconnaissance des harakāt',
+    nav: 'harakat',
+  },
+  // Module Lecture (v2)
+  { pattern: '/lecture', view: readingHubView, title: 'Lecture', nav: 'reading' },
+  { pattern: '/lecture/guidee', view: guidedReadingView, title: 'Lecture guidée', nav: 'reading' },
+  { pattern: '/lecture/dictee', view: dictationView, title: 'Dictée visuelle', nav: 'reading' },
 ];
 
 const NAV_ITEMS = [
   { id: 'home', href: '#/', icon: '⌂', label: 'Accueil' },
-  { id: 'discovery', href: '#/decouverte', icon: 'ب', label: 'Découvrir', arabicIcon: true },
-  { id: 'recognition', href: '#/reconnaissance', icon: '◎', label: 'Reconnaître' },
-  { id: 'matching', href: '#/association', icon: '⇄', label: 'Associer' },
+  { id: 'alphabet', href: '#/alphabet', icon: 'ب', label: 'Alphabet', arabicIcon: true },
+  { id: 'harakat', href: '#/harakat', icon: 'بَ', label: 'Harakāt', arabicIcon: true },
+  { id: 'reading', href: '#/lecture', icon: 'كَتَبَ', label: 'Lecture', arabicIcon: true },
 ];
 
 const main = h('main', { id: 'main' });

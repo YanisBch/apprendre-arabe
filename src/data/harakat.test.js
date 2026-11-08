@@ -7,7 +7,8 @@ import { applyHaraka } from '../core/harakat.js';
 const { harakat } = data;
 const letters = new Map(alphabet.letters.map((l) => [l.id, l]));
 const CATEGORIES = ['short', 'sukun', 'shadda', 'tanwin', 'long'];
-const TATWEEL = 'ـ';
+// Les signes seuls sont affichés sur un cercle pointillé (◌), bien géré par la police Amiri.
+const DOTTED_CIRCLE = '\u25CC';
 const isNfc = (s) => s === s.normalize('NFC');
 
 describe('harakat.json', () => {
@@ -36,7 +37,7 @@ describe('harakat.json', () => {
     expect(CATEGORIES).toContain(h.category);
     expect(h.name.ar).toMatch(/^[؀-ۿ ]+$/);
     expect(h.name.fr).toBeTruthy();
-    expect(h.symbol.startsWith(TATWEEL)).toBe(true);
+    expect(h.symbol.startsWith(DOTTED_CIRCLE)).toBe(true);
     expect(h.position).toBeTruthy();
     expect(h.sound.length).toBeGreaterThan(10);
     expect(h.soundLabel).toBeTruthy();

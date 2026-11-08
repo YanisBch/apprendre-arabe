@@ -1,4 +1,4 @@
-// Bouton « Écouter » pour la prononciation d'une lettre.
+// Bouton « Écouter » pour la prononciation d'une lettre, d'un signe, d'un mot ou d'un verset.
 // Les fichiers audio ne sont pas encore fournis (voir docs/audio.md) :
 // le bouton reste désactivé tant que le fichier n'existe pas.
 
@@ -22,7 +22,7 @@ async function audioExists(url) {
 }
 
 /**
- * @param {import('../content/alphabet.js').Letter} letter
+ * @param {{ audio: string }} letter - tout élément de contenu ayant un champ `audio`
  * @returns {HTMLButtonElement}
  */
 export function audioButton(letter) {

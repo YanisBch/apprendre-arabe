@@ -569,3 +569,194 @@ main {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   v2 : harakāt et lecture
+   ========================================================================== */
+
+/* Texte vocalisé : interligne très généreux pour que les signes au-dessus et
+   au-dessous des lettres ne soient jamais coupés ni chevauchés. */
+.vocalized {
+  line-height: 2.4;
+  padding: 0.25rem 0;
+}
+
+.vocalized-inline {
+  font-size: 1.4rem;
+}
+
+.question-letter.vocalized {
+  font-size: 6rem;
+  line-height: 2;
+}
+
+.center {
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--learning-bg);
+  color: var(--learning);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Indicateurs de maîtrise (tableau de bord, pages de module). */
+.meter + .meter {
+  margin-top: 0.25rem;
+}
+
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.meter-value {
+  color: var(--primary);
+}
+
+.meter .progress-bar {
+  margin: 0.4rem 0;
+}
+
+.meter-detail {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Pages de module. */
+.hub-entry p {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+}
+
+.sign-grid .letter-tile {
+  font-size: 1.7rem;
+}
+
+.sign-grid .letter-tile .ar {
+  line-height: 1.6;
+}
+
+.level-title {
+  font-size: 0.95rem;
+  margin-top: 0.75rem;
+}
+
+.word-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  list-style: none;
+  direction: rtl;
+}
+
+.word-chip {
+  padding: 0 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 1.5rem;
+}
+
+.word-chip .ar {
+  line-height: 2;
+}
+
+.word-chip[data-status='learning'] {
+  border-color: var(--learning);
+  background: var(--learning-bg);
+}
+
+.word-chip[data-status='mastered'] {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+/* Fiche d'un signe. */
+.example {
+  text-align: center;
+}
+
+.example-text {
+  display: block;
+  font-size: 4.5rem;
+}
+
+/* Lecture guidée : le mot, la lettre courante mise en évidence. */
+.word-display {
+  text-align: center;
+  font-size: 4.25rem;
+  margin: 0;
+}
+
+.word-display .segment.is-current {
+  color: var(--primary);
+}
+
+.word-display .segment.is-upcoming {
+  color: var(--muted);
+}
+
+.step-card {
+  text-align: center;
+}
+
+.segment-big {
+  font-size: 3.5rem;
+  margin: 0;
+}
+
+.reading {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.translation {
+  font-style: italic;
+}
+
+/* Dictée visuelle. */
+.answer-zone {
+  min-height: 7rem;
+  margin: 0;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+  font-size: 3.5rem;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: var(--gap);
+}
+
+.tile {
+  min-height: 5rem;
+  border-color: var(--border);
+  color: var(--text);
+  font-size: 2.6rem;
+  line-height: 2;
+  padding: 0;
+}
+
+.tile[data-result='correct'] {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.tile[data-result='wrong'] {
+  border-color: var(--error);
+  background: var(--error-bg);
+  color: var(--error);
+}

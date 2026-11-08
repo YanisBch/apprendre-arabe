@@ -42,7 +42,7 @@ export function getNeighbors(id) {
 
 /**
  * Chemin complet d'un fichier audio, compatible avec un déploiement en sous-dossier.
- * @param {Letter} letter
+ * @param {{ audio: string }} letter - tout élément de contenu ayant un champ `audio`
  */
 export function audioUrl(letter) {
   return `${import.meta.env.BASE_URL}${letter.audio}`;

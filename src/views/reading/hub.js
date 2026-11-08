@@ -1,0 +1,83 @@
+// Page du module Lecture : indicateur des mots, exercices et liste des mots.
+
+import { words, wordIds } from '../../content/words.js';
+import { arabic, h } from '../../components/dom.js';
+import { computeCollectionStats, getStates, letterStatus } from '../../core/progress.js';
+import { MIN_WORDS_FOR_DICTATION, canDictate, canReadWords } from '../../core/unlocks.js';
+import { getProgress } from '../../store.js';
+import { renderHub } from '../hub.js';
+
+const STATUS_LABELS = { new: 'pas encore lu', learning: 'en cours', mastered: 'maîtrisé' };
+const LEVEL_TITLES = { 1: 'Niveau 1 · 2 à 3 lettres', 2: 'Niveau 2 · 4 à 5 lettres' };
+
+/** @type {import('../../router.js').View} */
+export function readingHubView(container) {
+  const progress = getProgress();
+  const states = getStates(progress, 'words');
+  const readingLocked = canReadWords(progress)
+    ? null
+    : 'Découvrez d’abord la fatḥa, la ḍamma, la kasra et le sukūn (module Harakāt).';
+
+  renderHub(container, {
+    title: 'Lecture',
+    intro: 'Lire des mots vocalisés, lettre par lettre puis en entier.',
+    meterLabel: 'Mots',
+    stats: computeCollectionStats(progress, 'words', wordIds, Date.now()),
+    entries: [
+      {
+        href: '#/lecture/guidee',
+        label: 'Lecture guidée',
+        description: 'Découvrir de nouveaux mots lettre par lettre, et réviser ceux déjà lus.',
+        lockedReason: readingLocked,
+      },
+      {
+        href: '#/lecture/dictee',
+        label: 'Dictée visuelle',
+        description: 'Reconstituer un mot à partir de ses lettres vocalisées.',
+        lockedReason:
+          readingLocked ??
+          (canDictate(progress)
+            ? null
+            : `Lisez au moins ${MIN_WORDS_FOR_DICTATION} mots en lecture guidée pour débloquer la dictée.`),
+      },
+      {
+        href: '#/lecture/fatiha',
+        label: 'Al-Fātiḥa',
+        description: 'Lecture guidée des premiers versets (texte en cours de validation).',
+      },
+    ],
+    extra: h(
+      'section',
+      { class: 'card', 'aria-labelledby': 'words-title' },
+      h('h2', { id: 'words-title' }, 'Les mots'),
+      [1, 2].map((level) => [
+        h('h3', { class: 'muted level-title' }, LEVEL_TITLES[level]),
+        h(
+          'ul',
+          { class: 'word-list' },
+          words
+            .filter((w) => w.level === level)
+            .map((word) => {
+              const status = letterStatus(states[word.id]);
+              return h(
+                'li',
+                {
+                  class: 'word-chip',
+                  dataset: { status },
+                  'aria-label': `${word.transliteration}, ${STATUS_LABELS[status]}`,
+                },
+                arabic('span', word.text, { 'aria-hidden': 'true' }),
+              );
+            }),
+        ),
+      ]),
+      h(
+        'ul',
+        { class: 'legend' },
+        h('li', { class: 'new' }, 'Pas encore lu'),
+        h('li', { class: 'learning' }, 'En cours'),
+        h('li', { class: 'mastered' }, 'Maîtrisé'),
+      ),
+    ),
+  });
+}

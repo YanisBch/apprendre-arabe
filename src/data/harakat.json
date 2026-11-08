@@ -9,7 +9,7 @@
         "ar": "فَتْحَة",
         "fr": "fatḥa"
       },
-      "symbol": "ـَ",
+      "symbol": "◌َ",
       "position": "petit trait au-dessus de la lettre",
       "sound": "« a » bref, comme dans « patte ».",
       "soundLabel": "a",
@@ -33,7 +33,7 @@
         "ar": "ضَمَّة",
         "fr": "ḍamma"
       },
-      "symbol": "ـُ",
+      "symbol": "◌ُ",
       "position": "petit wāw (و) au-dessus de la lettre",
       "sound": "« ou » bref, comme dans « coup » prononcé rapidement.",
       "soundLabel": "u",
@@ -57,7 +57,7 @@
         "ar": "كَسْرَة",
         "fr": "kasra"
       },
-      "symbol": "ـِ",
+      "symbol": "◌ِ",
       "position": "petit trait sous la lettre",
       "sound": "« i » bref, comme dans « lit ».",
       "soundLabel": "i",
@@ -81,7 +81,7 @@
         "ar": "سُكُون",
         "fr": "sukūn"
       },
-      "symbol": "ـْ",
+      "symbol": "◌ْ",
       "position": "petit cercle au-dessus de la lettre",
       "sound": "Absence de voyelle : la lettre se prononce seule, sans voyelle après elle.",
       "soundLabel": "aucune voyelle",
@@ -106,7 +106,7 @@
         "ar": "شَدَّة",
         "fr": "šadda"
       },
-      "symbol": "ـّ",
+      "symbol": "◌ّ",
       "position": "petit signe en forme de « w » au-dessus de la lettre",
       "sound": "La consonne est doublée : on la prononce deux fois, en appuyant (bba).",
       "soundLabel": "consonne doublée",
@@ -131,7 +131,7 @@
         "ar": "فَتْحَتَان",
         "fr": "fatḥatān"
       },
-      "symbol": "ـً",
+      "symbol": "◌ً",
       "position": "deux petits traits au-dessus de la lettre",
       "sound": "« a » bref suivi d’un « n » bien prononcé (an), et non le son nasal du français « an ».",
       "soundLabel": "an",
@@ -156,7 +156,7 @@
         "ar": "ضَمَّتَان",
         "fr": "ḍammatān"
       },
-      "symbol": "ـٌ",
+      "symbol": "◌ٌ",
       "position": "deux ḍamma au-dessus de la lettre (souvent un ḍamma avec une petite boucle)",
       "sound": "« ou » bref suivi d’un « n » (oun).",
       "soundLabel": "un",
@@ -181,7 +181,7 @@
         "ar": "كَسْرَتَان",
         "fr": "kasratān"
       },
-      "symbol": "ـٍ",
+      "symbol": "◌ٍ",
       "position": "deux petits traits sous la lettre",
       "sound": "« i » bref suivi d’un « n » (in), comme « inne ».",
       "soundLabel": "in",
@@ -206,7 +206,7 @@
         "ar": "أَلِف مَدّ",
         "fr": "alif de prolongation (ā)"
       },
-      "symbol": "ـَا",
+      "symbol": "◌َا",
       "position": "fatḥa sur la lettre, puis un alif",
       "sound": "« a » long : on tient le son environ deux fois plus longtemps.",
       "soundLabel": "ā",
@@ -230,7 +230,7 @@
         "ar": "وَاو مَدّ",
         "fr": "wāw de prolongation (ū)"
       },
-      "symbol": "ـُو",
+      "symbol": "◌ُو",
       "position": "ḍamma sur la lettre, puis un wāw",
       "sound": "« ou » long : on tient le son environ deux fois plus longtemps.",
       "soundLabel": "ū",
@@ -254,7 +254,7 @@
         "ar": "يَاء مَدّ",
         "fr": "yā' de prolongation (ī)"
       },
-      "symbol": "ـِي",
+      "symbol": "◌ِي",
       "position": "kasra sur la lettre, puis un yā'",
       "sound": "« i » long : on tient le son environ deux fois plus longtemps.",
       "soundLabel": "ī",

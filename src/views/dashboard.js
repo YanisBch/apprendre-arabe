@@ -1,11 +1,16 @@
 // Écran d'accueil : pourcentage de l'alphabet maîtrisé, grille des lettres,
-// accès aux trois modes d'exercice.
+// accès aux trois modes d'exercice (v1), et indicateurs séparés pour les
+// harakāt et les mots (v2).
 
 import { letterIds, letters } from '../content/alphabet.js';
+import { harakaIds } from '../content/harakat.js';
+import { wordIds } from '../content/words.js';
 import { append, arabic, h } from '../components/dom.js';
+import { masteryMeter } from '../components/masteryMeter.js';
 import {
   MIN_LETTERS_FOR_EXERCISES,
   canPractice,
+  computeCollectionStats,
   computeStats,
   letterStatus,
 } from '../core/progress.js';
@@ -93,6 +98,8 @@ export function dashboardView(container) {
       ),
     ),
 
+    readingCard(progress),
+
     h(
       'section',
       { class: 'card', 'aria-labelledby': 'letters-title' },
@@ -143,6 +150,27 @@ export function dashboardView(container) {
         },
       },
       'Réinitialiser ma progression',
+    ),
+  );
+}
+
+/**
+ * Carte des modules de la v2 : un indicateur pour les harakāt, un pour les mots.
+ * @param {import('../core/progress.js').Progress} progress
+ */
+function readingCard(progress) {
+  const now = Date.now();
+  return h(
+    'section',
+    { class: 'card stack', 'aria-labelledby': 'reading-title' },
+    h('h2', { id: 'reading-title' }, 'Harakāt et lecture'),
+    masteryMeter('Harakāt', computeCollectionStats(progress, 'harakat', harakaIds, now)),
+    masteryMeter('Mots', computeCollectionStats(progress, 'words', wordIds, now)),
+    h(
+      'div',
+      { class: 'row' },
+      h('a', { class: 'btn', href: '#/harakat' }, 'Harakāt'),
+      h('a', { class: 'btn', href: '#/lecture' }, 'Lecture'),
     ),
   );
 }
