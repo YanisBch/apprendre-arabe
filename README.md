@@ -69,6 +69,7 @@ src/
 ├── router.js              routeur par hash (#/decouverte/ba, #/lecture/guidee…)
 ├── sw.js                  service worker (mise en cache hors ligne)
 └── main.js                point d'entrée, routes et navigation
+tools/                     plugin Vite servant l'audio provisoire en développement seulement
 docs/                      décisions pédagogiques, fichiers audio
 public/                    icônes, futurs fichiers audio
 ```

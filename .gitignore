@@ -11,6 +11,7 @@ coverage/
 *.log
 
 # Audio provisoire, téléchargé pour un usage local uniquement (droits non accordés
-# pour la redistribution). Retirer cette règle quand des enregistrements sous
-# licence compatible seront ajoutés : voir docs/audio.md.
-public/audio/alphabet/*.mp3
+# pour la redistribution). Il est rangé hors de public/ pour ne jamais entrer dans
+# la version compilée, et n'est servi que par le serveur de développement
+# (voir tools/vite-plugin-local-audio.js et docs/audio.md).
+audio-local/

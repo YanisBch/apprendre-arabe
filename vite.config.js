@@ -2,6 +2,7 @@
 // de la PWA (manifeste et service worker) et de Vitest (tests).
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { localAudio } from './tools/vite-plugin-local-audio.js';
 
 const THEME_COLOR = '#0d6b5b';
 
@@ -10,6 +11,8 @@ export default defineConfig({
   // (ex. GitHub Pages) sans modifier la configuration.
   base: './',
   plugins: [
+    // Audio provisoire (usage local) : servi en développement seulement, jamais compilé.
+    localAudio(),
     VitePWA({
       // Service worker écrit à la main (src/sw.js), dans lequel le plugin injecte
       // la liste des fichiers à mettre en cache.

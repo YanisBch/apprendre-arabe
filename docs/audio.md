@@ -123,11 +123,24 @@ le README.
 ## Audio provisoire (usage local)
 
 Pour les tests, des enregistrements provenant de nospetitsmusulmans.com (« Imagier audio de
-l'alphabet arabe ») ont été convertis en MP3 dans `public/audio/alphabet/`, sur la machine du
-développeur uniquement. Le site indique « Copyright © 2007-2025 » sans licence de
-réutilisation : ces fichiers **ne doivent pas être publiés**. La règle
-`public/audio/alphabet/*.mp3` du `.gitignore` les tient hors du dépôt. Retirez-la quand des
-enregistrements sous licence compatible (ou avec un accord écrit) les remplaceront.
+l'alphabet arabe ») ont été convertis en MP3, sur la machine du développeur uniquement. Le
+site indique « Copyright © 2007-2025 » sans licence de réutilisation : ces fichiers **ne
+doivent pas être publiés**.
+
+Ils sont protégés de deux façons :
+
+- **hors de git** : ils sont rangés dans `audio-local/alphabet/`, dossier ignoré par git ;
+- **hors de la version compilée** : ce dossier est en dehors de `public/`, donc
+  `npm run build` ne le copie jamais dans `dist/`, et le service worker ne le met pas en cache.
+
+Seul le serveur de développement (`npm run dev`) les sert, grâce au plugin
+`tools/vite-plugin-local-audio.js`. Ce plugin répond aux requêtes `/audio/...` depuis
+`audio-local/` quand le fichier n'existe pas dans `public/`. Ces audios ne s'entendent donc pas
+avec `npm run preview` ni dans la version publiée : c'est voulu.
+
+**Quand des enregistrements sous licence compatible (ou avec un accord écrit) seront
+disponibles**, placez-les dans `public/audio/...` : ils seront alors commités, compilés et
+disponibles hors ligne. Ils sont prioritaires sur ceux d'`audio-local/`.
 
 ## Changer de format
 
