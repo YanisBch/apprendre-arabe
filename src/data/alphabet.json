@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "letters": [
+    {
+      "id": "alif",
+      "order": 1,
+      "char": "ا",
+      "name": {
+        "ar": "ألف",
+        "fr": "alif"
+      },
+      "forms": {
+        "isolated": "ا",
+        "initial": "ا",
+        "medial": "ـا",
+        "final": "ـا"
+      },
+      "connectsToNext": false,
+      "transliteration": "ā",
+      "pronunciation": "Lettre support, sans son propre : elle allonge le « a » (ā), comme un « a » tenu longtemps, ou porte la hamza (ʾ), un petit coup de glotte comme au début d’un « oh ! » prononcé avec insistance.",
+      "similarTo": ["lam"],
+      "audio": "audio/alphabet/01-alif.mp3"
+    },
+    {
+      "id": "ba",
+      "order": 2,
+      "char": "ب",
+      "name": {
+        "ar": "باء",
+        "fr": "bā'"
+      },
+      "forms": {
+        "isolated": "ب",
+        "initial": "بـ",
+        "medial": "ـبـ",
+        "final": "ـب"
+      },
+      "connectsToNext": true,
+      "transliteration": "b",
+      "pronunciation": "Comme le « b » de « bateau ».",
+      "similarTo": ["ta", "tha", "nun", "ya"],
+      "audio": "audio/alphabet/02-ba.mp3"
+    },
+    {
+      "id": "ta",
+      "order": 3,
+      "char": "ت",
+      "name": {
+        "ar": "تاء",
+        "fr": "tā'"
+      },
+      "forms": {
+        "isolated": "ت",
+        "initial": "تـ",
+        "medial": "ـتـ",
+        "final": "ـت"
+      },
+      "connectsToNext": true,
+      "transliteration": "t",
+      "pronunciation": "Comme le « t » de « table ».",
+      "similarTo": ["ba", "tha", "nun"],
+      "audio": "audio/alphabet/03-ta.mp3"
+    },
+    {
+      "id": "tha",
+      "order": 4,
+      "char": "ث",
+      "name": {
+        "ar": "ثاء",
+        "fr": "ṯā'"
+      },
+      "forms": {
+        "isolated": "ث",
+        "initial": "ثـ",
+        "medial": "ـثـ",
+        "final": "ـث"
+      },
+      "connectsToNext": true,
+      "transliteration": "ṯ",
+      "pronunciation": "Comme le « th » anglais de « think » : la langue entre les dents, sans voix.",
+      "similarTo": ["ba", "ta", "nun"],
+      "audio": "audio/alphabet/04-tha.mp3"
+    },
+    {
+      "id": "jim",
+      "order": 5,
+      "char": "ج",
+      "name": {
+        "ar": "جيم",
+        "fr": "ǧīm"
+      },
+      "forms": {
+        "isolated": "ج",
+        "initial": "جـ",
+        "medial": "ـجـ",
+        "final": "ـج"
+      },
+      "connectsToNext": true,
+      "transliteration": "ǧ",
+      "pronunciation": "Comme le « dj » de « djembé ».",
+      "similarTo": ["hha", "kha"],
+      "audio": "audio/alphabet/05-jim.mp3"
+    },
+    {
+      "id": "hha",
+      "order": 6,
+      "char": "ح",
+      "name": {
+        "ar": "حاء",
+        "fr": "ḥā'"
+      },
+      "forms": {
+        "isolated": "ح",
+        "initial": "حـ",
+        "medial": "ـحـ",
+        "final": "ـح"
+      },
+      "connectsToNext": true,
+      "transliteration": "ḥ",
+      "pronunciation": "Pas d'équivalent en français : un « h » soufflé fort, gorge serrée, comme pour embuer une vitre.",
+      "similarTo": ["jim", "kha"],
+      "audio": "audio/alphabet/06-hha.mp3"
+    },
+    {
+      "id": "kha",
+      "order": 7,
+      "char": "خ",
+      "name": {
+        "ar": "خاء",
+        "fr": "ḫā'"
+      },
+      "forms": {
+        "isolated": "خ",
+        "initial": "خـ",
+        "medial": "ـخـ",
+        "final": "ـخ"
+      },
+      "connectsToNext": true,
+      "transliteration": "ḫ",
+      "pronunciation": "Comme la « jota » espagnole ou le « ch » allemand de « Bach » : un raclement doux au fond de la bouche.",
+      "similarTo": ["jim", "hha"],
+      "audio": "audio/alphabet/07-kha.mp3"
+    },
+    {
+      "id": "dal",
+      "order": 8,
+      "char": "د",
+      "name": {
+        "ar": "دال",
+        "fr": "dāl"
+      },
+      "forms": {
+        "isolated": "د",
+        "initial": "د",
+        "medial": "ـد",
+        "final": "ـد"
+      },
+      "connectsToNext": false,
+      "transliteration": "d",
+      "pronunciation": "Comme le « d » de « dent ».",
+      "similarTo": ["dhal"],
+      "audio": "audio/alphabet/08-dal.mp3"
+    },
+    {
+      "id": "dhal",
+      "order": 9,
+      "char": "ذ",
+      "name": {
+        "ar": "ذال",
+        "fr": "ḏāl"
+      },
+      "forms": {
+        "isolated": "ذ",
+        "initial": "ذ",
+        "medial": "ـذ",
+        "final": "ـذ"
+      },
+      "connectsToNext": false,
+      "transliteration": "ḏ",
+      "pronunciation": "Comme le « th » anglais de « this » : la langue entre les dents, avec la voix.",
+      "similarTo": ["dal"],
+      "audio": "audio/alphabet/09-dhal.mp3"
+    },
+    {
+      "id": "ra",
+      "order": 10,
+      "char": "ر",
+      "name": {
+        "ar": "راء",
+        "fr": "rā'"
+      },
+      "forms": {
+        "isolated": "ر",
+        "initial": "ر",
+        "medial": "ـر",
+        "final": "ـر"
+      },
+      "connectsToNext": false,
+      "transliteration": "r",
+      "pronunciation": "Un « r » roulé du bout de la langue, comme en espagnol ou en italien.",
+      "similarTo": ["zay", "waw"],
+      "audio": "audio/alphabet/10-ra.mp3"
+    },
+    {
+      "id": "zay",
+      "order": 11,
+      "char": "ز",
+      "name": {
+        "ar": "زاي",
+        "fr": "zāy"
+      },
+      "forms": {
+        "isolated": "ز",
+        "initial": "ز",
+        "medial": "ـز",
+        "final": "ـز"
+      },
+      "connectsToNext": false,
+      "transliteration": "z",
+      "pronunciation": "Comme le « z » de « zèbre ».",
+      "similarTo": ["ra", "waw"],
+      "audio": "audio/alphabet/11-zay.mp3"
+    },
+    {
+      "id": "sin",
+      "order": 12,
+      "char": "س",
+      "name": {
+        "ar": "سين",
+        "fr": "sīn"
+      },
+      "forms": {
+        "isolated": "س",
+        "initial": "سـ",
+        "medial": "ـسـ",
+        "final": "ـس"
+      },
+      "connectsToNext": true,
+      "transliteration": "s",
+      "pronunciation": "Comme le « s » de « sel ».",
+      "similarTo": ["shin"],
+      "audio": "audio/alphabet/12-sin.mp3"
+    },
+    {
+      "id": "shin",
+      "order": 13,
+      "char": "ش",
+      "name": {
+        "ar": "شين",
+        "fr": "šīn"
+      },
+      "forms": {
+        "isolated": "ش",
+        "initial": "شـ",
+        "medial": "ـشـ",
+        "final": "ـش"
+      },
+      "connectsToNext": true,
+      "transliteration": "š",
+      "pronunciation": "Comme le « ch » de « chat ».",
+      "similarTo": ["sin"],
+      "audio": "audio/alphabet/13-shin.mp3"
+    },
+    {
+      "id": "sad",
+      "order": 14,
+      "char": "ص",
+      "name": {
+        "ar": "صاد",
+        "fr": "ṣād"
+      },
+      "forms": {
+        "isolated": "ص",
+        "initial": "صـ",
+        "medial": "ـصـ",
+        "final": "ـص"
+      },
+      "connectsToNext": true,
+      "transliteration": "ṣ",
+      "pronunciation": "Un « s » emphatique : prononcé avec la langue abaissée et le fond de la bouche élargi, ce qui assombrit la voyelle qui suit.",
+      "similarTo": ["dad"],
+      "audio": "audio/alphabet/14-sad.mp3"
+    },
+    {
+      "id": "dad",
+      "order": 15,
+      "char": "ض",
+      "name": {
+        "ar": "ضاد",
+        "fr": "ḍād"
+      },
+      "forms": {
+        "isolated": "ض",
+        "initial": "ضـ",
+        "medial": "ـضـ",
+        "final": "ـض"
+      },
+      "connectsToNext": true,
+      "transliteration": "ḍ",
+      "pronunciation": "Un « d » emphatique : même position grave que ṣād. Sa prononciation exacte dans la récitation coranique demande l’écoute d’un enseignant.",
+      "similarTo": ["sad"],
+      "audio": "audio/alphabet/15-dad.mp3"
+    },
+    {
+      "id": "tta",
+      "order": 16,
+      "char": "ط",
+      "name": {
+        "ar": "طاء",
+        "fr": "ṭā'"
+      },
+      "forms": {
+        "isolated": "ط",
+        "initial": "طـ",
+        "medial": "ـطـ",
+        "final": "ـط"
+      },
+      "connectsToNext": true,
+      "transliteration": "ṭ",
+      "pronunciation": "Un « t » emphatique : langue abaissée, son plus grave et plus plein que le « t » français.",
+      "similarTo": ["zza"],
+      "audio": "audio/alphabet/16-tta.mp3"
+    },
+    {
+      "id": "zza",
+      "order": 17,
+      "char": "ظ",
+      "name": {
+        "ar": "ظاء",
+        "fr": "ẓā'"
+      },
+      "forms": {
+        "isolated": "ظ",
+        "initial": "ظـ",
+        "medial": "ـظـ",
+        "final": "ـظ"
+      },
+      "connectsToNext": true,
+      "transliteration": "ẓ",
+      "pronunciation": "Le ḏāl (« th » de « this ») prononcé de façon emphatique.",
+      "similarTo": ["tta"],
+      "audio": "audio/alphabet/17-zza.mp3"
+    },
+    {
+      "id": "ayn",
+      "order": 18,
+      "char": "ع",
+      "name": {
+        "ar": "عين",
+        "fr": "ʿayn"
+      },
+      "forms": {
+        "isolated": "ع",
+        "initial": "عـ",
+        "medial": "ـعـ",
+        "final": "ـع"
+      },
+      "connectsToNext": true,
+      "transliteration": "ʿ",
+      "pronunciation": "Pas d'équivalent en français : une contraction du fond de la gorge, avec la voix. S'apprend à l'écoute.",
+      "similarTo": ["ghayn"],
+      "audio": "audio/alphabet/18-ayn.mp3"
+    },
+    {
+      "id": "ghayn",
+      "order": 19,
+      "char": "غ",
+      "name": {
+        "ar": "غين",
+        "fr": "ġayn"
+      },
+      "forms": {
+        "isolated": "غ",
+        "initial": "غـ",
+        "medial": "ـغـ",
+        "final": "ـغ"
+      },
+      "connectsToNext": true,
+      "transliteration": "ġ",
+      "pronunciation": "Comme le « r » grasseyé parisien de « Paris ».",
+      "similarTo": ["ayn"],
+      "audio": "audio/alphabet/19-ghayn.mp3"
+    },
+    {
+      "id": "fa",
+      "order": 20,
+      "char": "ف",
+      "name": {
+        "ar": "فاء",
+        "fr": "fā'"
+      },
+      "forms": {
+        "isolated": "ف",
+        "initial": "فـ",
+        "medial": "ـفـ",
+        "final": "ـف"
+      },
+      "connectsToNext": true,
+      "transliteration": "f",
+      "pronunciation": "Comme le « f » de « fleur ».",
+      "similarTo": ["qaf"],
+      "audio": "audio/alphabet/20-fa.mp3"
+    },
+    {
+      "id": "qaf",
+      "order": 21,
+      "char": "ق",
+      "name": {
+        "ar": "قاف",
+        "fr": "qāf"
+      },
+      "forms": {
+        "isolated": "ق",
+        "initial": "قـ",
+        "medial": "ـقـ",
+        "final": "ـق"
+      },
+      "connectsToNext": true,
+      "transliteration": "q",
+      "pronunciation": "Un « k » prononcé très au fond de la gorge, contre la luette.",
+      "similarTo": ["fa"],
+      "audio": "audio/alphabet/21-qaf.mp3"
+    },
+    {
+      "id": "kaf",
+      "order": 22,
+      "char": "ك",
+      "name": {
+        "ar": "كاف",
+        "fr": "kāf"
+      },
+      "forms": {
+        "isolated": "ك",
+        "initial": "كـ",
+        "medial": "ـكـ",
+        "final": "ـك"
+      },
+      "connectsToNext": true,
+      "transliteration": "k",
+      "pronunciation": "Comme le « k » de « kilo ».",
+      "similarTo": ["lam"],
+      "audio": "audio/alphabet/22-kaf.mp3"
+    },
+    {
+      "id": "lam",
+      "order": 23,
+      "char": "ل",
+      "name": {
+        "ar": "لام",
+        "fr": "lām"
+      },
+      "forms": {
+        "isolated": "ل",
+        "initial": "لـ",
+        "medial": "ـلـ",
+        "final": "ـل"
+      },
+      "connectsToNext": true,
+      "transliteration": "l",
+      "pronunciation": "Comme le « l » de « lune ».",
+      "similarTo": ["alif", "kaf"],
+      "audio": "audio/alphabet/23-lam.mp3"
+    },
+    {
+      "id": "mim",
+      "order": 24,
+      "char": "م",
+      "name": {
+        "ar": "ميم",
+        "fr": "mīm"
+      },
+      "forms": {
+        "isolated": "م",
+        "initial": "مـ",
+        "medial": "ـمـ",
+        "final": "ـم"
+      },
+      "connectsToNext": true,
+      "transliteration": "m",
+      "pronunciation": "Comme le « m » de « main ».",
+      "similarTo": [],
+      "audio": "audio/alphabet/24-mim.mp3"
+    },
+    {
+      "id": "nun",
+      "order": 25,
+      "char": "ن",
+      "name": {
+        "ar": "نون",
+        "fr": "nūn"
+      },
+      "forms": {
+        "isolated": "ن",
+        "initial": "نـ",
+        "medial": "ـنـ",
+        "final": "ـن"
+      },
+      "connectsToNext": true,
+      "transliteration": "n",
+      "pronunciation": "Comme le « n » de « nez ».",
+      "similarTo": ["ba", "ta", "tha", "ya"],
+      "audio": "audio/alphabet/25-nun.mp3"
+    },
+    {
+      "id": "ha",
+      "order": 26,
+      "char": "ه",
+      "name": {
+        "ar": "هاء",
+        "fr": "hā'"
+      },
+      "forms": {
+        "isolated": "ه",
+        "initial": "هـ",
+        "medial": "ـهـ",
+        "final": "ـه"
+      },
+      "connectsToNext": true,
+      "transliteration": "h",
+      "pronunciation": "Un « h » expiré, comme dans l’anglais « house ». Il se prononce toujours.",
+      "similarTo": [],
+      "audio": "audio/alphabet/26-ha.mp3"
+    },
+    {
+      "id": "waw",
+      "order": 27,
+      "char": "و",
+      "name": {
+        "ar": "واو",
+        "fr": "wāw"
+      },
+      "forms": {
+        "isolated": "و",
+        "initial": "و",
+        "medial": "ـو",
+        "final": "ـو"
+      },
+      "connectsToNext": false,
+      "transliteration": "w",
+      "pronunciation": "Comme le « ou » de « oui ». Sert aussi à noter le « ou » long (ū).",
+      "similarTo": ["ra", "zay"],
+      "audio": "audio/alphabet/27-waw.mp3"
+    },
+    {
+      "id": "ya",
+      "order": 28,
+      "char": "ي",
+      "name": {
+        "ar": "ياء",
+        "fr": "yā'"
+      },
+      "forms": {
+        "isolated": "ي",
+        "initial": "يـ",
+        "medial": "ـيـ",
+        "final": "ـي"
+      },
+      "connectsToNext": true,
+      "transliteration": "y",
+      "pronunciation": "Comme le « y » de « yeux ». Sert aussi à noter le « i » long (ī).",
+      "similarTo": ["ba", "nun", "ta"],
+      "audio": "audio/alphabet/28-ya.mp3"
+    }
+  ]
+}
