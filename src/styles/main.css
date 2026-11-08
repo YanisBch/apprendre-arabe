@@ -1,0 +1,565 @@
+/*
+ * Styles de l'application — approche « mobile first ».
+ * Les couleurs et tailles sont centralisées dans les variables ci-dessous ;
+ * le thème sombre ne fait que redéfinir ces variables.
+ * Contrastes visés : au moins 4,5:1 pour le texte (WCAG AA).
+ */
+
+/* ---------- Variables ---------- */
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f1ece3;
+  --text: #1f2328;
+  --muted: #545d68;
+  --border: #d9d0c1;
+  --primary: #0d6b5b;
+  --primary-hover: #0a5649;
+  --on-primary: #ffffff;
+  --success: #17703a;
+  --success-bg: #e3f3e8;
+  --error: #a8241a;
+  --error-bg: #fcebe9;
+  --learning: #8a5a00;
+  --learning-bg: #fdf1d6;
+  --focus: #1d4ed8;
+
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-ar: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+
+  --radius: 14px;
+  --gap: 1rem;
+  --touch: 3rem; /* 48 px : taille minimale d'une zone tactile */
+  --nav-height: 4rem;
+  --max-width: 40rem;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12161a;
+    --surface: #1b2127;
+    --surface-2: #242b33;
+    --text: #eef1f4;
+    --muted: #a9b4c0;
+    --border: #36404b;
+    --primary: #4cc9ae;
+    --primary-hover: #6fd8c1;
+    --on-primary: #08201b;
+    --success: #6ad48f;
+    --success-bg: #173322;
+    --error: #ff8a80;
+    --error-bg: #3a1a18;
+    --learning: #f2c260;
+    --learning-bg: #3a2e12;
+    --focus: #8ab4ff;
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Texte arabe : police dédiée, interligne généreux pour les points et voyelles. */
+.ar {
+  font-family: var(--font-ar);
+  line-height: 1.9;
+  font-feature-settings: 'kern';
+}
+
+/* ---------- Structure ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.app-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.app-header .brand .ar {
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--primary);
+}
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 1rem calc(var(--nav-height) + 1.5rem + env(safe-area-inset-bottom));
+}
+
+/* Barre de navigation en bas de l'écran, à portée du pouce. */
+.bottom-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  min-height: var(--nav-height);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.bottom-nav a .icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.bottom-nav a[aria-current='page'] {
+  color: var(--primary);
+  box-shadow: inset 0 3px 0 var(--primary);
+}
+
+/* ---------- Composants ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: var(--gap);
+}
+
+.stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn:hover {
+  border-color: var(--primary-hover);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.notice {
+  border-left: 4px solid var(--learning);
+  background: var(--learning-bg);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: var(--gap);
+}
+
+/* ---------- Tableau de bord ---------- */
+.mastery {
+  text-align: center;
+}
+
+.mastery-percent {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--primary);
+}
+
+.progress-bar {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin: 0.75rem 0;
+}
+
+.progress-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.stats div {
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 0.5rem;
+}
+
+.stats dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* Grille des 28 lettres, lue de droite à gauche comme l'alphabet arabe. */
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  list-style: none;
+}
+
+.letter-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-height: var(--touch);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.9rem;
+  text-decoration: none;
+}
+
+.letter-tile .ar {
+  line-height: 1;
+}
+
+.letter-tile[data-status='learning'] {
+  border-color: var(--learning);
+  background: var(--learning-bg);
+}
+
+.letter-tile[data-status='mastered'] {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.legend li::before {
+  content: '';
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.35rem;
+  border-radius: 3px;
+  border: 2px solid var(--border);
+  vertical-align: -0.1rem;
+}
+
+.legend .learning::before {
+  border-color: var(--learning);
+  background: var(--learning-bg);
+}
+
+.legend .mastered::before {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+/* ---------- Fiche lettre (Découverte) ---------- */
+.letter-hero {
+  text-align: center;
+}
+
+.letter-hero .big-letter {
+  display: block;
+  font-size: 7rem;
+  line-height: 1.4;
+}
+
+.letter-hero .name-ar {
+  font-size: 2rem;
+}
+
+.letter-hero .name-fr {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.translit {
+  display: inline-block;
+  min-width: 2.5rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-weight: 700;
+}
+
+/* Les formes s'affichent de droite à gauche : isolée, initiale, médiane, finale. */
+.forms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.forms li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 0.25rem 0.25rem 0.5rem;
+}
+
+.forms .ar {
+  font-size: 2.6rem;
+}
+
+.forms .label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* ---------- Exercices ---------- */
+.exercise-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.question-letter {
+  text-align: center;
+  font-size: 6.5rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.choice {
+  flex-direction: column;
+  gap: 0;
+  min-height: 4.5rem;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.choice .translit {
+  margin-top: 0.25rem;
+  font-weight: 600;
+}
+
+.choice[data-result='correct'],
+.pair[data-result='correct'] {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.choice[data-result='wrong'],
+.pair[data-result='wrong'] {
+  border-color: var(--error);
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.choice:disabled {
+  cursor: default;
+}
+
+.feedback {
+  min-height: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0.75rem 0;
+}
+
+.feedback[data-result='correct'] {
+  color: var(--success);
+}
+
+.feedback[data-result='wrong'] {
+  color: var(--error);
+}
+
+/* Association : deux colonnes de boutons. */
+.matching {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.matching .column {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.pair {
+  min-height: 4rem;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.pair.ar {
+  font-size: 2.4rem;
+  line-height: 1.2;
+}
+
+.pair[aria-pressed='true'] {
+  border-color: var(--primary);
+  border-width: 3px;
+  background: var(--surface-2);
+}
+
+.pair:disabled {
+  cursor: default;
+}
+
+.results-list {
+  padding-left: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
