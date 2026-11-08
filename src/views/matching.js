@@ -4,7 +4,7 @@
 // une lettre qui a provoqué au moins une erreur compte comme une mauvaise réponse
 // (une seule fois par manche, pour ne pas pénaliser plusieurs fois).
 
-import { getLetter } from '../alphabet.js';
+import { getLetter } from '../content/alphabet.js';
 import { h } from '../components/dom.js';
 import { canPractice, recordAnswer } from '../core/progress.js';
 import { buildMatchingRound } from '../core/quiz.js';

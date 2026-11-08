@@ -1,7 +1,7 @@
 // Écran d'accueil : pourcentage de l'alphabet maîtrisé, grille des lettres,
 // accès aux trois modes d'exercice.
 
-import { letterIds, letters } from '../alphabet.js';
+import { letterIds, letters } from '../content/alphabet.js';
 import { append, arabic, h } from '../components/dom.js';
 import {
   MIN_LETTERS_FOR_EXERCISES,

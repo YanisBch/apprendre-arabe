@@ -4,8 +4,10 @@
 import { createEmptyProgress } from './core/progress.js';
 import { clearProgress, loadProgress, saveProgress } from './core/storage.js';
 
+// Au démarrage, la progression est chargée (et migrée si elle vient d'une ancienne
+// version), puis réenregistrée tout de suite au format actuel.
 let progress = loadProgress();
-let persistent = true;
+let persistent = saveProgress(progress);
 
 /** Progression actuelle (ne pas modifier directement : utiliser updateProgress). */
 export function getProgress() {

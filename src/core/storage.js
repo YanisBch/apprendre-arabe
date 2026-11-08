@@ -1,10 +1,26 @@
 // Sauvegarde de la progression dans localStorage.
 // Le stockage est injectable pour pouvoir tester sans navigateur.
+//
+// Au chargement, les données d'une ancienne version sont migrées (voir migrations.js).
+// Avant toute migration, et avant d'abandonner des données illisibles, une copie brute
+// est conservée sous une clé de sauvegarde : la progression n'est jamais perdue.
 
+import { canMigrate, isValidProgress, migrate } from './migrations.js';
 import { PROGRESS_VERSION, createEmptyProgress } from './progress.js';
 
 /** Clé utilisée dans localStorage. */
 export const STORAGE_KEY = 'apprendre-arabe:progress';
+
+/**
+ * Clé de la copie de sauvegarde faite avant de migrer des données de la version donnée.
+ * @param {number} version
+ */
+export function migrationBackupKey(version) {
+  return `${STORAGE_KEY}:backup-v${version}`;
+}
+
+/** Clé de la copie de sauvegarde de données illisibles ou d'une version inconnue. */
+export const UNREADABLE_BACKUP_KEY = `${STORAGE_KEY}:backup-unreadable`;
 
 /**
  * Renvoie localStorage s'il est disponible (il peut être bloqué,
@@ -20,36 +36,59 @@ function defaultStorage() {
 }
 
 /**
- * Vérifie qu'un objet a la forme attendue d'une progression.
- * @param {unknown} value
+ * Copie des données brutes sous une clé de sauvegarde, sans écraser une copie existante
+ * (la plus ancienne est la plus précieuse).
+ * @param {Partial<Storage>} storage
+ * @param {string} key
+ * @param {string} raw
  */
-function isValidProgress(value) {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    value.version === PROGRESS_VERSION &&
-    typeof value.letters === 'object' &&
-    value.letters !== null
-  );
+function backup(storage, key, raw) {
+  try {
+    if (storage.getItem(key) === null) storage.setItem(key, raw);
+  } catch {
+    // Stockage plein ou indisponible : on ne peut rien faire de plus.
+  }
 }
 
 /**
- * Charge la progression. En cas d'absence, de données corrompues ou de
- * version inconnue, renvoie une progression vide plutôt que de planter.
- * @param {Pick<Storage, 'getItem'> | null} [storage]
+ * Charge la progression, en migrant si besoin les données d'une ancienne version.
+ * En cas d'absence, de données corrompues ou de version inconnue, renvoie une
+ * progression vide plutôt que de planter (après avoir sauvegardé les données brutes).
+ * @param {Pick<Storage, 'getItem'> & Partial<Pick<Storage, 'setItem'>> | null} [storage]
  * @returns {import('./progress.js').Progress}
  */
 export function loadProgress(storage = defaultStorage()) {
   if (!storage) return createEmptyProgress();
+  let raw;
   try {
-    const raw = storage.getItem(STORAGE_KEY);
-    if (!raw) return createEmptyProgress();
-    const parsed = JSON.parse(raw);
-    // Point d'extension : c'est ici qu'on ajoutera la migration des anciennes versions.
-    return isValidProgress(parsed) ? parsed : createEmptyProgress();
+    raw = storage.getItem(STORAGE_KEY);
   } catch {
     return createEmptyProgress();
   }
+  if (!raw) return createEmptyProgress();
+
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    backup(storage, UNREADABLE_BACKUP_KEY, raw);
+    return createEmptyProgress();
+  }
+
+  if (!canMigrate(parsed)) {
+    backup(storage, UNREADABLE_BACKUP_KEY, raw);
+    return createEmptyProgress();
+  }
+  if (parsed.version === PROGRESS_VERSION) return parsed;
+
+  backup(storage, migrationBackupKey(parsed.version), raw);
+  try {
+    const migrated = migrate(parsed);
+    if (isValidProgress(migrated)) return migrated;
+  } catch {
+    // Migration impossible : les données brutes restent dans la sauvegarde.
+  }
+  return createEmptyProgress();
 }
 
 /**

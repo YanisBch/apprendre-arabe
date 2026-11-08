@@ -3,7 +3,7 @@
 // Les lettres sont tirées selon la répétition espacée : celles qui ont été
 // mal reconnues reviennent plus souvent.
 
-import { FORM_LABELS, getLetter, letters } from '../alphabet.js';
+import { FORM_LABELS, getLetter, letters } from '../content/alphabet.js';
 import { arabic, h } from '../components/dom.js';
 import { canPractice, recordAnswer } from '../core/progress.js';
 import { buildRecognitionQuestion } from '../core/quiz.js';

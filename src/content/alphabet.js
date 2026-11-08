@@ -2,7 +2,7 @@
 // Les écrans passent par ce module plutôt que de lire le JSON directement,
 // ce qui permettra plus tard de changer la source du contenu sans toucher aux vues.
 
-import alphabet from './data/alphabet.json';
+import alphabet from '../data/alphabet.json';
 
 /** @typedef {typeof alphabet.letters[number]} Letter */
 

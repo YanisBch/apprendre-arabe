@@ -3,7 +3,7 @@
 // Afficher une fiche marque la lettre comme découverte : elle entre alors
 // dans le cycle de révision des exercices.
 
-import { FORM_LABELS, getLetter, getNeighbors, letters } from '../alphabet.js';
+import { FORM_LABELS, getLetter, getNeighbors, letters } from '../content/alphabet.js';
 import { audioButton } from '../components/audioButton.js';
 import { append, arabic, h } from '../components/dom.js';
 import { markSeen } from '../core/progress.js';

@@ -2,7 +2,7 @@
 // Les fichiers audio ne sont pas encore fournis (voir docs/audio.md) :
 // le bouton reste désactivé tant que le fichier n'existe pas.
 
-import { audioUrl } from '../alphabet.js';
+import { audioUrl } from '../content/alphabet.js';
 import { h } from './dom.js';
 
 /**
@@ -22,7 +22,7 @@ async function audioExists(url) {
 }
 
 /**
- * @param {import('../alphabet.js').Letter} letter
+ * @param {import('../content/alphabet.js').Letter} letter
  * @returns {HTMLButtonElement}
  */
 export function audioButton(letter) {
