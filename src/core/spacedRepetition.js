@@ -104,3 +104,40 @@ export function pickLetters(states, count, now, { exclude = [], random = Math.ra
   const weights = ids.map((id) => letterWeight(states[id], now));
   return weightedSample(ids, weights, count, random);
 }
+
+/** Nombre maximal d'éléments nouveaux introduits par série, une fois les débuts passés. */
+export const NEW_ITEMS_PER_SESSION = 2;
+
+/**
+ * Prépare une série d'exercices mêlant des éléments déjà vus (choisis par répétition
+ * espacée) et des éléments nouveaux (pris dans l'ordre du programme).
+ * Au début, quand peu d'éléments sont connus, la série est surtout faite de nouveautés ;
+ * ensuite, au plus NEW_ITEMS_PER_SESSION nouveautés par série.
+ * @param {Record<string, LetterState>} states - états des éléments déjà vus
+ * @param {string[]} orderedIds - tous les éléments, dans l'ordre du programme
+ * @param {number} count - taille de la série
+ * @param {number} now
+ * @param {object} [options]
+ * @param {number} [options.maxNew]
+ * @param {() => number} [options.random]
+ * @returns {{ id: string, isNew: boolean }[]}
+ */
+export function planSession(
+  states,
+  orderedIds,
+  count,
+  now,
+  { maxNew = NEW_ITEMS_PER_SESSION, random = Math.random } = {},
+) {
+  const unseen = orderedIds.filter((id) => !states[id]);
+  const known = Object.fromEntries(
+    Object.entries(states).filter(([id]) => orderedIds.includes(id)),
+  );
+  const knownCount = Object.keys(known).length;
+  const newCount = Math.min(unseen.length, count, Math.max(maxNew, count - knownCount));
+  const reviews = pickLetters(known, count - newCount, now, { random });
+  return [
+    ...unseen.slice(0, newCount).map((id) => ({ id, isNew: true })),
+    ...reviews.map((id) => ({ id, isNew: false })),
+  ];
+}

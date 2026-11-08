@@ -1,0 +1,30 @@
+// Règles de déblocage des exercices de la v2 (voir docs/decisions-pedagogiques.md).
+
+import { MIN_LETTERS_FOR_EXERCISES, countSeen } from './progress.js';
+
+/** Signes à avoir découverts avant de lire des mots. */
+export const HARAKAT_REQUIRED_FOR_READING = ['fatha', 'damma', 'kasra', 'sukun'];
+
+/** Nombre minimal de signes découverts pour la reconnaissance des harakāt. */
+export const MIN_HARAKAT_FOR_EXERCISES = MIN_LETTERS_FOR_EXERCISES;
+
+/** Nombre minimal de mots déjà lus pour la dictée visuelle. */
+export const MIN_WORDS_FOR_DICTATION = MIN_LETTERS_FOR_EXERCISES;
+
+/** @param {import('./progress.js').Progress} progress */
+export function canPracticeHarakat(progress) {
+  return countSeen(progress, 'harakat') >= MIN_HARAKAT_FOR_EXERCISES;
+}
+
+/** @param {import('./progress.js').Progress} progress */
+export function canReadWords(progress) {
+  return (
+    countSeen(progress, 'harakat', HARAKAT_REQUIRED_FOR_READING) ===
+    HARAKAT_REQUIRED_FOR_READING.length
+  );
+}
+
+/** @param {import('./progress.js').Progress} progress */
+export function canDictate(progress) {
+  return canReadWords(progress) && countSeen(progress, 'words') >= MIN_WORDS_FOR_DICTATION;
+}
