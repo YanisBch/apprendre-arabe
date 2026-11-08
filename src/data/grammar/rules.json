@@ -1,0 +1,572 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "article_moon",
+      "order": 1,
+      "title": "L’article « al- » et les lettres lunaires",
+      "summary": "Devant une lettre lunaire, le lām de l’article se prononce : al-qamar.",
+      "explanation": [
+        "Pour rendre un nom défini (« le », « la »), on place devant lui l’article « al- » (ال) : un alif suivi d’un lām.",
+        "Un nom défini ne porte jamais de tanwīn : le tanwīn est remplacé par la voyelle brève correspondante (kitābun → al-kitābu).",
+        "Devant les 14 lettres lunaires (ا ب ج ح خ ع غ ف ق ك م ه و ي, ainsi que la hamza), le lām se prononce : il porte un sukūn (الْ).",
+        "L’alif de l’article se prononce « a » en début de lecture. Après une voyelle, il ne se prononce pas (liaison) : wa-l-qamari."
+      ],
+      "modes": ["application", "identification"],
+      "examples": [
+        {
+          "kind": "verse",
+          "text": "وَالْقَمَرِ إِذَا تَلَاهَا",
+          "focus": [0],
+          "transliteration": "wa-l-qamari iḏā talāhā",
+          "translation": "Et par la lune quand elle le suit !",
+          "note": "وَالْقَمَرِ : qāf est une lettre lunaire, le lām porte un sukūn et se prononce (wa-l-qamari).",
+          "audio": "audio/grammaire/article-moon-1.mp3",
+          "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 91:2",
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["91:2"],
+            "verbatim": true,
+            "sha256": "4d07b790d52e3b2ca4b37124a78d38983987c63cde151dbdb60075d898b6b13b"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "kind": "word",
+          "text": "الْكِتَابُ",
+          "focus": null,
+          "transliteration": "al-kitābu",
+          "translation": "le livre",
+          "note": "kāf est une lettre lunaire : on entend le lām (al-kitābu).",
+          "audio": "audio/grammaire/article-moon-2.mp3",
+          "nounId": "kitab",
+          "source": "Rédaction du projet",
+          "licence": {
+            "name": "Licence du projet (à définir)",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["2:2"],
+            "verbatim": false
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "article_sun",
+      "order": 2,
+      "title": "L’article « al- » et les lettres solaires",
+      "summary": "Devant une lettre solaire, le lām s’efface et la lettre suivante est doublée : aš-šams.",
+      "explanation": [
+        "Devant les 14 lettres solaires (ت ث د ذ ر ز س ش ص ض ط ظ ل ن), le lām de l’article ne se prononce pas.",
+        "Il s’assimile à la lettre suivante, qui est alors doublée : c’est pourquoi elle porte une shadda. On lit aš-šamsu, et non al-šamsu.",
+        "Le lām reste écrit, mais sans signe. C’est une règle de lecture : on prononce ce que la shadda indique, pas toutes les lettres écrites.",
+        "Repère : les lettres solaires se prononcent avec la pointe de la langue, comme le lām lui-même."
+      ],
+      "modes": ["application", "identification"],
+      "examples": [
+        {
+          "kind": "verse",
+          "text": "بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ",
+          "focus": [2, 3],
+          "transliteration": "bismi llāhi r-raḥmāni r-raḥīm",
+          "translation": "Au nom d’Allah, le Tout-Miséricordieux, le Très-Miséricordieux.",
+          "note": "الرَّحْمَـٰنِ et الرَّحِيمِ : rā’ est une lettre solaire ; le lām ne se prononce pas et le rā’ porte une shadda (r-raḥmāni).",
+          "audio": "audio/grammaire/article-sun-1.mp3",
+          "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 1:1",
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["1:1"],
+            "verbatim": true,
+            "sha256": "2e09e3328384d3102bb02102606527c612df771f3b86ffd244f6abe1c83de6a4"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "kind": "word",
+          "text": "النُّورُ",
+          "focus": null,
+          "transliteration": "an-nūru",
+          "translation": "la lumière",
+          "note": "nūn est une lettre solaire : le lām s’efface, le nūn est doublé (an-nūru).",
+          "audio": "audio/grammaire/article-sun-2.mp3",
+          "nounId": "nur",
+          "source": "Rédaction du projet",
+          "licence": {
+            "name": "Licence du projet (à définir)",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["24:35"],
+            "verbatim": false
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "tanwin",
+      "order": 3,
+      "title": "Le tanwīn et l’indéfini",
+      "summary": "Le tanwīn marque l’indéfini ; il disparaît avec l’article.",
+      "explanation": [
+        "Le tanwīn (-un, -an, -in) marque un nom indéfini : kitābun = « un livre ».",
+        "Il ne s’écrit qu’en fin de mot et ne se combine jamais avec l’article : al-kitābu = « le livre ».",
+        "Pour passer à l’indéfini, on retire l’article et on remplace la voyelle finale par le tanwīn correspondant (avec un alif muet après le fatḥatān, sauf sur ة et ء).",
+        "Certains noms ne prennent jamais le tanwīn : le duel (-āni), le pluriel externe masculin (-ūna), ainsi que certains noms propres et pluriels."
+      ],
+      "modes": ["application"],
+      "examples": [
+        {
+          "kind": "verse",
+          "text": "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+          "focus": [3, 4],
+          "transliteration": "wa-lam yakun lahū kufuwan aḥad",
+          "translation": "Et nul n’est égal à Lui.",
+          "note": "كُفُوًا (kufuwan) et أَحَدٌ (aḥadun) sont indéfinis : ils portent un tanwīn. En fin de verset, on s’arrête : aḥad.",
+          "audio": "audio/grammaire/tanwin-1.mp3",
+          "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 112:4",
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["112:4"],
+            "verbatim": true,
+            "sha256": "6403575f05108ccb91d87bb395c5c3bc82a8e76a99cc4568b64621bc9ff584b0"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "kind": "word",
+          "text": "كِتَابٌ",
+          "focus": null,
+          "transliteration": "kitābun",
+          "translation": "un livre, une Écriture",
+          "note": "Indéfini avec ḍammatān : « un livre ». Avec l’article : الْكِتَابُ.",
+          "audio": "audio/grammaire/tanwin-2.mp3",
+          "nounId": "kitab",
+          "source": "Rédaction du projet",
+          "licence": {
+            "name": "Licence du projet (à définir)",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["2:2"],
+            "verbatim": false
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "pause",
+      "order": 4,
+      "title": "Sukūn, lettres muettes et lecture en pause",
+      "summary": "En pause, la voyelle finale tombe ; en liaison, on la prononce.",
+      "explanation": [
+        "Rappel : le sukūn indique l’absence de voyelle. Certaines lettres écrites ne se prononcent pas : l’alif qui suit un fatḥatān, l’alif de l’article après une voyelle, l’alif qui suit le wāw du pluriel des verbes (قَالُوا : qālū).",
+        "On ne s’arrête jamais sur une voyelle brève. En pause (fin de phrase ou de verset), la dernière lettre perd sa voyelle : ar-raḥīmi → ar-raḥīm.",
+        "Le ḍammatān et le kasratān tombent aussi (kitābun → kitāb) ; le fatḥatān devient un « ā » long (kitāban → kitābā).",
+        "En liaison, quand on enchaîne avec le mot suivant, on prononce le mot en entier, avec sa voyelle finale."
+      ],
+      "modes": ["pause"],
+      "examples": [
+        {
+          "kind": "verse",
+          "text": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+          "focus": [3],
+          "transliteration": "al-ḥamdu li-llāhi rabbi l-ʿālamīn",
+          "translation": "La louange est à Allah, Seigneur des mondes.",
+          "note": "الْعَالَمِينَ se termine par une kasra ; en fin de verset, on s’arrête : l-ʿālamīn.",
+          "audio": "audio/grammaire/pause-1.mp3",
+          "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 1:2",
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["1:2"],
+            "verbatim": true,
+            "sha256": "f0d8c0de8bacf529b3e51853fc3a90c2375068a557798c5032a2d1593431f95e"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "kind": "word",
+          "text": "كِتَابٌ",
+          "focus": null,
+          "transliteration": "kitābun",
+          "translation": "un livre, une Écriture",
+          "note": "En liaison : kitābun. En pause : kitāb.",
+          "audio": "audio/grammaire/pause-2.mp3",
+          "nounId": "kitab",
+          "source": "Rédaction du projet",
+          "licence": {
+            "name": "Licence du projet (à définir)",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["2:2"],
+            "verbatim": false
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hamza",
+      "order": 5,
+      "title": "La hamza et ses supports",
+      "summary": "Une consonne, cinq façons de l’écrire selon les voyelles qui l’entourent.",
+      "explanation": [
+        "La hamza est une consonne : un petit arrêt de la voix, noté ʾ en translittération. Elle s’écrit seule (ء) ou sur un support : أ إ ؤ ئ.",
+        "En début de mot, elle est toujours sur un alif : au-dessus (أ) avec fatḥa ou ḍamma, au-dessous (إ) avec kasra.",
+        "Au milieu du mot, on compare sa voyelle et celle de la lettre précédente ; la plus forte choisit le support : i (ئ), puis u (ؤ), puis a (أ).",
+        "En fin de mot, après un sukūn ou une voyelle longue, elle s’écrit seule (ء) : samāʾun, šayʾun."
+      ],
+      "modes": ["identification"],
+      "examples": [
+        {
+          "kind": "word",
+          "text": "أَرْضٌ",
+          "focus": null,
+          "transliteration": "arḍun",
+          "translation": "une terre",
+          "note": "Hamza en début de mot avec fatḥa : sur l’alif (أ). La translittération ne note pas la hamza initiale.",
+          "audio": "audio/grammaire/hamza-1.mp3",
+          "nounId": "ard",
+          "source": "Rédaction du projet",
+          "licence": {
+            "name": "Licence du projet (à définir)",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["2:22"],
+            "verbatim": false
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "kind": "word",
+          "text": "مُؤْمِنٌ",
+          "focus": null,
+          "transliteration": "muʾminun",
+          "translation": "un croyant",
+          "note": "Hamza au milieu du mot : la ḍamma qui précède est plus forte que le sukūn, d’où le support wāw (ؤ).",
+          "audio": "audio/grammaire/hamza-2.mp3",
+          "nounId": "mumin",
+          "source": "Rédaction du projet",
+          "licence": {
+            "name": "Licence du projet (à définir)",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["4:92"],
+            "verbatim": false
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ta_marbuta",
+      "order": 6,
+      "title": "La tā’ marbūṭa (ة)",
+      "summary": "« t » en liaison, « h » en pause.",
+      "explanation": [
+        "La tā’ marbūṭa (ة) ne s’écrit qu’en fin de mot. Elle marque le plus souvent le féminin.",
+        "En liaison, elle se lit comme un tā’ (t) : raḥmatun, aṣ-ṣalātu.",
+        "En pause, elle se lit comme un hā’ (h) et sa voyelle tombe : raḥmah, aṣ-ṣalāh.",
+        "Avec un fatḥatān, elle ne prend pas d’alif : raḥmatan (رَحْمَةً)."
+      ],
+      "modes": ["pause"],
+      "examples": [
+        {
+          "kind": "verse",
+          "text": "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ",
+          "focus": [1, 3],
+          "transliteration": "wa-aqīmū ṣ-ṣalāta wa-ātū z-zakāta wa-rkaʿū maʿa r-rākiʿīn",
+          "translation": "Accomplissez la prière, acquittez l’aumône et inclinez-vous avec ceux qui s’inclinent.",
+          "note": "الصَّلَاةَ et الزَّكَاةَ sont en liaison : on lit « t » (ṣ-ṣalāta, z-zakāta).",
+          "audio": "audio/grammaire/ta-marbuta-1.mp3",
+          "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 2:43",
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["2:43"],
+            "verbatim": true,
+            "sha256": "2a23d6d0c8ff14a2032622c08d6caabd6b3bf15fbf1422d551682fb7fe395588"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "kind": "word",
+          "text": "رَحْمَةٌ",
+          "focus": null,
+          "transliteration": "raḥmatun",
+          "translation": "une miséricorde",
+          "note": "En liaison : raḥmatun. En pause : raḥmah.",
+          "audio": "audio/grammaire/ta-marbuta-2.mp3",
+          "nounId": "rahmah",
+          "source": "Rédaction du projet",
+          "licence": {
+            "name": "Licence du projet (à définir)",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["6:12"],
+            "verbatim": false
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "gender",
+      "order": 7,
+      "title": "Le genre des noms",
+      "summary": "Féminin : souvent avec ة, parfois sans marque.",
+      "explanation": [
+        "Chaque nom est masculin ou féminin.",
+        "La marque la plus fréquente du féminin est la tā’ marbūṭa (ة) : ǧannatun (un jardin).",
+        "Certains noms sont féminins sans aucune marque : šams (soleil), arḍ (terre), nār (feu), nafs (âme), biʾr (puits). Il faut les apprendre un par un.",
+        "Le genre commande l’accord des adjectifs, des verbes et des pronoms (huwa / hiya)."
+      ],
+      "modes": ["identification"],
+      "examples": [
+        {
+          "kind": "word",
+          "text": "جَنَّةٌ",
+          "focus": null,
+          "transliteration": "ǧannatun",
+          "translation": "un jardin ; le Paradis",
+          "note": "Féminin marqué par la tā’ marbūṭa.",
+          "audio": "audio/grammaire/gender-1.mp3",
+          "nounId": "jannah",
+          "source": "Rédaction du projet",
+          "licence": {
+            "name": "Licence du projet (à définir)",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["2:35"],
+            "verbatim": false
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "kind": "word",
+          "text": "شَمْسٌ",
+          "focus": null,
+          "transliteration": "šamsun",
+          "translation": "un soleil",
+          "note": "Féminin sans marque : il faut le savoir.",
+          "audio": "audio/grammaire/gender-2.mp3",
+          "nounId": "shams",
+          "source": "Rédaction du projet",
+          "licence": {
+            "name": "Licence du projet (à définir)",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["91:1"],
+            "verbatim": false
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "number",
+      "order": 8,
+      "title": "Le nombre : singulier, duel, pluriel",
+      "summary": "Singulier, duel (-āni), pluriel externe (-ūna, -āt) ou brisé.",
+      "explanation": [
+        "L’arabe distingue trois nombres : le singulier, le duel (deux) et le pluriel (trois et plus).",
+        "Le duel se forme avec -āni (cas sujet) : ǧannatāni « deux jardins », raǧulāni « deux hommes ».",
+        "Le pluriel externe masculin se forme avec -ūna (muʾminūna), le pluriel externe féminin avec -ātun (muʾminātun).",
+        "Beaucoup de noms ont un pluriel « brisé » qui change la forme interne du mot : kitāb → kutub, rasūl → rusul. Il s’apprend avec le singulier."
+      ],
+      "modes": ["identification"],
+      "examples": [
+        {
+          "kind": "verse",
+          "text": "وَلِمَنْ خَافَ مَقَامَ رَبِّهِ جَنَّتَانِ",
+          "focus": [4],
+          "transliteration": "wa-li-man ḫāfa maqāma rabbihī ǧannatān",
+          "translation": "Et pour celui qui aura craint de comparaître devant son Seigneur, deux jardins.",
+          "note": "جَنَّتَانِ : duel de جَنَّةٌ, terminaison -āni. En fin de verset : ǧannatān.",
+          "audio": "audio/grammaire/number-1.mp3",
+          "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 55:46",
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["55:46"],
+            "verbatim": true,
+            "sha256": "1831a24a8e291d789c807d55f33e6bd8c668fe58d5ce384f0cf18077082e66c9"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "kind": "word",
+          "text": "مُؤْمِنُونَ",
+          "focus": null,
+          "transliteration": "muʾminūna",
+          "translation": "des croyants",
+          "note": "Pluriel externe masculin en -ūna.",
+          "audio": "audio/grammaire/number-2.mp3",
+          "nounId": "muminun",
+          "source": "Rédaction du projet",
+          "licence": {
+            "name": "Licence du projet (à définir)",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["23:1"],
+            "verbatim": false
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "pronouns",
+      "order": 9,
+      "title": "Les pronoms personnels détachés",
+      "summary": "Les pronoms sujets les plus fréquents du Coran.",
+      "explanation": [
+        "Les pronoms détachés remplacent un nom sujet : huwa (il), hiya (elle), anā (je), naḥnu (nous)…",
+        "Ils distinguent la personne, le genre et le nombre : anta (tu, masculin), antum (vous, masculin pluriel), hum (ils), hunna (elles).",
+        "Lecture : l’alif final de أَنَا ne se prononce pas en liaison (ana), seulement en pause (anā).",
+        "Devant un article, le mīm de هُمْ et de أَنْتُمْ prend un ḍamma de liaison : humu l-mufliḥūn."
+      ],
+      "modes": ["identification"],
+      "examples": [
+        {
+          "kind": "verse",
+          "text": "اللَّهُ لَا إِلَـٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+          "focus": [4],
+          "transliteration": "allāhu lā ilāha illā huwa l-ḥayyu l-qayyūm",
+          "translation": "Allah : nulle divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même.",
+          "note": "هُوَ (huwa) : « Lui », pronom de la 3e personne du masculin singulier.",
+          "audio": "audio/grammaire/pronouns-1.mp3",
+          "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 3:2",
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["3:2"],
+            "verbatim": true,
+            "sha256": "25549a7367e336f36de5816159738d50c5b1d3478b08d4a229a099a0aa2d1664"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "kind": "verse",
+          "text": "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
+          "focus": [1],
+          "transliteration": "innā naḥnu nazzalnā ḏ-ḏikra wa-innā lahū la-ḥāfiẓūn",
+          "translation": "C’est Nous qui avons fait descendre le Rappel, et c’est Nous qui en sommes les gardiens.",
+          "note": "نَحْنُ (naḥnu) : « nous », ici le « nous » de majesté.",
+          "audio": "audio/grammaire/pronouns-2.mp3",
+          "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 15:9",
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "quran": {
+            "references": ["15:9"],
+            "verbatim": true,
+            "sha256": "30dee477e7eee958c5eacb2a58a2a65d3e2b60ecd7ce2afcc47e2566cae4c963"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    }
+  ]
+}

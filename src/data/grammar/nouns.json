@@ -1,0 +1,1514 @@
+{
+  "version": 1,
+  "nouns": [
+    {
+      "id": "kitab",
+      "translation": "un livre, une Écriture",
+      "indefinite": {
+        "text": "كِتَابٌ",
+        "transliteration": "kitābun"
+      },
+      "definite": {
+        "text": "الْكِتَابُ",
+        "transliteration": "al-kitābu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "kitāb",
+        "definite": "al-kitāb"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/kitab.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:2"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kutub",
+      "translation": "des livres",
+      "indefinite": {
+        "text": "كُتُبٌ",
+        "transliteration": "kutubun"
+      },
+      "definite": {
+        "text": "الْكُتُبُ",
+        "transliteration": "al-kutubu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "kutub",
+        "definite": "al-kutub"
+      },
+      "gender": "m",
+      "number": "plural",
+      "pluralType": "broken",
+      "singularId": "kitab",
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Pluriel brisé de kitāb : la forme interne change.",
+      "audio": "audio/noms/kutub.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["98:3"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "shams",
+      "translation": "un soleil",
+      "indefinite": {
+        "text": "شَمْسٌ",
+        "transliteration": "šamsun"
+      },
+      "definite": {
+        "text": "الشَّمْسُ",
+        "transliteration": "aš-šamsu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "šams",
+        "definite": "aš-šams"
+      },
+      "gender": "f",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Féminin sans tā’ marbūṭa : à apprendre.",
+      "audio": "audio/noms/shams.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["91:1"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qamar",
+      "translation": "une lune",
+      "indefinite": {
+        "text": "قَمَرٌ",
+        "transliteration": "qamarun"
+      },
+      "definite": {
+        "text": "الْقَمَرُ",
+        "transliteration": "al-qamaru"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "qamar",
+        "definite": "al-qamar"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/qamar.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["91:2"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nur",
+      "translation": "une lumière",
+      "indefinite": {
+        "text": "نُورٌ",
+        "transliteration": "nūrun"
+      },
+      "definite": {
+        "text": "النُّورُ",
+        "transliteration": "an-nūru"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "nūr",
+        "definite": "an-nūr"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/nur.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["24:35"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "din",
+      "translation": "une religion ; la rétribution",
+      "indefinite": {
+        "text": "دِينٌ",
+        "transliteration": "dīnun"
+      },
+      "definite": {
+        "text": "الدِّينُ",
+        "transliteration": "ad-dīnu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "dīn",
+        "definite": "ad-dīn"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/din.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:4"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sirat",
+      "translation": "un chemin",
+      "indefinite": {
+        "text": "صِرَاطٌ",
+        "transliteration": "ṣirāṭun"
+      },
+      "definite": {
+        "text": "الصِّرَاطُ",
+        "transliteration": "aṣ-ṣirāṭu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "ṣirāṭ",
+        "definite": "aṣ-ṣirāṭ"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier (dans l’usage coranique).",
+      "audio": "audio/noms/sirat.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:6"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nar",
+      "translation": "un feu",
+      "indefinite": {
+        "text": "نَارٌ",
+        "transliteration": "nārun"
+      },
+      "definite": {
+        "text": "النَّارُ",
+        "transliteration": "an-nāru"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "nār",
+        "definite": "an-nār"
+      },
+      "gender": "f",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Féminin sans tā’ marbūṭa : à apprendre.",
+      "audio": "audio/noms/nar.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:24"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "salah",
+      "translation": "une prière",
+      "indefinite": {
+        "text": "صَلَاةٌ",
+        "transliteration": "ṣalātun"
+      },
+      "definite": {
+        "text": "الصَّلَاةُ",
+        "transliteration": "aṣ-ṣalātu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "ṣalāh",
+        "definite": "aṣ-ṣalāh"
+      },
+      "gender": "f",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Féminin marqué par la tā’ marbūṭa.",
+      "audio": "audio/noms/salah.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:43"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "zakah",
+      "translation": "une aumône purificatrice",
+      "indefinite": {
+        "text": "زَكَاةٌ",
+        "transliteration": "zakātun"
+      },
+      "definite": {
+        "text": "الزَّكَاةُ",
+        "transliteration": "az-zakātu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "zakāh",
+        "definite": "az-zakāh"
+      },
+      "gender": "f",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Féminin marqué par la tā’ marbūṭa.",
+      "audio": "audio/noms/zakah.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:43"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "jannah",
+      "translation": "un jardin ; le Paradis",
+      "indefinite": {
+        "text": "جَنَّةٌ",
+        "transliteration": "ǧannatun"
+      },
+      "definite": {
+        "text": "الْجَنَّةُ",
+        "transliteration": "al-ǧannatu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "ǧannah",
+        "definite": "al-ǧannah"
+      },
+      "gender": "f",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Féminin marqué par la tā’ marbūṭa.",
+      "audio": "audio/noms/jannah.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:35"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "jannatan",
+      "translation": "deux jardins",
+      "indefinite": {
+        "text": "جَنَّتَانِ",
+        "transliteration": "ǧannatāni"
+      },
+      "definite": {
+        "text": "الْجَنَّتَانِ",
+        "transliteration": "al-ǧannatāni"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "ǧannatān",
+        "definite": "al-ǧannatān"
+      },
+      "gender": "f",
+      "number": "dual",
+      "pluralType": null,
+      "singularId": "jannah",
+      "takesTanwin": false,
+      "hamza": null,
+      "note": "Duel en -āni : pas de tanwīn.",
+      "audio": "audio/noms/jannatan.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["55:46"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "jannat",
+      "translation": "des jardins",
+      "indefinite": {
+        "text": "جَنَّاتٌ",
+        "transliteration": "ǧannātun"
+      },
+      "definite": {
+        "text": "الْجَنَّاتُ",
+        "transliteration": "al-ǧannātu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "ǧannāt",
+        "definite": "al-ǧannāt"
+      },
+      "gender": "f",
+      "number": "plural",
+      "pluralType": "sound_feminine",
+      "singularId": "jannah",
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Pluriel externe féminin en -āt.",
+      "audio": "audio/noms/jannat.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:25"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "rahmah",
+      "translation": "une miséricorde",
+      "indefinite": {
+        "text": "رَحْمَةٌ",
+        "transliteration": "raḥmatun"
+      },
+      "definite": {
+        "text": "الرَّحْمَةُ",
+        "transliteration": "ar-raḥmatu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "raḥmah",
+        "definite": "ar-raḥmah"
+      },
+      "gender": "f",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Féminin marqué par la tā’ marbūṭa.",
+      "audio": "audio/noms/rahmah.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["6:12"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kalimah",
+      "translation": "une parole",
+      "indefinite": {
+        "text": "كَلِمَةٌ",
+        "transliteration": "kalimatun"
+      },
+      "definite": {
+        "text": "الْكَلِمَةُ",
+        "transliteration": "al-kalimatu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "kalimah",
+        "definite": "al-kalimah"
+      },
+      "gender": "f",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Féminin marqué par la tā’ marbūṭa.",
+      "audio": "audio/noms/kalimah.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["14:24"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ard",
+      "translation": "une terre",
+      "indefinite": {
+        "text": "أَرْضٌ",
+        "transliteration": "arḍun"
+      },
+      "definite": {
+        "text": "الْأَرْضُ",
+        "transliteration": "al-arḍu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "arḍ",
+        "definite": "al-arḍ"
+      },
+      "gender": "f",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": {
+        "form": "أ",
+        "position": "initial"
+      },
+      "note": "Féminin sans tā’ marbūṭa : à apprendre.",
+      "audio": "audio/noms/ard.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:22"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sama",
+      "translation": "un ciel",
+      "indefinite": {
+        "text": "سَمَاءٌ",
+        "transliteration": "samāʾun"
+      },
+      "definite": {
+        "text": "السَّمَاءُ",
+        "transliteration": "as-samāʾu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "samāʾ",
+        "definite": "as-samāʾ"
+      },
+      "gender": "f",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": {
+        "form": "ء",
+        "position": "final"
+      },
+      "note": "Féminin sans tā’ marbūṭa : à apprendre.",
+      "audio": "audio/noms/sama.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:22"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "iman",
+      "translation": "une foi",
+      "indefinite": {
+        "text": "إِيمَانٌ",
+        "transliteration": "īmānun"
+      },
+      "definite": {
+        "text": "الْإِيمَانُ",
+        "transliteration": "al-īmānu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "īmān",
+        "definite": "al-īmān"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": {
+        "form": "إ",
+        "position": "initial"
+      },
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/iman.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["49:14"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "mumin",
+      "translation": "un croyant",
+      "indefinite": {
+        "text": "مُؤْمِنٌ",
+        "transliteration": "muʾminun"
+      },
+      "definite": {
+        "text": "الْمُؤْمِنُ",
+        "transliteration": "al-muʾminu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "muʾmin",
+        "definite": "al-muʾmin"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": {
+        "form": "ؤ",
+        "position": "medial"
+      },
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/mumin.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["4:92"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "muminun",
+      "translation": "des croyants",
+      "indefinite": {
+        "text": "مُؤْمِنُونَ",
+        "transliteration": "muʾminūna"
+      },
+      "definite": {
+        "text": "الْمُؤْمِنُونَ",
+        "transliteration": "al-muʾminūna"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "muʾminūn",
+        "definite": "al-muʾminūn"
+      },
+      "gender": "m",
+      "number": "plural",
+      "pluralType": "sound_masculine",
+      "singularId": "mumin",
+      "takesTanwin": false,
+      "hamza": {
+        "form": "ؤ",
+        "position": "medial"
+      },
+      "note": "Pluriel externe masculin en -ūna : pas de tanwīn.",
+      "audio": "audio/noms/muminun.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["23:1"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "muminat",
+      "translation": "des croyantes",
+      "indefinite": {
+        "text": "مُؤْمِنَاتٌ",
+        "transliteration": "muʾminātun"
+      },
+      "definite": {
+        "text": "الْمُؤْمِنَاتُ",
+        "transliteration": "al-muʾminātu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "muʾmināt",
+        "definite": "al-muʾmināt"
+      },
+      "gender": "f",
+      "number": "plural",
+      "pluralType": "sound_feminine",
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": {
+        "form": "ؤ",
+        "position": "medial"
+      },
+      "note": "Pluriel externe féminin en -āt (singulier : muʾminatun).",
+      "audio": "audio/noms/muminat.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["33:35"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "bir",
+      "translation": "un puits",
+      "indefinite": {
+        "text": "بِئْرٌ",
+        "transliteration": "biʾrun"
+      },
+      "definite": {
+        "text": "الْبِئْرُ",
+        "transliteration": "al-biʾru"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "biʾr",
+        "definite": "al-biʾr"
+      },
+      "gender": "f",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": {
+        "form": "ئ",
+        "position": "medial"
+      },
+      "note": "Féminin sans tā’ marbūṭa : à apprendre.",
+      "audio": "audio/noms/bir.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["22:45"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "shay",
+      "translation": "une chose",
+      "indefinite": {
+        "text": "شَيْءٌ",
+        "transliteration": "šayʾun"
+      },
+      "definite": {
+        "text": "الشَّيْءُ",
+        "transliteration": "aš-šayʾu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "šayʾ",
+        "definite": "aš-šayʾ"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": {
+        "form": "ء",
+        "position": "final"
+      },
+      "note": "Masculin singulier. Diphtongue « ay ».",
+      "audio": "audio/noms/shay.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:20"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "maa",
+      "translation": "une eau",
+      "indefinite": {
+        "text": "مَاءٌ",
+        "transliteration": "māʾun"
+      },
+      "definite": {
+        "text": "الْمَاءُ",
+        "transliteration": "al-māʾu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "māʾ",
+        "definite": "al-māʾ"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": {
+        "form": "ء",
+        "position": "final"
+      },
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/maa.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:22"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "rasul",
+      "translation": "un messager",
+      "indefinite": {
+        "text": "رَسُولٌ",
+        "transliteration": "rasūlun"
+      },
+      "definite": {
+        "text": "الرَّسُولُ",
+        "transliteration": "ar-rasūlu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "rasūl",
+        "definite": "ar-rasūl"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/rasul.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:151"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "rusul",
+      "translation": "des messagers",
+      "indefinite": {
+        "text": "رُسُلٌ",
+        "transliteration": "rusulun"
+      },
+      "definite": {
+        "text": "الرُّسُلُ",
+        "transliteration": "ar-rusulu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "rusul",
+        "definite": "ar-rusul"
+      },
+      "gender": "m",
+      "number": "plural",
+      "pluralType": "broken",
+      "singularId": "rasul",
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Pluriel brisé de rasūl.",
+      "audio": "audio/noms/rusul.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:253"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "rajul",
+      "translation": "un homme",
+      "indefinite": {
+        "text": "رَجُلٌ",
+        "transliteration": "raǧulun"
+      },
+      "definite": {
+        "text": "الرَّجُلُ",
+        "transliteration": "ar-raǧulu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "raǧul",
+        "definite": "ar-raǧul"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/rajul.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["36:20"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "rajulan",
+      "translation": "deux hommes",
+      "indefinite": {
+        "text": "رَجُلَانِ",
+        "transliteration": "raǧulāni"
+      },
+      "definite": {
+        "text": "الرَّجُلَانِ",
+        "transliteration": "ar-raǧulāni"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "raǧulān",
+        "definite": "ar-raǧulān"
+      },
+      "gender": "m",
+      "number": "dual",
+      "pluralType": null,
+      "singularId": "rajul",
+      "takesTanwin": false,
+      "hamza": null,
+      "note": "Duel en -āni : pas de tanwīn.",
+      "audio": "audio/noms/rajulan.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["5:23"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "rijal",
+      "translation": "des hommes",
+      "indefinite": {
+        "text": "رِجَالٌ",
+        "transliteration": "riǧālun"
+      },
+      "definite": {
+        "text": "الرِّجَالُ",
+        "transliteration": "ar-riǧālu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "riǧāl",
+        "definite": "ar-riǧāl"
+      },
+      "gender": "m",
+      "number": "plural",
+      "pluralType": "broken",
+      "singularId": "rajul",
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Pluriel brisé de raǧul.",
+      "audio": "audio/noms/rijal.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["7:46"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "bahr",
+      "translation": "une mer",
+      "indefinite": {
+        "text": "بَحْرٌ",
+        "transliteration": "baḥrun"
+      },
+      "definite": {
+        "text": "الْبَحْرُ",
+        "transliteration": "al-baḥru"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "baḥr",
+        "definite": "al-baḥr"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/bahr.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:50"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "bahran",
+      "translation": "deux mers",
+      "indefinite": {
+        "text": "بَحْرَانِ",
+        "transliteration": "baḥrāni"
+      },
+      "definite": {
+        "text": "الْبَحْرَانِ",
+        "transliteration": "al-baḥrāni"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "baḥrān",
+        "definite": "al-baḥrān"
+      },
+      "gender": "m",
+      "number": "dual",
+      "pluralType": null,
+      "singularId": "bahr",
+      "takesTanwin": false,
+      "hamza": null,
+      "note": "Duel en -āni : pas de tanwīn.",
+      "audio": "audio/noms/bahran.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["35:12"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "layl",
+      "translation": "une nuit",
+      "indefinite": {
+        "text": "لَيْلٌ",
+        "transliteration": "laylun"
+      },
+      "definite": {
+        "text": "اللَّيْلُ",
+        "transliteration": "al-laylu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "layl",
+        "definite": "al-layl"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier. Diphtongue « ay ».",
+      "audio": "audio/noms/layl.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:164"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "yawm",
+      "translation": "un jour",
+      "indefinite": {
+        "text": "يَوْمٌ",
+        "transliteration": "yawmun"
+      },
+      "definite": {
+        "text": "الْيَوْمُ",
+        "transliteration": "al-yawmu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "yawm",
+        "definite": "al-yawm"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier. Diphtongue « aw ».",
+      "audio": "audio/noms/yawm.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:4"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qalb",
+      "translation": "un cœur",
+      "indefinite": {
+        "text": "قَلْبٌ",
+        "transliteration": "qalbun"
+      },
+      "definite": {
+        "text": "الْقَلْبُ",
+        "transliteration": "al-qalbu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "qalb",
+        "definite": "al-qalb"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/qalb.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["26:89"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nafs",
+      "translation": "une âme",
+      "indefinite": {
+        "text": "نَفْسٌ",
+        "transliteration": "nafsun"
+      },
+      "definite": {
+        "text": "النَّفْسُ",
+        "transliteration": "an-nafsu"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "nafs",
+        "definite": "an-nafs"
+      },
+      "gender": "f",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Féminin sans tā’ marbūṭa : à apprendre.",
+      "audio": "audio/noms/nafs.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:48"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "masjid",
+      "translation": "une mosquée",
+      "indefinite": {
+        "text": "مَسْجِدٌ",
+        "transliteration": "masǧidun"
+      },
+      "definite": {
+        "text": "الْمَسْجِدُ",
+        "transliteration": "al-masǧidu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "masǧid",
+        "definite": "al-masǧid"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/masjid.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["9:108"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dhikr",
+      "translation": "un rappel",
+      "indefinite": {
+        "text": "ذِكْرٌ",
+        "transliteration": "ḏikrun"
+      },
+      "definite": {
+        "text": "الذِّكْرُ",
+        "transliteration": "aḏ-ḏikru"
+      },
+      "articleType": "sun",
+      "pause": {
+        "indefinite": "ḏikr",
+        "definite": "aḏ-ḏikr"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/dhikr.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["15:9"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ilm",
+      "translation": "un savoir",
+      "indefinite": {
+        "text": "عِلْمٌ",
+        "transliteration": "ʿilmun"
+      },
+      "definite": {
+        "text": "الْعِلْمُ",
+        "transliteration": "al-ʿilmu"
+      },
+      "articleType": "moon",
+      "pause": {
+        "indefinite": "ʿilm",
+        "definite": "al-ʿilm"
+      },
+      "gender": "m",
+      "number": "singular",
+      "pluralType": null,
+      "singularId": null,
+      "takesTanwin": true,
+      "hamza": null,
+      "note": "Masculin singulier.",
+      "audio": "audio/noms/ilm.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:120"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "pronouns": [
+    {
+      "id": "ana",
+      "text": "أَنَا",
+      "transliteration": "anā",
+      "liaison": "ana",
+      "pause": "anā",
+      "translation": "je, moi",
+      "person": 1,
+      "gender": null,
+      "number": "singular",
+      "note": "L’alif final ne se prononce qu’en pause : « ana » en liaison, « anā » en pause.",
+      "audio": "audio/pronoms/ana.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["20:14"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nahnu",
+      "text": "نَحْنُ",
+      "transliteration": "naḥnu",
+      "liaison": "naḥnu",
+      "pause": "naḥn",
+      "translation": "nous",
+      "person": 1,
+      "gender": null,
+      "number": "plural",
+      "note": "Sert aussi de « nous » de majesté, quand Allah parle de Lui-même.",
+      "audio": "audio/pronoms/nahnu.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["15:9"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "anta",
+      "text": "أَنْتَ",
+      "transliteration": "anta",
+      "liaison": "anta",
+      "pause": "ant",
+      "translation": "tu, toi (masculin)",
+      "person": 2,
+      "gender": "m",
+      "number": "singular",
+      "note": "Masculin : fatḥa sur le tā’.",
+      "audio": "audio/pronoms/anta.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:32"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "antum",
+      "text": "أَنْتُمْ",
+      "transliteration": "antum",
+      "liaison": "antum",
+      "pause": "antum",
+      "translation": "vous (masculin pluriel)",
+      "person": 2,
+      "gender": "m",
+      "number": "plural",
+      "note": "Devant un article, le mīm prend un ḍamma de liaison (antumu).",
+      "audio": "audio/pronoms/antum.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:85"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "huwa",
+      "text": "هُوَ",
+      "transliteration": "huwa",
+      "liaison": "huwa",
+      "pause": "huw",
+      "translation": "il, lui",
+      "person": 3,
+      "gender": "m",
+      "number": "singular",
+      "note": "Désigne aussi Allah (« Lui »).",
+      "audio": "audio/pronoms/huwa.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["3:2"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hiya",
+      "text": "هِيَ",
+      "transliteration": "hiya",
+      "liaison": "hiya",
+      "pause": "hiy",
+      "translation": "elle",
+      "person": 3,
+      "gender": "f",
+      "number": "singular",
+      "note": "Féminin de huwa.",
+      "audio": "audio/pronoms/hiya.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:189"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hum",
+      "text": "هُمْ",
+      "transliteration": "hum",
+      "liaison": "hum",
+      "pause": "hum",
+      "translation": "ils, eux",
+      "person": 3,
+      "gender": "m",
+      "number": "plural",
+      "note": "Devant un article, le mīm prend un ḍamma de liaison : humu l-mufliḥūn.",
+      "audio": "audio/pronoms/hum.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:5"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hunna",
+      "text": "هُنَّ",
+      "transliteration": "hunna",
+      "liaison": "hunna",
+      "pause": "hunn",
+      "translation": "elles",
+      "person": 3,
+      "gender": "f",
+      "number": "plural",
+      "note": "Féminin pluriel de hum.",
+      "audio": "audio/pronoms/hunna.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:187"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    }
+  ]
+}
