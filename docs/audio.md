@@ -52,6 +52,15 @@ sont déclarés dans le champ `audio` de chaque lettre, dans `src/data/alphabet.
 - **Droits** : vérifiez que la licence des enregistrements permet une diffusion gratuite et
   publique, et indiquez la source dans le README.
 
+## Audio provisoire (usage local)
+
+Pour les tests, des enregistrements provenant de nospetitsmusulmans.com (« Imagier audio de
+l'alphabet arabe ») ont été convertis en MP3 dans `public/audio/alphabet/`, sur la machine du
+développeur uniquement. Le site indique « Copyright © 2007-2025 » sans licence de
+réutilisation : ces fichiers **ne doivent pas être publiés**. La règle
+`public/audio/alphabet/*.mp3` du `.gitignore` les tient hors du dépôt. Retirez-la quand des
+enregistrements sous licence compatible (ou avec un accord écrit) les remplaceront.
+
 ## Changer de format
 
 Pour utiliser un autre format (par exemple `.ogg`), modifiez les chemins dans
