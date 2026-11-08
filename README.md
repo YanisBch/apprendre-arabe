@@ -4,11 +4,16 @@ Application web progressive (PWA) pour apprendre l'arabe à partir de zéro, dan
 le Coran. L'interface est en français. Tout fonctionne dans le navigateur, sans serveur ni
 compte, y compris hors ligne.
 
-**Étape actuelle : l'alphabet.**
+**Contenu actuel**
 
-- Les 28 lettres, avec leurs 4 formes, leur translittération et leur prononciation approchée.
-- Trois modes d'exercice : Découverte, Reconnaissance et Association.
-- Une progression par répétition espacée, enregistrée dans le navigateur.
+- **Alphabet (v1)** : les 28 lettres, avec leurs 4 formes, leur translittération et leur
+  prononciation approchée. Trois modes : Découverte, Reconnaissance et Association.
+- **Harakāt (v2)** : 11 signes (voyelles brèves, sukūn, shadda, tanwīn, voyelles longues).
+  Deux modes : Découverte et Reconnaissance.
+- **Lecture (v2)** : 35 mots vocalisés en deux niveaux. Deux modes : Lecture guidée lettre par
+  lettre et Dictée visuelle.
+- Une progression par répétition espacée, séparée pour chaque module et enregistrée dans le
+  navigateur.
 
 > ⚠️ Le contenu pédagogique doit être validé par un enseignant avant publication :
 > voir [docs/decisions-pedagogiques.md](docs/decisions-pedagogiques.md).
@@ -40,21 +45,28 @@ Le service worker n'est actif qu'avec la version compilée (`npm run build` puis
 
 ```
 src/
-├── data/alphabet.json     contenu pédagogique (aucun code)
+├── data/                  contenu pédagogique (aucun code), chacun avec son test de validation
+│   ├── alphabet.json        les 28 lettres
+│   ├── harakat.json         les 11 signes, avec leur modèle d'application à une lettre
+│   └── words.json           les mots, découpés lettre par lettre (segments)
 ├── core/                  logique pure, sans DOM, entièrement testée
-│   ├── spacedRepetition.js  niveaux, échéances, tirage pondéré des lettres
-│   ├── progress.js          progression, % de maîtrise, déblocage des exercices
-│   ├── quiz.js              questions et distracteurs
-│   ├── storage.js           lecture/écriture dans localStorage (format versionné)
+│   ├── spacedRepetition.js  niveaux, échéances, tirage pondéré, séries révisions + nouveautés
+│   ├── progress.js          progression par collection (lettres, harakāt, mots), % de maîtrise
+│   ├── migrations.js        migrations explicites du format enregistré (v1 → v2…)
+│   ├── storage.js           lecture/écriture dans localStorage, migration, sauvegardes
+│   ├── unlocks.js           règles de déblocage des exercices de la v2
+│   ├── quiz.js              questions et distracteurs (alphabet)
+│   ├── harakat.js           application d'un signe à une lettre, questions sur les signes
+│   ├── reading.js           lecture guidée, variantes de lecture, dictée
 │   └── random.js            mélange et tirage pondéré (générateur injectable)
-├── views/                 un fichier par écran (tableau de bord, découverte, exercices)
-├── components/            éléments réutilisables (création du DOM, bouton audio)
+├── content/               accès au contenu pour les vues (alphabet.js, harakat.js, words.js)
+├── views/                 un fichier par écran ; harakat/ et reading/ pour la v2
+├── components/            éléments réutilisables (DOM, audio, question à choix, indicateur…)
 ├── styles/main.css        styles « mobile first », variables de couleurs, thème sombre
-├── alphabet.js            accès au contenu pour les vues
 ├── store.js               progression courante + sauvegarde automatique
-├── router.js              routeur par hash (#/decouverte/ba)
+├── router.js              routeur par hash (#/decouverte/ba, #/lecture/guidee…)
 ├── sw.js                  service worker (mise en cache hors ligne)
-└── main.js                point d'entrée
+└── main.js                point d'entrée, routes et navigation
 docs/                      décisions pédagogiques, fichiers audio
 public/                    icônes, futurs fichiers audio
 ```
@@ -73,22 +85,45 @@ public/                    icônes, futurs fichiers audio
 
 ## Ajouter ou modifier du contenu
 
-- **Lettres** : modifier `src/data/alphabet.json`, puis lancer `npm test`. Le test
-  `alphabet.test.js` vérifie la structure : 28 lettres, champs obligatoires, formes cohérentes.
+- **Lettres, signes, mots** : modifier le fichier JSON de `src/data/`, puis lancer `npm test`.
+  Chaque fichier a son test de validation. Pour les mots, le test vérifie par exemple que les
+  segments reconstituent exactement le mot, et leurs sons la translittération.
+- **Texte arabe** : il est enregistré en Unicode normalisé (NFC), ce qui fixe l'ordre des
+  signes (par exemple la voyelle avant la shadda). Les tests le vérifient.
 - **Audio** : voir [docs/audio.md](docs/audio.md).
-- **Nouveau module** (voyelles, mots, sourates…) :
-  1. ajouter un fichier JSON dans `src/data/` ;
-  2. ajouter un écran dans `src/views/` ;
-  3. déclarer sa route dans `src/main.js`.
-     La logique de `core/` est générique : elle travaille sur des identifiants et peut servir à
-     d'autres éléments que les lettres.
+- **Nouveau module** :
+  1. ajouter un fichier JSON dans `src/data/` et son accès dans `src/content/` ;
+  2. ajouter ses écrans dans `src/views/` ;
+  3. déclarer ses routes dans `src/main.js`.
+     Pour suivre sa progression, ajouter une collection dans `COLLECTIONS` (`core/progress.js`)
+     et une migration (voir ci-dessous).
 
 ## Données enregistrées
 
 La progression est stockée dans le `localStorage` du navigateur, sous la clé
-`apprendre-arabe:progress`. Rien n'est envoyé sur Internet. Le format porte un numéro de
-version (`version: 1`) : en cas de changement de format, ajouter une migration dans
-`src/core/storage.js`.
+`apprendre-arabe:progress`. Rien n'est envoyé sur Internet.
+
+```json
+{
+  "version": 2,
+  "letters": { "ba": { "level": 3, "dueAt": 0, "correct": 5, "wrong": 1, "lastReviewedAt": 0 } },
+  "harakat": {},
+  "words": {}
+}
+```
+
+**Changer de format**
+
+1. Incrémenter `PROGRESS_VERSION` (`core/progress.js`).
+2. Ajouter la migration dans `core/migrations.js`.
+3. La tester avec un exemple réel de l'ancien format (`migrations.test.js`).
+
+**Au chargement**
+
+- Les anciennes données sont migrées automatiquement.
+- Une copie brute est d'abord conservée sous `apprendre-arabe:progress:backup-v1`.
+- Des données illisibles ou d'une version inconnue sont aussi copiées (sous
+  `…:backup-unreadable`) avant d'être remplacées.
 
 ## Crédits
 
