@@ -105,6 +105,11 @@ a {
   outline-offset: 2px;
 }
 
+/* L'attribut hidden doit l'emporter sur les display des composants (.btn…). */
+[hidden] {
+  display: none !important;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -536,6 +541,7 @@ main {
   min-height: 4rem;
   border-color: var(--border);
   color: var(--text);
+  font-size: 1.5rem;
 }
 
 .pair.ar {
