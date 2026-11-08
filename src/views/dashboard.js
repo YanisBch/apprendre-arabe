@@ -3,6 +3,7 @@
 // harakāt et les mots (v2).
 
 import { letterIds, letters } from '../content/alphabet.js';
+import { ruleIds } from '../content/grammar.js';
 import { harakaIds } from '../content/harakat.js';
 import { wordIds } from '../content/words.js';
 import { append, arabic, h } from '../components/dom.js';
@@ -99,6 +100,7 @@ export function dashboardView(container) {
     ),
 
     readingCard(progress),
+    grammarCard(progress),
 
     h(
       'section',
@@ -172,5 +174,19 @@ function readingCard(progress) {
       h('a', { class: 'btn', href: '#/harakat' }, 'Harakāt'),
       h('a', { class: 'btn', href: '#/lecture' }, 'Lecture'),
     ),
+  );
+}
+
+/**
+ * Carte du module de la v3 : un indicateur pour la grammaire (règles maîtrisées).
+ * @param {import('../core/progress.js').Progress} progress
+ */
+function grammarCard(progress) {
+  return h(
+    'section',
+    { class: 'card stack', 'aria-labelledby': 'grammar-title' },
+    h('h2', { id: 'grammar-title' }, 'Grammaire'),
+    masteryMeter('Règles', computeCollectionStats(progress, 'grammar', ruleIds, Date.now())),
+    h('a', { class: 'btn', href: '#/grammaire' }, 'Grammaire'),
   );
 }

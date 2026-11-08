@@ -28,3 +28,24 @@ export function canReadWords(progress) {
 export function canDictate(progress) {
   return canReadWords(progress) && countSeen(progress, 'words') >= MIN_WORDS_FOR_DICTATION;
 }
+
+// ---------- v3 : grammaire ----------
+
+/**
+ * Le module de grammaire s'ouvre quand la lecture est possible
+ * (fatḥa, ḍamma, kasra et sukūn découverts).
+ * @param {import('./progress.js').Progress} progress
+ */
+export function canStudyGrammar(progress) {
+  return canReadWords(progress);
+}
+
+/**
+ * Un exercice de grammaire s'ouvre dès qu'au moins une des règles qu'il travaille
+ * a été expliquée.
+ * @param {import('./progress.js').Progress} progress
+ * @param {string[]} ruleIds - règles travaillées par l'exercice
+ */
+export function canPracticeRules(progress, ruleIds) {
+  return canStudyGrammar(progress) && countSeen(progress, 'grammar', ruleIds) > 0;
+}

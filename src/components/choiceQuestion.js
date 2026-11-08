@@ -2,6 +2,7 @@
 // immédiate (couleur ET symbole) et bouton pour continuer.
 
 import { h } from './dom.js';
+import { richText } from './richText.js';
 
 /**
  * @param {object} options
@@ -58,7 +59,8 @@ export function choiceQuestion({
       }
     }
     feedbackEl.dataset.result = isCorrect ? 'correct' : 'wrong';
-    feedbackEl.textContent = feedback(isCorrect);
+    // Les passages arabes de la correction sont isolés pour s'afficher dans le bon ordre.
+    feedbackEl.replaceChildren(...richText(feedback(isCorrect)));
     onAnswer(choiceId, isCorrect);
     nextButton.hidden = false;
     nextButton.focus();

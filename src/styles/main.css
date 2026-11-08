@@ -166,7 +166,7 @@ main {
   inset: auto 0 0 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   background: var(--surface);
   border-top: 1px solid var(--border);
   padding-bottom: env(safe-area-inset-bottom);
@@ -779,4 +779,77 @@ main {
 .surah-name {
   font-size: 2rem;
   margin: 0;
+}
+
+/* ==========================================================================
+   v3 : grammaire
+   ========================================================================== */
+
+.rule-summary {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.rule-list {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.rule-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.rule-list li:last-child {
+  border-bottom: none;
+}
+
+.rule-list a {
+  display: inline-block;
+  min-height: 2rem;
+  font-weight: 600;
+}
+
+.rule-status {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.rule-list li[data-status='learning'] .rule-status {
+  color: var(--learning);
+}
+
+.rule-list li[data-status='mastered'] .rule-status {
+  color: var(--success);
+}
+
+.choices-3 {
+  grid-template-columns: 1fr;
+}
+
+.choice-arabic {
+  font-family: var(--font-ar);
+  font-size: 2.2rem;
+  line-height: 2;
+}
+
+.example-card .example-text {
+  text-align: center;
+  margin: 0;
+}
+
+.bottom-nav a {
+  font-size: 0.75rem;
+}
+
+/* Passage arabe dans une phrase française. */
+.ar-inline {
+  font-family: var(--font-ar);
+  font-size: 1.2em;
+  line-height: 1.6;
+}
+
+.instruction {
+  font-weight: 700;
 }

@@ -11,6 +11,10 @@ import { startRouter } from './router.js';
 import { alphabetHubView } from './views/alphabetHub.js';
 import { dashboardView } from './views/dashboard.js';
 import { discoveryStartView, discoveryView } from './views/discovery.js';
+import { grammarHubView } from './views/grammar/hub.js';
+import { pauseView } from './views/grammar/pause.js';
+import { practiceView } from './views/grammar/practice.js';
+import { ruleStartView, ruleView } from './views/grammar/rule.js';
 import { harakaDiscoveryStartView, harakaDiscoveryView } from './views/harakat/discovery.js';
 import { harakatHubView } from './views/harakat/hub.js';
 import { harakaRecognitionView } from './views/harakat/recognition.js';
@@ -59,6 +63,23 @@ const routes = [
   { pattern: '/lecture/guidee', view: guidedReadingView, title: 'Lecture guidée', nav: 'reading' },
   { pattern: '/lecture/dictee', view: dictationView, title: 'Dictée visuelle', nav: 'reading' },
   { pattern: '/lecture/fatiha', view: fatihaView, title: 'Al-Fātiḥa', nav: 'reading' },
+  // Module Grammaire (v3)
+  { pattern: '/grammaire', view: grammarHubView, title: 'Grammaire', nav: 'grammar' },
+  { pattern: '/grammaire/regle', view: ruleStartView, title: 'Explication', nav: 'grammar' },
+  { pattern: '/grammaire/regle/:id', view: ruleView, title: 'Explication', nav: 'grammar' },
+  {
+    pattern: '/grammaire/application',
+    view: practiceView('application'),
+    title: 'Application',
+    nav: 'grammar',
+  },
+  {
+    pattern: '/grammaire/identification',
+    view: practiceView('identification'),
+    title: 'Identification',
+    nav: 'grammar',
+  },
+  { pattern: '/grammaire/pause', view: pauseView, title: 'Lecture en pause', nav: 'grammar' },
 ];
 
 const NAV_ITEMS = [
@@ -66,6 +87,7 @@ const NAV_ITEMS = [
   { id: 'alphabet', href: '#/alphabet', icon: 'ب', label: 'Alphabet', arabicIcon: true },
   { id: 'harakat', href: '#/harakat', icon: 'بَ', label: 'Harakāt', arabicIcon: true },
   { id: 'reading', href: '#/lecture', icon: 'كَتَبَ', label: 'Lecture', arabicIcon: true },
+  { id: 'grammar', href: '#/grammaire', icon: 'ال', label: 'Grammaire', arabicIcon: true },
 ];
 
 const main = h('main', { id: 'main' });
