@@ -1,0 +1,1054 @@
+{
+  "version": 1,
+  "words": [
+    {
+      "id": "min",
+      "level": 1,
+      "text": "مِنْ",
+      "transliteration": "min",
+      "translation": "de, à partir de",
+      "segments": [
+        {
+          "letterId": "mim",
+          "marks": ["kasra"],
+          "text": "مِ",
+          "sound": "mi"
+        },
+        {
+          "letterId": "nun",
+          "marks": ["sukun"],
+          "text": "نْ",
+          "sound": "n"
+        }
+      ],
+      "audio": "audio/mots/min.mp3"
+    },
+    {
+      "id": "an",
+      "level": 1,
+      "text": "عَنْ",
+      "transliteration": "ʿan",
+      "translation": "au sujet de",
+      "segments": [
+        {
+          "letterId": "ayn",
+          "marks": ["fatha"],
+          "text": "عَ",
+          "sound": "ʿa"
+        },
+        {
+          "letterId": "nun",
+          "marks": ["sukun"],
+          "text": "نْ",
+          "sound": "n"
+        }
+      ],
+      "audio": "audio/mots/an.mp3"
+    },
+    {
+      "id": "qul",
+      "level": 1,
+      "text": "قُلْ",
+      "transliteration": "qul",
+      "translation": "dis !",
+      "segments": [
+        {
+          "letterId": "qaf",
+          "marks": ["damma"],
+          "text": "قُ",
+          "sound": "qu"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["sukun"],
+          "text": "لْ",
+          "sound": "l"
+        }
+      ],
+      "audio": "audio/mots/qul.mp3"
+    },
+    {
+      "id": "lam",
+      "level": 1,
+      "text": "لَمْ",
+      "transliteration": "lam",
+      "translation": "ne… pas (au passé)",
+      "segments": [
+        {
+          "letterId": "lam",
+          "marks": ["fatha"],
+          "text": "لَ",
+          "sound": "la"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["sukun"],
+          "text": "مْ",
+          "sound": "m"
+        }
+      ],
+      "audio": "audio/mots/lam.mp3"
+    },
+    {
+      "id": "huwa",
+      "level": 1,
+      "text": "هُوَ",
+      "transliteration": "huwa",
+      "translation": "il, lui",
+      "segments": [
+        {
+          "letterId": "ha",
+          "marks": ["damma"],
+          "text": "هُ",
+          "sound": "hu"
+        },
+        {
+          "letterId": "waw",
+          "marks": ["fatha"],
+          "text": "وَ",
+          "sound": "wa"
+        }
+      ],
+      "audio": "audio/mots/huwa.mp3"
+    },
+    {
+      "id": "hiya",
+      "level": 1,
+      "text": "هِيَ",
+      "transliteration": "hiya",
+      "translation": "elle",
+      "segments": [
+        {
+          "letterId": "ha",
+          "marks": ["kasra"],
+          "text": "هِ",
+          "sound": "hi"
+        },
+        {
+          "letterId": "ya",
+          "marks": ["fatha"],
+          "text": "يَ",
+          "sound": "ya"
+        }
+      ],
+      "audio": "audio/mots/hiya.mp3"
+    },
+    {
+      "id": "rabbi",
+      "level": 1,
+      "text": "رَبِّ",
+      "transliteration": "rabbi",
+      "translation": "mon Seigneur",
+      "segments": [
+        {
+          "letterId": "ra",
+          "marks": ["fatha"],
+          "text": "رَ",
+          "sound": "ra"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["shadda", "kasra"],
+          "text": "بِّ",
+          "sound": "bbi"
+        }
+      ],
+      "audio": "audio/mots/rabbi.mp3"
+    },
+    {
+      "id": "kataba",
+      "level": 1,
+      "text": "كَتَبَ",
+      "transliteration": "kataba",
+      "translation": "il a écrit",
+      "segments": [
+        {
+          "letterId": "kaf",
+          "marks": ["fatha"],
+          "text": "كَ",
+          "sound": "ka"
+        },
+        {
+          "letterId": "ta",
+          "marks": ["fatha"],
+          "text": "تَ",
+          "sound": "ta"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["fatha"],
+          "text": "بَ",
+          "sound": "ba"
+        }
+      ],
+      "audio": "audio/mots/kataba.mp3"
+    },
+    {
+      "id": "khalaqa",
+      "level": 1,
+      "text": "خَلَقَ",
+      "transliteration": "ḫalaqa",
+      "translation": "il a créé",
+      "segments": [
+        {
+          "letterId": "kha",
+          "marks": ["fatha"],
+          "text": "خَ",
+          "sound": "ḫa"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["fatha"],
+          "text": "لَ",
+          "sound": "la"
+        },
+        {
+          "letterId": "qaf",
+          "marks": ["fatha"],
+          "text": "قَ",
+          "sound": "qa"
+        }
+      ],
+      "audio": "audio/mots/khalaqa.mp3"
+    },
+    {
+      "id": "dhahaba",
+      "level": 1,
+      "text": "ذَهَبَ",
+      "transliteration": "ḏahaba",
+      "translation": "il est parti",
+      "segments": [
+        {
+          "letterId": "dhal",
+          "marks": ["fatha"],
+          "text": "ذَ",
+          "sound": "ḏa"
+        },
+        {
+          "letterId": "ha",
+          "marks": ["fatha"],
+          "text": "هَ",
+          "sound": "ha"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["fatha"],
+          "text": "بَ",
+          "sound": "ba"
+        }
+      ],
+      "audio": "audio/mots/dhahaba.mp3"
+    },
+    {
+      "id": "qalam",
+      "level": 1,
+      "text": "قَلَمٌ",
+      "transliteration": "qalamun",
+      "translation": "un calame, un stylo",
+      "segments": [
+        {
+          "letterId": "qaf",
+          "marks": ["fatha"],
+          "text": "قَ",
+          "sound": "qa"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["fatha"],
+          "text": "لَ",
+          "sound": "la"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["dammatan"],
+          "text": "مٌ",
+          "sound": "mun"
+        }
+      ],
+      "audio": "audio/mots/qalam.mp3"
+    },
+    {
+      "id": "yad",
+      "level": 1,
+      "text": "يَدٌ",
+      "transliteration": "yadun",
+      "translation": "une main",
+      "segments": [
+        {
+          "letterId": "ya",
+          "marks": ["fatha"],
+          "text": "يَ",
+          "sound": "ya"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["dammatan"],
+          "text": "دٌ",
+          "sound": "dun"
+        }
+      ],
+      "audio": "audio/mots/yad.mp3"
+    },
+    {
+      "id": "bab",
+      "level": 1,
+      "text": "بَابٌ",
+      "transliteration": "bābun",
+      "translation": "une porte",
+      "segments": [
+        {
+          "letterId": "ba",
+          "marks": ["fatha"],
+          "text": "بَ",
+          "sound": "ba"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["dammatan"],
+          "text": "بٌ",
+          "sound": "bun"
+        }
+      ],
+      "audio": "audio/mots/bab.mp3"
+    },
+    {
+      "id": "nur",
+      "level": 1,
+      "text": "نُورٌ",
+      "transliteration": "nūrun",
+      "translation": "une lumière",
+      "segments": [
+        {
+          "letterId": "nun",
+          "marks": ["damma"],
+          "text": "نُ",
+          "sound": "nu"
+        },
+        {
+          "letterId": "waw",
+          "marks": [],
+          "text": "و",
+          "sound": "ū",
+          "role": "madd"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["dammatan"],
+          "text": "رٌ",
+          "sound": "run"
+        }
+      ],
+      "audio": "audio/mots/nur.mp3"
+    },
+    {
+      "id": "din",
+      "level": 1,
+      "text": "دِينٌ",
+      "transliteration": "dīnun",
+      "translation": "une religion",
+      "segments": [
+        {
+          "letterId": "dal",
+          "marks": ["kasra"],
+          "text": "دِ",
+          "sound": "di"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "nun",
+          "marks": ["dammatan"],
+          "text": "نٌ",
+          "sound": "nun"
+        }
+      ],
+      "audio": "audio/mots/din.mp3"
+    },
+    {
+      "id": "ilm",
+      "level": 1,
+      "text": "عِلْمٌ",
+      "transliteration": "ʿilmun",
+      "translation": "un savoir, une science",
+      "segments": [
+        {
+          "letterId": "ayn",
+          "marks": ["kasra"],
+          "text": "عِ",
+          "sound": "ʿi"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["sukun"],
+          "text": "لْ",
+          "sound": "l"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["dammatan"],
+          "text": "مٌ",
+          "sound": "mun"
+        }
+      ],
+      "audio": "audio/mots/ilm.mp3"
+    },
+    {
+      "id": "shams",
+      "level": 1,
+      "text": "شَمْسٌ",
+      "transliteration": "šamsun",
+      "translation": "un soleil",
+      "segments": [
+        {
+          "letterId": "shin",
+          "marks": ["fatha"],
+          "text": "شَ",
+          "sound": "ša"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["sukun"],
+          "text": "مْ",
+          "sound": "m"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["dammatan"],
+          "text": "سٌ",
+          "sound": "sun"
+        }
+      ],
+      "audio": "audio/mots/shams.mp3"
+    },
+    {
+      "id": "malik",
+      "level": 1,
+      "text": "مَلِكٌ",
+      "transliteration": "malikun",
+      "translation": "un roi",
+      "segments": [
+        {
+          "letterId": "mim",
+          "marks": ["fatha"],
+          "text": "مَ",
+          "sound": "ma"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["kasra"],
+          "text": "لِ",
+          "sound": "li"
+        },
+        {
+          "letterId": "kaf",
+          "marks": ["dammatan"],
+          "text": "كٌ",
+          "sound": "kun"
+        }
+      ],
+      "audio": "audio/mots/malik.mp3"
+    },
+    {
+      "id": "kitab",
+      "level": 2,
+      "text": "كِتَابٌ",
+      "transliteration": "kitābun",
+      "translation": "un livre",
+      "segments": [
+        {
+          "letterId": "kaf",
+          "marks": ["kasra"],
+          "text": "كِ",
+          "sound": "ki"
+        },
+        {
+          "letterId": "ta",
+          "marks": ["fatha"],
+          "text": "تَ",
+          "sound": "ta"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["dammatan"],
+          "text": "بٌ",
+          "sound": "bun"
+        }
+      ],
+      "audio": "audio/mots/kitab.mp3"
+    },
+    {
+      "id": "masjid",
+      "level": 2,
+      "text": "مَسْجِدٌ",
+      "transliteration": "masǧidun",
+      "translation": "une mosquée",
+      "segments": [
+        {
+          "letterId": "mim",
+          "marks": ["fatha"],
+          "text": "مَ",
+          "sound": "ma"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["sukun"],
+          "text": "سْ",
+          "sound": "s"
+        },
+        {
+          "letterId": "jim",
+          "marks": ["kasra"],
+          "text": "جِ",
+          "sound": "ǧi"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["dammatan"],
+          "text": "دٌ",
+          "sound": "dun"
+        }
+      ],
+      "audio": "audio/mots/masjid.mp3"
+    },
+    {
+      "id": "rasul",
+      "level": 2,
+      "text": "رَسُولٌ",
+      "transliteration": "rasūlun",
+      "translation": "un messager",
+      "segments": [
+        {
+          "letterId": "ra",
+          "marks": ["fatha"],
+          "text": "رَ",
+          "sound": "ra"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["damma"],
+          "text": "سُ",
+          "sound": "su"
+        },
+        {
+          "letterId": "waw",
+          "marks": [],
+          "text": "و",
+          "sound": "ū",
+          "role": "madd"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["dammatan"],
+          "text": "لٌ",
+          "sound": "lun"
+        }
+      ],
+      "audio": "audio/mots/rasul.mp3"
+    },
+    {
+      "id": "rahim",
+      "level": 2,
+      "text": "رَحِيمٌ",
+      "transliteration": "raḥīmun",
+      "translation": "très miséricordieux",
+      "segments": [
+        {
+          "letterId": "ra",
+          "marks": ["fatha"],
+          "text": "رَ",
+          "sound": "ra"
+        },
+        {
+          "letterId": "hha",
+          "marks": ["kasra"],
+          "text": "حِ",
+          "sound": "ḥi"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["dammatan"],
+          "text": "مٌ",
+          "sound": "mun"
+        }
+      ],
+      "audio": "audio/mots/rahim.mp3"
+    },
+    {
+      "id": "karim",
+      "level": 2,
+      "text": "كَرِيمٌ",
+      "transliteration": "karīmun",
+      "translation": "généreux, noble",
+      "segments": [
+        {
+          "letterId": "kaf",
+          "marks": ["fatha"],
+          "text": "كَ",
+          "sound": "ka"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["kasra"],
+          "text": "رِ",
+          "sound": "ri"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["dammatan"],
+          "text": "مٌ",
+          "sound": "mun"
+        }
+      ],
+      "audio": "audio/mots/karim.mp3"
+    },
+    {
+      "id": "muslim",
+      "level": 2,
+      "text": "مُسْلِمٌ",
+      "transliteration": "muslimun",
+      "translation": "un musulman",
+      "segments": [
+        {
+          "letterId": "mim",
+          "marks": ["damma"],
+          "text": "مُ",
+          "sound": "mu"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["sukun"],
+          "text": "سْ",
+          "sound": "s"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["kasra"],
+          "text": "لِ",
+          "sound": "li"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["dammatan"],
+          "text": "مٌ",
+          "sound": "mun"
+        }
+      ],
+      "audio": "audio/mots/muslim.mp3"
+    },
+    {
+      "id": "muhammad",
+      "level": 2,
+      "text": "مُحَمَّدٌ",
+      "transliteration": "muḥammadun",
+      "translation": "Muḥammad (prénom)",
+      "segments": [
+        {
+          "letterId": "mim",
+          "marks": ["damma"],
+          "text": "مُ",
+          "sound": "mu"
+        },
+        {
+          "letterId": "hha",
+          "marks": ["fatha"],
+          "text": "حَ",
+          "sound": "ḥa"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["shadda", "fatha"],
+          "text": "مَّ",
+          "sound": "mma"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["dammatan"],
+          "text": "دٌ",
+          "sound": "dun"
+        }
+      ],
+      "audio": "audio/mots/muhammad.mp3"
+    },
+    {
+      "id": "shukran",
+      "level": 2,
+      "text": "شُكْرًا",
+      "transliteration": "šukran",
+      "translation": "merci",
+      "segments": [
+        {
+          "letterId": "shin",
+          "marks": ["damma"],
+          "text": "شُ",
+          "sound": "šu"
+        },
+        {
+          "letterId": "kaf",
+          "marks": ["sukun"],
+          "text": "كْ",
+          "sound": "k"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["fathatan"],
+          "text": "رً",
+          "sound": "ran"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "",
+          "role": "silent"
+        }
+      ],
+      "audio": "audio/mots/shukran.mp3"
+    },
+    {
+      "id": "sami",
+      "level": 2,
+      "text": "سَمِيعٌ",
+      "transliteration": "samīʿun",
+      "translation": "qui entend tout",
+      "segments": [
+        {
+          "letterId": "sin",
+          "marks": ["fatha"],
+          "text": "سَ",
+          "sound": "sa"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["kasra"],
+          "text": "مِ",
+          "sound": "mi"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "ayn",
+          "marks": ["dammatan"],
+          "text": "عٌ",
+          "sound": "ʿun"
+        }
+      ],
+      "audio": "audio/mots/sami.mp3"
+    },
+    {
+      "id": "basir",
+      "level": 2,
+      "text": "بَصِيرٌ",
+      "transliteration": "baṣīrun",
+      "translation": "qui voit tout",
+      "segments": [
+        {
+          "letterId": "ba",
+          "marks": ["fatha"],
+          "text": "بَ",
+          "sound": "ba"
+        },
+        {
+          "letterId": "sad",
+          "marks": ["kasra"],
+          "text": "صِ",
+          "sound": "ṣi"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["dammatan"],
+          "text": "رٌ",
+          "sound": "run"
+        }
+      ],
+      "audio": "audio/mots/basir.mp3"
+    },
+    {
+      "id": "kabir",
+      "level": 2,
+      "text": "كَبِيرٌ",
+      "transliteration": "kabīrun",
+      "translation": "grand",
+      "segments": [
+        {
+          "letterId": "kaf",
+          "marks": ["fatha"],
+          "text": "كَ",
+          "sound": "ka"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["kasra"],
+          "text": "بِ",
+          "sound": "bi"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["dammatan"],
+          "text": "رٌ",
+          "sound": "run"
+        }
+      ],
+      "audio": "audio/mots/kabir.mp3"
+    },
+    {
+      "id": "saghir",
+      "level": 2,
+      "text": "صَغِيرٌ",
+      "transliteration": "ṣaġīrun",
+      "translation": "petit",
+      "segments": [
+        {
+          "letterId": "sad",
+          "marks": ["fatha"],
+          "text": "صَ",
+          "sound": "ṣa"
+        },
+        {
+          "letterId": "ghayn",
+          "marks": ["kasra"],
+          "text": "غِ",
+          "sound": "ġi"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["dammatan"],
+          "text": "رٌ",
+          "sound": "run"
+        }
+      ],
+      "audio": "audio/mots/saghir.mp3"
+    },
+    {
+      "id": "jamil",
+      "level": 2,
+      "text": "جَمِيلٌ",
+      "transliteration": "ǧamīlun",
+      "translation": "beau",
+      "segments": [
+        {
+          "letterId": "jim",
+          "marks": ["fatha"],
+          "text": "جَ",
+          "sound": "ǧa"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["kasra"],
+          "text": "مِ",
+          "sound": "mi"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["dammatan"],
+          "text": "لٌ",
+          "sound": "lun"
+        }
+      ],
+      "audio": "audio/mots/jamil.mp3"
+    },
+    {
+      "id": "alim",
+      "level": 2,
+      "text": "عَلِيمٌ",
+      "transliteration": "ʿalīmun",
+      "translation": "qui sait tout",
+      "segments": [
+        {
+          "letterId": "ayn",
+          "marks": ["fatha"],
+          "text": "عَ",
+          "sound": "ʿa"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["kasra"],
+          "text": "لِ",
+          "sound": "li"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["dammatan"],
+          "text": "مٌ",
+          "sound": "mun"
+        }
+      ],
+      "audio": "audio/mots/alim.mp3"
+    },
+    {
+      "id": "sirat",
+      "level": 2,
+      "text": "صِرَاطٌ",
+      "transliteration": "ṣirāṭun",
+      "translation": "un chemin",
+      "segments": [
+        {
+          "letterId": "sad",
+          "marks": ["kasra"],
+          "text": "صِ",
+          "sound": "ṣi"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["fatha"],
+          "text": "رَ",
+          "sound": "ra"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "tta",
+          "marks": ["dammatan"],
+          "text": "طٌ",
+          "sound": "ṭun"
+        }
+      ],
+      "audio": "audio/mots/sirat.mp3"
+    },
+    {
+      "id": "yalamu",
+      "level": 2,
+      "text": "يَعْلَمُ",
+      "transliteration": "yaʿlamu",
+      "translation": "il sait",
+      "segments": [
+        {
+          "letterId": "ya",
+          "marks": ["fatha"],
+          "text": "يَ",
+          "sound": "ya"
+        },
+        {
+          "letterId": "ayn",
+          "marks": ["sukun"],
+          "text": "عْ",
+          "sound": "ʿ"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["fatha"],
+          "text": "لَ",
+          "sound": "la"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["damma"],
+          "text": "مُ",
+          "sound": "mu"
+        }
+      ],
+      "audio": "audio/mots/yalamu.mp3"
+    },
+    {
+      "id": "nabudu",
+      "level": 2,
+      "text": "نَعْبُدُ",
+      "transliteration": "naʿbudu",
+      "translation": "nous adorons",
+      "segments": [
+        {
+          "letterId": "nun",
+          "marks": ["fatha"],
+          "text": "نَ",
+          "sound": "na"
+        },
+        {
+          "letterId": "ayn",
+          "marks": ["sukun"],
+          "text": "عْ",
+          "sound": "ʿ"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["damma"],
+          "text": "بُ",
+          "sound": "bu"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["damma"],
+          "text": "دُ",
+          "sound": "du"
+        }
+      ],
+      "audio": "audio/mots/nabudu.mp3"
+    }
+  ]
+}
