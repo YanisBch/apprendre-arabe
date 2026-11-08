@@ -9,3 +9,8 @@ coverage/
 .idea/
 .DS_Store
 *.log
+
+# Audio provisoire, téléchargé pour un usage local uniquement (droits non accordés
+# pour la redistribution). Retirer cette règle quand des enregistrements sous
+# licence compatible seront ajoutés : voir docs/audio.md.
+public/audio/alphabet/*.mp3
