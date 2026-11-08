@@ -90,14 +90,14 @@ export function guidedReadingView(container) {
       ),
       h(
         'div',
-        { class: 'pager' },
+        { class: index > 0 ? 'pager' : 'stack' },
         index > 0
           ? h(
               'button',
               { class: 'btn', type: 'button', onclick: () => showStep(word, index - 1, { isNew }) },
               '← Précédente',
             )
-          : h('span'),
+          : null,
         h(
           'button',
           {

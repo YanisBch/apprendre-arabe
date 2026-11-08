@@ -104,7 +104,7 @@ export function dictationView(container) {
       status.dataset.result = isCorrect ? 'correct' : 'wrong';
       status.textContent = isCorrect
         ? '✓ Bravo, sans erreur !'
-        : '✓ Mot reconstitué (avec des erreurs).';
+        : 'Mot reconstitué, avec des erreurs : il reviendra plus souvent.';
       details.hidden = false;
       nextButton.hidden = false;
       nextButton.focus();
