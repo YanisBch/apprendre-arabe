@@ -1,0 +1,11 @@
+# Dépendances et fichiers générés
+node_modules/
+dist/
+dev-dist/
+coverage/
+
+# Fichiers d'éditeur et système
+.vscode/
+.idea/
+.DS_Store
+*.log
