@@ -13,6 +13,16 @@
         "L’alif de l’article se prononce « a » en début de lecture. Après une voyelle, il ne se prononce pas (liaison) : wa-l-qamari."
       ],
       "modes": ["application", "identification"],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      },
       "examples": [
         {
           "kind": "verse",
@@ -76,6 +86,16 @@
         "Repère : les lettres solaires se prononcent avec la pointe de la langue, comme le lām lui-même."
       ],
       "modes": ["application", "identification"],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      },
       "examples": [
         {
           "kind": "verse",
@@ -139,6 +159,16 @@
         "Certains noms ne prennent jamais le tanwīn : le duel (-āni), le pluriel externe masculin (-ūna), ainsi que certains noms propres et pluriels."
       ],
       "modes": ["application"],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      },
       "examples": [
         {
           "kind": "verse",
@@ -202,6 +232,16 @@
         "En liaison, quand on enchaîne avec le mot suivant, on prononce le mot en entier, avec sa voyelle finale."
       ],
       "modes": ["pause"],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      },
       "examples": [
         {
           "kind": "verse",
@@ -265,6 +305,16 @@
         "En fin de mot, après un sukūn ou une voyelle longue, elle s’écrit seule (ء) : samāʾun, šayʾun."
       ],
       "modes": ["identification"],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      },
       "examples": [
         {
           "kind": "word",
@@ -328,6 +378,16 @@
         "Avec un fatḥatān, elle ne prend pas d’alif : raḥmatan (رَحْمَةً)."
       ],
       "modes": ["pause"],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      },
       "examples": [
         {
           "kind": "verse",
@@ -391,6 +451,16 @@
         "Le genre commande l’accord des adjectifs, des verbes et des pronoms (huwa / hiya)."
       ],
       "modes": ["identification"],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      },
       "examples": [
         {
           "kind": "word",
@@ -454,6 +524,16 @@
         "Beaucoup de noms ont un pluriel « brisé » qui change la forme interne du mot : kitāb → kutub, rasūl → rusul. Il s’apprend avec le singulier."
       ],
       "modes": ["identification"],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      },
       "examples": [
         {
           "kind": "verse",
@@ -517,6 +597,16 @@
         "Devant un article, le mīm de هُمْ et de أَنْتُمْ prend un ḍamma de liaison : humu l-mufliḥūn."
       ],
       "modes": ["identification"],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      },
       "examples": [
         {
           "kind": "verse",

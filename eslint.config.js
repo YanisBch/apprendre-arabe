@@ -23,7 +23,7 @@ export default [
   },
   {
     // Les fichiers de configuration s'exécutent dans Node.
-    files: ['*.config.js', 'tools/**/*.js'],
+    files: ['*.config.js', 'tools/**/*.js', 'scripts/**/*.mjs'],
     languageOptions: { globals: { ...globals.node } },
   },
 ];

@@ -151,6 +151,7 @@ describe('rules.json', () => {
 
   it.each(rules.map((r) => [r.id, r]))('%s : explication et deux exemples', (_id, r) => {
     expect(r.title && r.summary).toBeTruthy();
+    expectProvenance(r);
     expect(r.explanation.length).toBeGreaterThanOrEqual(2);
     expect(r.modes.length).toBeGreaterThan(0);
     r.modes.forEach((m) => expect(['application', 'identification', 'pause']).toContain(m));

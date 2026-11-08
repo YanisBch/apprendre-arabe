@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "icons": "pwa-assets-generator"
+    "icons": "pwa-assets-generator",
+    "check:content": "node scripts/check-content.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
