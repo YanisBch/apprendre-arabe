@@ -1,7 +1,8 @@
 // Progression de l'apprenant, répartie en collections :
 //   - letters : les 28 lettres (v1) ;
 //   - harakat : les signes de vocalisation (v2) ;
-//   - words   : les mots vocalisés (v2).
+//   - words   : les mots vocalisés (v2) ;
+//   - grammar : les règles de grammaire (v3).
 // Chaque élément suivi a le même état de répétition espacée (voir spacedRepetition.js).
 // Toutes les fonctions sont pures : elles renvoient un nouvel objet
 // au lieu de modifier celui qu'on leur passe.
@@ -13,10 +14,10 @@ import { MASTERY_LEVEL, applyAnswer, createLetterState, isDue } from './spacedRe
  * À incrémenter à chaque changement de format, en ajoutant une migration
  * dans migrations.js.
  */
-export const PROGRESS_VERSION = 2;
+export const PROGRESS_VERSION = 3;
 
 /** Collections suivies dans la progression. */
-export const COLLECTIONS = ['letters', 'harakat', 'words'];
+export const COLLECTIONS = ['letters', 'harakat', 'words', 'grammar'];
 
 /** Nombre minimal d'éléments découverts pour débloquer les exercices d'une collection. */
 export const MIN_LETTERS_FOR_EXERCISES = 4;
@@ -24,18 +25,19 @@ export const MIN_LETTERS_FOR_EXERCISES = 4;
 /**
  * @typedef {import('./spacedRepetition.js').LetterState} ItemState
  * @typedef {ItemState} LetterState
- * @typedef {'letters' | 'harakat' | 'words'} Collection
+ * @typedef {'letters' | 'harakat' | 'words' | 'grammar'} Collection
  * @typedef {{
  *   version: number,
  *   letters: Record<string, ItemState>,
  *   harakat: Record<string, ItemState>,
  *   words: Record<string, ItemState>,
+ *   grammar: Record<string, ItemState>,
  * }} Progress
  */
 
 /** @returns {Progress} */
 export function createEmptyProgress() {
-  return { version: PROGRESS_VERSION, letters: {}, harakat: {}, words: {} };
+  return { version: PROGRESS_VERSION, letters: {}, harakat: {}, words: {}, grammar: {} };
 }
 
 // ---------- Fonctions génériques (toutes collections) ----------

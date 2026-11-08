@@ -8,7 +8,17 @@
 // Ne jamais modifier une migration déjà publiée : des utilisateurs ont peut-être
 // encore des données dans ce format.
 
-import { COLLECTIONS, PROGRESS_VERSION } from './progress.js';
+import { PROGRESS_VERSION } from './progress.js';
+
+/**
+ * Collections attendues pour chaque version du format.
+ * @type {Record<number, string[]>}
+ */
+export const COLLECTIONS_BY_VERSION = {
+  1: ['letters'],
+  2: ['letters', 'harakat', 'words'],
+  3: ['letters', 'harakat', 'words', 'grammar'],
+};
 
 /**
  * Migrations indexées par la version de départ.
@@ -23,6 +33,15 @@ export const MIGRATIONS = {
     harakat: {},
     words: {},
   }),
+  // v2 → v3 : ajout de la collection « grammar » (règles de grammaire).
+  // Les lettres, signes et mots sont conservés sans aucune modification.
+  2: (data) => ({
+    version: 3,
+    letters: data.letters,
+    harakat: data.harakat,
+    words: data.words,
+    grammar: {},
+  }),
 };
 
 /**
@@ -33,9 +52,8 @@ export const MIGRATIONS = {
 export function isValidProgress(data) {
   if (typeof data !== 'object' || data === null) return false;
   const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
-  if (data.version === 1) return isObject(data.letters);
-  if (data.version === PROGRESS_VERSION) return COLLECTIONS.every((c) => isObject(data[c]));
-  return false;
+  const expected = COLLECTIONS_BY_VERSION[data.version];
+  return Boolean(expected) && expected.every((c) => isObject(data[c]));
 }
 
 /**

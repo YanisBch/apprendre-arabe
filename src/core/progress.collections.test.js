@@ -13,8 +13,15 @@ import { MASTERY_LEVEL } from './spacedRepetition.js';
 const NOW = 1_700_000_000_000;
 
 describe('collections', () => {
-  it('une progression vide contient les trois collections', () => {
-    expect(createEmptyProgress()).toEqual({ version: 2, letters: {}, harakat: {}, words: {} });
+  it('une progression vide contient toutes les collections', () => {
+    // v3 : ajout de la collection « grammar ».
+    expect(createEmptyProgress()).toEqual({
+      version: 3,
+      letters: {},
+      harakat: {},
+      words: {},
+      grammar: {},
+    });
   });
 
   it('getStates tolère une collection absente', () => {

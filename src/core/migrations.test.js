@@ -42,7 +42,8 @@ describe('migrate', () => {
   });
 
   it('v1 → v2 : conserve les lettres à l’identique et ajoute les nouvelles collections', () => {
-    const migrated = migrate(V1_DATA);
+    // v3 : on teste l'étape v1 → v2 seule (migrate() va désormais jusqu'à la v3).
+    const migrated = MIGRATIONS[1](V1_DATA);
     expect(migrated).toEqual({
       version: 2,
       letters: V1_DATA.letters,

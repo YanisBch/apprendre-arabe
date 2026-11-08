@@ -7,7 +7,7 @@ import {
   migrationBackupKey,
   saveProgress,
 } from './storage.js';
-import { createEmptyProgress, recordItemAnswer } from './progress.js';
+import { PROGRESS_VERSION, createEmptyProgress, recordItemAnswer } from './progress.js';
 import { memoryStorage } from '../test-utils/memoryStorage.js';
 
 const V1_RAW = JSON.stringify({
@@ -18,7 +18,7 @@ const V1_RAW = JSON.stringify({
 describe('chargement d’une progression v1', () => {
   it('migre vers la version actuelle sans perdre les lettres', () => {
     const progress = loadProgress(memoryStorage({ [STORAGE_KEY]: V1_RAW }));
-    expect(progress.version).toBe(2);
+    expect(progress.version).toBe(PROGRESS_VERSION); // v3 : la migration va jusqu'à la version actuelle
     expect(progress.letters.ba.level).toBe(3);
     expect(progress.harakat).toEqual({});
     expect(progress.words).toEqual({});
