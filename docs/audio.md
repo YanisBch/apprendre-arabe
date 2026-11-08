@@ -108,6 +108,88 @@ Dans `public/audio/fatiha/`, un fichier par verset : `001-001.mp3` à `001-006.m
 un récitant reconnu, avec une **licence qui autorise la redistribution**, et le citer dans
 le README.
 
+## Grammaire (v3)
+
+Exemples des règles, dans `public/audio/grammaire/` (2 par règle). Pour les versets, un
+récitant reconnu, avec une licence qui autorise la redistribution.
+
+| Règle        | Exemple     | Fichier attendu                             |
+| ------------ | ----------- | ------------------------------------------- |
+| article_moon | Coran 91:2  | `public/audio/grammaire/article-moon-1.mp3` |
+| article_moon | الْكِتَابُ  | `public/audio/grammaire/article-moon-2.mp3` |
+| article_sun  | Coran 1:1   | `public/audio/grammaire/article-sun-1.mp3`  |
+| article_sun  | النُّورُ    | `public/audio/grammaire/article-sun-2.mp3`  |
+| tanwin       | Coran 112:4 | `public/audio/grammaire/tanwin-1.mp3`       |
+| tanwin       | كِتَابٌ     | `public/audio/grammaire/tanwin-2.mp3`       |
+| pause        | Coran 1:2   | `public/audio/grammaire/pause-1.mp3`        |
+| pause        | كِتَابٌ     | `public/audio/grammaire/pause-2.mp3`        |
+| hamza        | أَرْضٌ      | `public/audio/grammaire/hamza-1.mp3`        |
+| hamza        | مُؤْمِنٌ    | `public/audio/grammaire/hamza-2.mp3`        |
+| ta_marbuta   | Coran 2:43  | `public/audio/grammaire/ta-marbuta-1.mp3`   |
+| ta_marbuta   | رَحْمَةٌ    | `public/audio/grammaire/ta-marbuta-2.mp3`   |
+| gender       | جَنَّةٌ     | `public/audio/grammaire/gender-1.mp3`       |
+| gender       | شَمْسٌ      | `public/audio/grammaire/gender-2.mp3`       |
+| number       | Coran 55:46 | `public/audio/grammaire/number-1.mp3`       |
+| number       | مُؤْمِنُونَ | `public/audio/grammaire/number-2.mp3`       |
+| pronouns     | Coran 3:2   | `public/audio/grammaire/pronouns-1.mp3`     |
+| pronouns     | Coran 15:9  | `public/audio/grammaire/pronouns-2.mp3`     |
+
+Noms, dans `public/audio/noms/` (forme indéfinie, en liaison) :
+
+| Nom         | Translittération | Fichier attendu                  |
+| ----------- | ---------------- | -------------------------------- |
+| كِتَابٌ     | kitābun          | `public/audio/noms/kitab.mp3`    |
+| كُتُبٌ      | kutubun          | `public/audio/noms/kutub.mp3`    |
+| شَمْسٌ      | šamsun           | `public/audio/noms/shams.mp3`    |
+| قَمَرٌ      | qamarun          | `public/audio/noms/qamar.mp3`    |
+| نُورٌ       | nūrun            | `public/audio/noms/nur.mp3`      |
+| دِينٌ       | dīnun            | `public/audio/noms/din.mp3`      |
+| صِرَاطٌ     | ṣirāṭun          | `public/audio/noms/sirat.mp3`    |
+| نَارٌ       | nārun            | `public/audio/noms/nar.mp3`      |
+| صَلَاةٌ     | ṣalātun          | `public/audio/noms/salah.mp3`    |
+| زَكَاةٌ     | zakātun          | `public/audio/noms/zakah.mp3`    |
+| جَنَّةٌ     | ǧannatun         | `public/audio/noms/jannah.mp3`   |
+| جَنَّتَانِ  | ǧannatāni        | `public/audio/noms/jannatan.mp3` |
+| جَنَّاتٌ    | ǧannātun         | `public/audio/noms/jannat.mp3`   |
+| رَحْمَةٌ    | raḥmatun         | `public/audio/noms/rahmah.mp3`   |
+| كَلِمَةٌ    | kalimatun        | `public/audio/noms/kalimah.mp3`  |
+| أَرْضٌ      | arḍun            | `public/audio/noms/ard.mp3`      |
+| سَمَاءٌ     | samāʾun          | `public/audio/noms/sama.mp3`     |
+| إِيمَانٌ    | īmānun           | `public/audio/noms/iman.mp3`     |
+| مُؤْمِنٌ    | muʾminun         | `public/audio/noms/mumin.mp3`    |
+| مُؤْمِنُونَ | muʾminūna        | `public/audio/noms/muminun.mp3`  |
+| مُؤْمِنَاتٌ | muʾminātun       | `public/audio/noms/muminat.mp3`  |
+| بِئْرٌ      | biʾrun           | `public/audio/noms/bir.mp3`      |
+| شَيْءٌ      | šayʾun           | `public/audio/noms/shay.mp3`     |
+| مَاءٌ       | māʾun            | `public/audio/noms/maa.mp3`      |
+| رَسُولٌ     | rasūlun          | `public/audio/noms/rasul.mp3`    |
+| رُسُلٌ      | rusulun          | `public/audio/noms/rusul.mp3`    |
+| رَجُلٌ      | raǧulun          | `public/audio/noms/rajul.mp3`    |
+| رَجُلَانِ   | raǧulāni         | `public/audio/noms/rajulan.mp3`  |
+| رِجَالٌ     | riǧālun          | `public/audio/noms/rijal.mp3`    |
+| بَحْرٌ      | baḥrun           | `public/audio/noms/bahr.mp3`     |
+| بَحْرَانِ   | baḥrāni          | `public/audio/noms/bahran.mp3`   |
+| لَيْلٌ      | laylun           | `public/audio/noms/layl.mp3`     |
+| يَوْمٌ      | yawmun           | `public/audio/noms/yawm.mp3`     |
+| قَلْبٌ      | qalbun           | `public/audio/noms/qalb.mp3`     |
+| نَفْسٌ      | nafsun           | `public/audio/noms/nafs.mp3`     |
+| مَسْجِدٌ    | masǧidun         | `public/audio/noms/masjid.mp3`   |
+| ذِكْرٌ      | ḏikrun           | `public/audio/noms/dhikr.mp3`    |
+| عِلْمٌ      | ʿilmun           | `public/audio/noms/ilm.mp3`      |
+
+Pronoms, dans `public/audio/pronoms/` :
+
+| Pronom   | Translittération | Fichier attendu                  |
+| -------- | ---------------- | -------------------------------- |
+| أَنَا    | anā              | `public/audio/pronoms/ana.mp3`   |
+| نَحْنُ   | naḥnu            | `public/audio/pronoms/nahnu.mp3` |
+| أَنْتَ   | anta             | `public/audio/pronoms/anta.mp3`  |
+| أَنْتُمْ | antum            | `public/audio/pronoms/antum.mp3` |
+| هُوَ     | huwa             | `public/audio/pronoms/huwa.mp3`  |
+| هِيَ     | hiya             | `public/audio/pronoms/hiya.mp3`  |
+| هُمْ     | hum              | `public/audio/pronoms/hum.mp3`   |
+| هُنَّ    | hunna            | `public/audio/pronoms/hunna.mp3` |
+
 ## Recommandations
 
 - **Format** : MP3, mono, 64 à 96 kbit/s ; quelques secondes au plus. Les fichiers sont mis

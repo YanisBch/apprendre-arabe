@@ -232,6 +232,116 @@ vérifient que les sons mis bout à bout redonnent la translittération.
 Une erreur de lecture ou de dictée ne compte que pour le mot. Elle ne fait pas baisser le
 niveau des lettres ni des harakāt qu'il contient.
 
+## v3 : grammaire (`src/data/grammar/`, `src/core/grammar/`)
+
+### 27. Découpage en 9 règles ☐
+
+Les 9 règles sont : article et lettres lunaires, article et lettres solaires, tanwīn, pause,
+hamza, tā' marbūṭa, genre, nombre, pronoms. La maîtrise est mesurée **par règle**.
+
+### 28. Sukūn et lettres muettes regroupés avec la pause ☐
+
+Ce rappel fait partie de la règle `pause`. Il cite l'alif après un fatḥatān, l'alif de
+l'article après une voyelle et l'alif qui suit le wāw du pluriel des verbes (قَالُوا).
+
+### 29. Lettres solaires et lunaires ☐ (`core/grammar/article.js`)
+
+- **Solaires** : les 14 lettres ت ث د ذ ر ز س ش ص ض ط ظ ل ن.
+- **Lunaires** : les 14 autres, avec l'alif et la hamza.
+- **Repère donné à l'apprenant** : les lettres solaires se prononcent avec la pointe de la
+  langue.
+- **Orthographe de l'article** : un alif sans signe, comme dans le texte « Simple » de Tanzil.
+- **Translittération** : al-qamaru / aš-šamsu en début de lecture, wa-l-qamari après une
+  voyelle.
+
+### 30. Tanwīn et indéfini ☐ (`core/grammar/tanwin.js`)
+
+- Le passage à l'indéfini garde le cas : al-kitābu → kitābun.
+- L'alif après un fatḥatān est omis sur ة et ء (raḥmatan, samāʾan).
+- Le duel et le pluriel externe masculin ne prennent pas de tanwīn.
+- **Non traité** : les noms diptotes (noms propres, certains pluriels).
+
+### 31. Règles de pause ☐ (`core/grammar/pause.js`)
+
+| Fin de mot            | En pause           |
+| --------------------- | ------------------ |
+| ة                     | se lit « h »       |
+| fatḥatān              | devient « ā »      |
+| ḍammatān, kasratān    | tombent            |
+| voyelle brève finale  | tombe (huwa → huw) |
+| voyelle longue, sukūn | restent            |
+
+**Simplifications** : les nuances rawm et išmām, ainsi que les signes de pause du mushaf,
+ne sont pas traités.
+
+### 32. Hamza ☐ (`core/grammar/hamza.js`)
+
+- **Début de mot** : أ, ou إ avec une kasra.
+- **Milieu de mot** : la voyelle la plus forte choisit le support : i (ئ) > u (ؤ) > a (أ).
+- **Fin de mot** : ء après un sukūn ou une voyelle longue ; sinon, le support de la voyelle
+  précédente.
+- **Translittération** : la hamza initiale n'est pas notée (arḍun).
+- **Simplifications** : l'orthographe coranique particulière et certains cas après ā ne sont
+  pas traités.
+
+### 33. Genre et nombre ☐
+
+- **Féminins sans ة retenus** : šams, arḍ, nār, nafs, biʾr, samāʾ.
+- **Questions de genre** : posées uniquement sur des noms au singulier, car l'accord des
+  pluriels de non-humains est vu plus tard.
+- **Duel** : donné au cas sujet seulement (-āni).
+- **Pluriels** : externes (-ūna, -āt) ou brisés (kutub, rusul, riǧāl).
+
+### 34. Pronoms ☐
+
+- **Les 8 pronoms retenus** : أَنَا, نَحْنُ, أَنْتَ, أَنْتُمْ, هُوَ, هِيَ, هُمْ, هُنَّ.
+- **أَنْتِ est écarté** : il est rare sous forme détachée dans le Coran.
+- **Lecture de أَنَا** : l'alif se lit bref en liaison (ana), long en pause (anā). C'est une
+  exception explicitement testée.
+- **Ḍamma de liaison** : هُمْ et أَنْتُمْ prennent un ḍamma de liaison devant un article
+  (humu l-…).
+- **Orthographe** : les pronoms sont écrits dans l'orthographe courante (أَنْتُمْ, avec sukūn).
+  Tanzil, lui, écrit أَنتُمْ, sans sukūn devant le tā'.
+
+### 35. Noms du lexique ☐ (`nouns.json`, 38 noms)
+
+- **Choix** : les noms sont choisis pour couvrir chaque règle. Leur forme est le dictionnaire
+  au nominatif, hors contexte.
+- **Formes calculées** : les formes définies, de pause et de hamza ont été **calculées par le
+  moteur de règles** puis enregistrées. Un enseignant doit les relire, car le moteur et les
+  données se vérifient l'un l'autre, mais ne remplacent pas une relecture.
+- **Références coraniques** (`quran.references`) : elles sont indicatives et **à vérifier**.
+
+### 36. Modes d'exercice ☐
+
+- **Application**
+  - 4 formes arabes à choisir.
+  - Les erreurs proposées sont typiques : assimilation inversée, tanwīn conservé avec
+    l'article, shadda oubliée, pause écrite à la place du tanwīn.
+- **Identification**
+  - Questions : solaire ou lunaire, genre, nombre, support de la hamza, sens d'un pronom.
+  - Pour la hamza, le mot est affiché avec une hamza seule (ء) à la place de son support :
+    l'apprenant applique la règle.
+- **Lecture en pause** : liaison puis pause. Le mot n'est réussi que si les deux réponses
+  sont justes.
+- **Le titre de la règle n'est pas affiché au-dessus des questions**, car il donnait parfois
+  la réponse.
+- **Déblocage**
+  - Le module s'ouvre avec la lecture (fatḥa, ḍamma, kasra, sukūn).
+  - Chaque exercice s'ouvre dès qu'une de ses règles a été expliquée.
+
+### 37. Translittérations et sens des exemples tirés de versets ☐
+
+Ils sont rédigés par le projet et doivent être validés, comme pour al-Fātiḥa.
+
+### 38. Champs `source` et `licence` ☐
+
+- **Contenu de la v3 rédigé par le projet** : source « Rédaction du projet » et licence « à
+  définir », car le projet n'a pas encore de licence.
+- **Versets** : source « Tanzil, texte Simple 1.1 », licence CC BY 3.0, statut « à valider ».
+- **Contenu de la v1 et de la v2** : il n'a pas encore ces champs. Le script
+  `npm run check:content` le signale.
+
 ## Textes coraniques
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**
@@ -258,6 +368,20 @@ niveau des lettres ni des harakāt qu'il contient.
     (fait sur l'écran et dans le README) et conserver la notice de droits (champ
     `source.notice` du JSON).
   - Le verset 7, plus long, n'est pas inclus.
+- **Exemples de la v3 tirés de versets** (`rules.json`, 8 versets) : 91:2, 1:1, 112:4, 1:2,
+  2:43, 55:46, 3:2, 15:9.
+  - Ils sont copiés à l'identique depuis le fichier Tanzil déjà téléchargé et protégés par
+    une empreinte SHA-256.
+  - Aucun premier verset de sourate n'a été retenu, sauf al-Fātiḥa. Le fichier de Tanzil
+    ajoute la basmala au début de ces versets, et il aurait fallu la retirer, donc modifier
+    le texte.
+  - Statut : « à valider ».
+- **Noms et pronoms de la v3** (`nouns.json`, `pronouns.json`) : ce sont des formes de
+  dictionnaire, citées hors contexte, et non des citations. Ils sont marqués « à valider »,
+  avec une référence coranique indicative.
+- **Vérification automatique** : `npm run check:content` liste tous les textes coraniques
+  encore « à valider » et tous les éléments sans licence validée. Avec `--strict`, la
+  commande s'arrête en erreur, ce qui permet de bloquer une publication.
 - **Mots d'origine coranique** dans `words.json` : par exemple naʿbudu, ṣirāṭun, raḥīmun.
   Ils sont présentés hors de leur contexte, sous une forme grammaticale simple : ce ne sont
   pas des citations.

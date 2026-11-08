@@ -13,6 +13,9 @@ compte, y compris hors ligne.
 - **Lecture (v2)** : 35 mots vocalisés en deux niveaux. Deux modes : Lecture guidée lettre par
   lettre et Dictée visuelle. Lecture mot par mot des versets 1 à 6 d'al-Fātiḥa (texte en
   cours de validation).
+- **Grammaire (v3)** : 9 règles utiles à la lecture du Coran (article et lettres solaires /
+  lunaires, tanwīn, pause, hamza, tā' marbūṭa, genre, nombre, pronoms), 38 noms et 8 pronoms
+  annotés. Quatre modes : Explication, Application, Identification, Lecture en pause.
 - Une progression par répétition espacée, séparée pour chaque module et enregistrée dans le
   navigateur.
 
@@ -28,16 +31,17 @@ npm install
 npm run dev        # serveur de développement : http://localhost:5173
 ```
 
-| Commande             | Rôle                                                   |
-| -------------------- | ------------------------------------------------------ |
-| `npm run dev`        | serveur de développement avec rechargement automatique |
-| `npm test`           | tests unitaires (Vitest)                               |
-| `npm run test:watch` | tests relancés à chaque modification                   |
-| `npm run lint`       | vérification du code (ESLint)                          |
-| `npm run format`     | mise en forme du code (Prettier)                       |
-| `npm run build`      | compilation dans `dist/`                               |
-| `npm run preview`    | aperçu de la version compilée, avec le service worker  |
-| `npm run icons`      | régénère les icônes à partir de `public/icon.svg`      |
+| Commande                | Rôle                                                                                   |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `npm run dev`           | serveur de développement avec rechargement automatique                                 |
+| `npm test`              | tests unitaires (Vitest)                                                               |
+| `npm run test:watch`    | tests relancés à chaque modification                                                   |
+| `npm run lint`          | vérification du code (ESLint)                                                          |
+| `npm run format`        | mise en forme du code (Prettier)                                                       |
+| `npm run build`         | compilation dans `dist/`                                                               |
+| `npm run preview`       | aperçu de la version compilée, avec le service worker                                  |
+| `npm run icons`         | régénère les icônes à partir de `public/icon.svg`                                      |
+| `npm run check:content` | vérifie licences et textes coraniques à valider (`-- --strict` : échoue s'il en reste) |
 
 Le service worker n'est actif qu'avec la version compilée (`npm run build` puis
 `npm run preview`). C'est avec elle qu'il faut tester le mode hors ligne.
@@ -50,7 +54,8 @@ src/
 │   ├── alphabet.json        les 28 lettres
 │   ├── harakat.json         les 11 signes, avec leur modèle d'application à une lettre
 │   ├── words.json           les mots, découpés lettre par lettre (segments)
-│   └── fatiha.json          al-Fātiḥa 1 à 6 (texte Tanzil inchangé + aides à la lecture)
+│   ├── fatiha.json          al-Fātiḥa 1 à 6 (texte Tanzil inchangé + aides à la lecture)
+│   └── grammar/             règles (avec exemples), noms et pronoms annotés (v3)
 ├── core/                  logique pure, sans DOM, entièrement testée
 │   ├── spacedRepetition.js  niveaux, échéances, tirage pondéré, séries révisions + nouveautés
 │   ├── progress.js          progression par collection (lettres, harakāt, mots), % de maîtrise
@@ -60,9 +65,11 @@ src/
 │   ├── quiz.js              questions et distracteurs (alphabet)
 │   ├── harakat.js           application d'un signe à une lettre, questions sur les signes
 │   ├── reading.js           lecture guidée, variantes de lecture, dictée
+│   ├── grammar/             moteur de règles : article, tanwīn, pause, hamza, questions
+│   ├── contentAudit.js      audit des licences et des textes coraniques à valider
 │   └── random.js            mélange et tirage pondéré (générateur injectable)
 ├── content/               accès au contenu pour les vues (alphabet, harakat, words, fatiha)
-├── views/                 un fichier par écran ; harakat/ et reading/ pour la v2
+├── views/                 un fichier par écran ; harakat/, reading/ (v2) et grammar/ (v3)
 ├── components/            éléments réutilisables (DOM, audio, question à choix, indicateur…)
 ├── styles/main.css        styles « mobile first », variables de couleurs, thème sombre
 ├── store.js               progression courante + sauvegarde automatique
@@ -70,6 +77,7 @@ src/
 ├── sw.js                  service worker (mise en cache hors ligne)
 └── main.js                point d'entrée, routes et navigation
 tools/                     plugin Vite servant l'audio provisoire en développement seulement
+scripts/check-content.mjs  vérification du contenu avant publication
 docs/                      décisions pédagogiques, fichiers audio
 public/                    icônes, futurs fichiers audio
 ```
@@ -91,6 +99,9 @@ public/                    icônes, futurs fichiers audio
 - **Lettres, signes, mots** : modifier le fichier JSON de `src/data/`, puis lancer `npm test`.
   Chaque fichier a son test de validation. Pour les mots, le test vérifie par exemple que les
   segments reconstituent exactement le mot, et leurs sons la translittération.
+- **Contenu de la v3** : chaque entrée porte `source`, `licence` (`status` : « à valider » /
+  « validée ») et `validation` (« à valider » / « validé »). Lancer `npm run check:content`
+  pour voir ce qui reste à valider avant publication.
 - **Texte arabe** : il est enregistré en Unicode normalisé (NFC), ce qui fixe l'ordre des
   signes (par exemple la voyelle avant la shadda). Les tests le vérifient.
 - **Audio** : voir [docs/audio.md](docs/audio.md).
@@ -124,7 +135,10 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
 **Au chargement**
 
 - Les anciennes données sont migrées automatiquement.
-- Une copie brute est d'abord conservée sous `apprendre-arabe:progress:backup-v1`.
+- Une copie brute est d'abord conservée sous `apprendre-arabe:progress:backup-vN` (N = ancienne
+  version).
+- Les migrations v1 → v2 → v3 sont testées, dont une sur une copie réelle du localStorage v2
+  (`src/test-utils/fixtures/localStorage-v2.json`).
 - Des données illisibles ou d'une version inconnue sont aussi copiées (sous
   `…:backup-unreadable`) avant d'être remplacées.
 
