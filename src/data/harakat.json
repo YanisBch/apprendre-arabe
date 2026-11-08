@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "harakat": [
+    {
+      "id": "fatha",
+      "order": 1,
+      "category": "short",
+      "name": {
+        "ar": "فَتْحَة",
+        "fr": "fatḥa"
+      },
+      "symbol": "ـَ",
+      "position": "petit trait au-dessus de la lettre",
+      "sound": "« a » bref, comme dans « patte ».",
+      "soundLabel": "a",
+      "pattern": {
+        "text": "{L}َ",
+        "transliteration": "{t}a"
+      },
+      "example": {
+        "letterId": "ba",
+        "text": "بَ",
+        "transliteration": "ba"
+      },
+      "similarTo": ["fathatan", "long_a"],
+      "audio": "audio/harakat/01-fatha.mp3"
+    },
+    {
+      "id": "damma",
+      "order": 2,
+      "category": "short",
+      "name": {
+        "ar": "ضَمَّة",
+        "fr": "ḍamma"
+      },
+      "symbol": "ـُ",
+      "position": "petit wāw (و) au-dessus de la lettre",
+      "sound": "« ou » bref, comme dans « coup » prononcé rapidement.",
+      "soundLabel": "u",
+      "pattern": {
+        "text": "{L}ُ",
+        "transliteration": "{t}u"
+      },
+      "example": {
+        "letterId": "ba",
+        "text": "بُ",
+        "transliteration": "bu"
+      },
+      "similarTo": ["dammatan", "long_u"],
+      "audio": "audio/harakat/02-damma.mp3"
+    },
+    {
+      "id": "kasra",
+      "order": 3,
+      "category": "short",
+      "name": {
+        "ar": "كَسْرَة",
+        "fr": "kasra"
+      },
+      "symbol": "ـِ",
+      "position": "petit trait sous la lettre",
+      "sound": "« i » bref, comme dans « lit ».",
+      "soundLabel": "i",
+      "pattern": {
+        "text": "{L}ِ",
+        "transliteration": "{t}i"
+      },
+      "example": {
+        "letterId": "ba",
+        "text": "بِ",
+        "transliteration": "bi"
+      },
+      "similarTo": ["kasratan", "long_i"],
+      "audio": "audio/harakat/03-kasra.mp3"
+    },
+    {
+      "id": "sukun",
+      "order": 4,
+      "category": "sukun",
+      "name": {
+        "ar": "سُكُون",
+        "fr": "sukūn"
+      },
+      "symbol": "ـْ",
+      "position": "petit cercle au-dessus de la lettre",
+      "sound": "Absence de voyelle : la lettre se prononce seule, sans voyelle après elle.",
+      "soundLabel": "aucune voyelle",
+      "pattern": {
+        "text": "{L}ْ",
+        "transliteration": "{t}"
+      },
+      "example": {
+        "letterId": "ba",
+        "text": "بْ",
+        "transliteration": "b"
+      },
+      "note": "Exemple dans un mot : مِنْ (min), où le nūn final porte un sukūn.",
+      "similarTo": ["shadda"],
+      "audio": "audio/harakat/04-sukun.mp3"
+    },
+    {
+      "id": "shadda",
+      "order": 5,
+      "category": "shadda",
+      "name": {
+        "ar": "شَدَّة",
+        "fr": "šadda"
+      },
+      "symbol": "ـّ",
+      "position": "petit signe en forme de « w » au-dessus de la lettre",
+      "sound": "La consonne est doublée : on la prononce deux fois, en appuyant (bba).",
+      "soundLabel": "consonne doublée",
+      "pattern": {
+        "text": "{L}َّ",
+        "transliteration": "{t}{t}a"
+      },
+      "example": {
+        "letterId": "ba",
+        "text": "بَّ",
+        "transliteration": "bba"
+      },
+      "note": "La shadda est toujours accompagnée d’une voyelle (ici une fatḥa). Exemple dans un mot : رَبِّ (rabbi).",
+      "similarTo": ["sukun"],
+      "audio": "audio/harakat/05-shadda.mp3"
+    },
+    {
+      "id": "fathatan",
+      "order": 6,
+      "category": "tanwin",
+      "name": {
+        "ar": "فَتْحَتَان",
+        "fr": "fatḥatān"
+      },
+      "symbol": "ـً",
+      "position": "deux petits traits au-dessus de la lettre",
+      "sound": "« a » bref suivi d’un « n » bien prononcé (an), et non le son nasal du français « an ».",
+      "soundLabel": "an",
+      "pattern": {
+        "text": "{L}ًا",
+        "transliteration": "{t}an"
+      },
+      "example": {
+        "letterId": "ba",
+        "text": "بًا",
+        "transliteration": "ban"
+      },
+      "note": "Le tanwīn ne s’écrit qu’en fin de mot. Avec une fatḥatān, il est en général suivi d’un alif qui ne se prononce pas.",
+      "similarTo": ["fatha", "dammatan"],
+      "audio": "audio/harakat/06-fathatan.mp3"
+    },
+    {
+      "id": "dammatan",
+      "order": 7,
+      "category": "tanwin",
+      "name": {
+        "ar": "ضَمَّتَان",
+        "fr": "ḍammatān"
+      },
+      "symbol": "ـٌ",
+      "position": "deux ḍamma au-dessus de la lettre (souvent un ḍamma avec une petite boucle)",
+      "sound": "« ou » bref suivi d’un « n » (oun).",
+      "soundLabel": "un",
+      "pattern": {
+        "text": "{L}ٌ",
+        "transliteration": "{t}un"
+      },
+      "example": {
+        "letterId": "ba",
+        "text": "بٌ",
+        "transliteration": "bun"
+      },
+      "note": "Le tanwīn ne s’écrit qu’en fin de mot.",
+      "similarTo": ["damma", "kasratan"],
+      "audio": "audio/harakat/07-dammatan.mp3"
+    },
+    {
+      "id": "kasratan",
+      "order": 8,
+      "category": "tanwin",
+      "name": {
+        "ar": "كَسْرَتَان",
+        "fr": "kasratān"
+      },
+      "symbol": "ـٍ",
+      "position": "deux petits traits sous la lettre",
+      "sound": "« i » bref suivi d’un « n » (in), comme « inne ».",
+      "soundLabel": "in",
+      "pattern": {
+        "text": "{L}ٍ",
+        "transliteration": "{t}in"
+      },
+      "example": {
+        "letterId": "ba",
+        "text": "بٍ",
+        "transliteration": "bin"
+      },
+      "note": "Le tanwīn ne s’écrit qu’en fin de mot.",
+      "similarTo": ["kasra", "fathatan"],
+      "audio": "audio/harakat/08-kasratan.mp3"
+    },
+    {
+      "id": "long_a",
+      "order": 9,
+      "category": "long",
+      "name": {
+        "ar": "أَلِف مَدّ",
+        "fr": "alif de prolongation (ā)"
+      },
+      "symbol": "ـَا",
+      "position": "fatḥa sur la lettre, puis un alif",
+      "sound": "« a » long : on tient le son environ deux fois plus longtemps.",
+      "soundLabel": "ā",
+      "pattern": {
+        "text": "{L}َا",
+        "transliteration": "{t}ā"
+      },
+      "example": {
+        "letterId": "ba",
+        "text": "بَا",
+        "transliteration": "bā"
+      },
+      "similarTo": ["fatha", "fathatan"],
+      "audio": "audio/harakat/09-long-a.mp3"
+    },
+    {
+      "id": "long_u",
+      "order": 10,
+      "category": "long",
+      "name": {
+        "ar": "وَاو مَدّ",
+        "fr": "wāw de prolongation (ū)"
+      },
+      "symbol": "ـُو",
+      "position": "ḍamma sur la lettre, puis un wāw",
+      "sound": "« ou » long : on tient le son environ deux fois plus longtemps.",
+      "soundLabel": "ū",
+      "pattern": {
+        "text": "{L}ُو",
+        "transliteration": "{t}ū"
+      },
+      "example": {
+        "letterId": "ba",
+        "text": "بُو",
+        "transliteration": "bū"
+      },
+      "similarTo": ["damma", "dammatan"],
+      "audio": "audio/harakat/10-long-u.mp3"
+    },
+    {
+      "id": "long_i",
+      "order": 11,
+      "category": "long",
+      "name": {
+        "ar": "يَاء مَدّ",
+        "fr": "yā' de prolongation (ī)"
+      },
+      "symbol": "ـِي",
+      "position": "kasra sur la lettre, puis un yā'",
+      "sound": "« i » long : on tient le son environ deux fois plus longtemps.",
+      "soundLabel": "ī",
+      "pattern": {
+        "text": "{L}ِي",
+        "transliteration": "{t}ī"
+      },
+      "example": {
+        "letterId": "ba",
+        "text": "بِي",
+        "transliteration": "bī"
+      },
+      "similarTo": ["kasra", "kasratan"],
+      "audio": "audio/harakat/11-long-i.mp3"
+    }
+  ]
+}
