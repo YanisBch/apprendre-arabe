@@ -101,6 +101,13 @@ terminaison complète (« kitābun »).
 | 2      | يَعْلَمُ  | yaʿlamu          | `public/audio/mots/yalamu.mp3`   |
 | 2      | نَعْبُدُ  | naʿbudu          | `public/audio/mots/nabudu.mp3`   |
 
+## Al-Fātiḥa (v2)
+
+Dans `public/audio/fatiha/`, un fichier par verset : `001-001.mp3` à `001-006.mp3`
+(sourate-verset, même convention que le projet EveryAyah). Pour la récitation, choisir
+un récitant reconnu, avec une **licence qui autorise la redistribution**, et le citer dans
+le README.
+
 ## Recommandations
 
 - **Format** : MP3, mono, 64 à 96 kbit/s ; quelques secondes au plus. Les fichiers sont mis

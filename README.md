@@ -11,7 +11,8 @@ compte, y compris hors ligne.
 - **Harakāt (v2)** : 11 signes (voyelles brèves, sukūn, shadda, tanwīn, voyelles longues).
   Deux modes : Découverte et Reconnaissance.
 - **Lecture (v2)** : 35 mots vocalisés en deux niveaux. Deux modes : Lecture guidée lettre par
-  lettre et Dictée visuelle.
+  lettre et Dictée visuelle. Lecture mot par mot des versets 1 à 6 d'al-Fātiḥa (texte en
+  cours de validation).
 - Une progression par répétition espacée, séparée pour chaque module et enregistrée dans le
   navigateur.
 
@@ -48,7 +49,8 @@ src/
 ├── data/                  contenu pédagogique (aucun code), chacun avec son test de validation
 │   ├── alphabet.json        les 28 lettres
 │   ├── harakat.json         les 11 signes, avec leur modèle d'application à une lettre
-│   └── words.json           les mots, découpés lettre par lettre (segments)
+│   ├── words.json           les mots, découpés lettre par lettre (segments)
+│   └── fatiha.json          al-Fātiḥa 1 à 6 (texte Tanzil inchangé + aides à la lecture)
 ├── core/                  logique pure, sans DOM, entièrement testée
 │   ├── spacedRepetition.js  niveaux, échéances, tirage pondéré, séries révisions + nouveautés
 │   ├── progress.js          progression par collection (lettres, harakāt, mots), % de maîtrise
@@ -59,7 +61,7 @@ src/
 │   ├── harakat.js           application d'un signe à une lettre, questions sur les signes
 │   ├── reading.js           lecture guidée, variantes de lecture, dictée
 │   └── random.js            mélange et tirage pondéré (générateur injectable)
-├── content/               accès au contenu pour les vues (alphabet.js, harakat.js, words.js)
+├── content/               accès au contenu pour les vues (alphabet, harakat, words, fatiha)
 ├── views/                 un fichier par écran ; harakat/ et reading/ pour la v2
 ├── components/            éléments réutilisables (DOM, audio, question à choix, indicateur…)
 ├── styles/main.css        styles « mobile first », variables de couleurs, thème sombre
@@ -127,5 +129,9 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
 
 ## Crédits
 
+- Texte coranique : [Tanzil Project](https://tanzil.net), texte « Simple » version 1.1, sous
+  licence Creative Commons Attribution 3.0, reproduit sans modification. La notice de droits
+  complète figure dans `src/data/fatiha.json` (champ `source.notice`). Consultez
+  [tanzil.net/updates](https://tanzil.net/updates/) pour suivre les corrections du texte.
 - Police [Amiri](https://github.com/aliftype/amiri) (licence SIL Open Font License),
   embarquée via `@fontsource/amiri`.

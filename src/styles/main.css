@@ -760,3 +760,23 @@ main {
   background: var(--error-bg);
   color: var(--error);
 }
+
+/* Al-Fātiḥa. */
+.verse-text {
+  text-align: center;
+  font-size: 2.4rem;
+  margin: 0;
+}
+
+.verse-text .segment.is-current {
+  color: var(--primary);
+}
+
+.source-credit {
+  font-size: 0.85rem;
+}
+
+.surah-name {
+  font-size: 2rem;
+  margin: 0;
+}

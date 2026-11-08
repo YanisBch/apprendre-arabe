@@ -16,6 +16,7 @@ import { harakatHubView } from './views/harakat/hub.js';
 import { harakaRecognitionView } from './views/harakat/recognition.js';
 import { matchingView } from './views/matching.js';
 import { dictationView } from './views/reading/dictation.js';
+import { fatihaView } from './views/reading/fatiha.js';
 import { guidedReadingView } from './views/reading/guided.js';
 import { readingHubView } from './views/reading/hub.js';
 import { recognitionView } from './views/recognition.js';
@@ -57,6 +58,7 @@ const routes = [
   { pattern: '/lecture', view: readingHubView, title: 'Lecture', nav: 'reading' },
   { pattern: '/lecture/guidee', view: guidedReadingView, title: 'Lecture guidée', nav: 'reading' },
   { pattern: '/lecture/dictee', view: dictationView, title: 'Dictée visuelle', nav: 'reading' },
+  { pattern: '/lecture/fatiha', view: fatihaView, title: 'Al-Fātiḥa', nav: 'reading' },
 ];
 
 const NAV_ITEMS = [

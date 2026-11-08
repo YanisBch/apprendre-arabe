@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "surah": {
+    "number": 1,
+    "name": {
+      "ar": "الفاتحة",
+      "fr": "al-Fātiḥa (L’Ouverture)"
+    }
+  },
+  "source": {
+    "name": "Tanzil Project",
+    "url": "https://tanzil.net",
+    "text": "Simple",
+    "textVersion": "1.1",
+    "license": "Creative Commons Attribution 3.0",
+    "options": "sans signes de pause ; avec tatwīl sous l’alif suscrit",
+    "retrievedAt": "2026-11-08",
+    "scope": "Le champ « text » des versets et les mots (« words[].text ») sont copiés à l’identique, sans aucune modification. Translittérations, sens et notes : rédaction propre au projet, à valider.",
+    "notice": [
+      " PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK",
+      "====================================================================",
+      "",
+      "  Tanzil Quran Text (Simple, Version 1.1)",
+      "  Copyright (C) 2007-2026 Tanzil Project",
+      "  License: Creative Commons Attribution 3.0",
+      "",
+      "  This copy of the Quran text is carefully produced, highly",
+      "  verified and continuously monitored by a group of specialists",
+      "  at Tanzil Project.",
+      "",
+      "  TERMS OF USE:",
+      "",
+      "  - Permission is granted to copy and distribute verbatim copies",
+      "    of this text, but CHANGING IT IS NOT ALLOWED.",
+      "",
+      "  - This Quran text can be used in any website or application,",
+      "    provided that its source (Tanzil Project) is clearly indicated,",
+      "    and a link is made to tanzil.net to enable users to keep",
+      "    track of changes.",
+      "",
+      "  - This copyright notice shall be included in all verbatim copies",
+      "    of the text, and shall be reproduced appropriately in all files",
+      "    derived from or containing substantial portion of this text.",
+      "",
+      "  Please check updates at: http://tanzil.net/updates/",
+      "",
+      "===================================================================="
+    ]
+  },
+  "verses": [
+    {
+      "id": "1-1",
+      "surah": 1,
+      "ayah": 1,
+      "text": "بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ",
+      "words": [
+        {
+          "text": "بِسْمِ",
+          "transliteration": "bismi",
+          "note": "« bi » (par, au) + « ismi » (nom) : dans cette formule, l’alif de « ism » ne s’écrit pas."
+        },
+        {
+          "text": "اللَّهِ",
+          "transliteration": "llāhi",
+          "note": "Le nom d’Allah. Son alif initial (alif de liaison) ne se prononce pas après une voyelle ; le lām porte une shadda. Après un « i », ce lām se prononce léger."
+        },
+        {
+          "text": "الرَّحْمَـٰنِ",
+          "transliteration": "r-raḥmāni",
+          "note": "Article « al- » devant une lettre dite solaire (r) : le lām ne se prononce pas et le rā’ est doublé (r-r). Le petit alif au-dessus du trait (alif suscrit) allonge le « a » : raḥmān."
+        },
+        {
+          "text": "الرَّحِيمِ",
+          "transliteration": "r-raḥīm",
+          "note": "Même article assimilé (r-r). En fin de verset, on marque l’arrêt : la dernière voyelle ne se prononce pas (raḥīm)."
+        }
+      ],
+      "transliteration": "bismi llāhi r-raḥmāni r-raḥīm",
+      "meaning": "Au nom d’Allah, le Tout-Miséricordieux, le Très-Miséricordieux.",
+      "audio": "audio/fatiha/001-001.mp3",
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "1-2",
+      "surah": 1,
+      "ayah": 2,
+      "text": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+      "words": [
+        {
+          "text": "الْحَمْدُ",
+          "transliteration": "al-ḥamdu",
+          "note": "Article « al- » devant une lettre dite lunaire (ḥ) : le lām se prononce, avec un sukūn."
+        },
+        {
+          "text": "لِلَّهِ",
+          "transliteration": "li-llāhi",
+          "note": "« li » (à, pour) + le nom d’Allah : l’alif d’Allah disparaît à l’écrit."
+        },
+        {
+          "text": "رَبِّ",
+          "transliteration": "rabbi",
+          "note": "Mot déjà vu : rabbi, avec une shadda sur le bā’."
+        },
+        {
+          "text": "الْعَالَمِينَ",
+          "transliteration": "l-ʿālamīn",
+          "note": "Article devant une lettre lunaire (ʿ) ; son alif ne se prononce pas car il suit une voyelle (liaison). Arrêt en fin de verset : ʿālamīn."
+        }
+      ],
+      "transliteration": "al-ḥamdu li-llāhi rabbi l-ʿālamīn",
+      "meaning": "La louange est à Allah, Seigneur des mondes.",
+      "audio": "audio/fatiha/001-002.mp3",
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "1-3",
+      "surah": 1,
+      "ayah": 3,
+      "text": "الرَّحْمَـٰنِ الرَّحِيمِ",
+      "words": [
+        {
+          "text": "الرَّحْمَـٰنِ",
+          "transliteration": "ar-raḥmāni",
+          "note": "Article devant une lettre solaire (r) : le lām ne se prononce pas, le rā’ est doublé. Au début de la lecture, l’alif de l’article se prononce « a »."
+        },
+        {
+          "text": "الرَّحِيمِ",
+          "transliteration": "r-raḥīm",
+          "note": "Même article assimilé (r-r). Arrêt en fin de verset : raḥīm."
+        }
+      ],
+      "transliteration": "ar-raḥmāni r-raḥīm",
+      "meaning": "Le Tout-Miséricordieux, le Très-Miséricordieux.",
+      "audio": "audio/fatiha/001-003.mp3",
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "1-4",
+      "surah": 1,
+      "ayah": 4,
+      "text": "مَالِكِ يَوْمِ الدِّينِ",
+      "words": [
+        {
+          "text": "مَالِكِ",
+          "transliteration": "māliki",
+          "note": "māliki : le « a » est long (alif de prolongation)."
+        },
+        {
+          "text": "يَوْمِ",
+          "transliteration": "yawmi",
+          "note": "Diphtongue « aw » : un wāw avec sukūn après une fatḥa (pas encore étudiée)."
+        },
+        {
+          "text": "الدِّينِ",
+          "transliteration": "d-dīn",
+          "note": "Article devant une lettre solaire (d) : assimilé (d-d). Arrêt en fin de verset : dīn."
+        }
+      ],
+      "transliteration": "māliki yawmi d-dīn",
+      "meaning": "Maître du Jour de la rétribution.",
+      "audio": "audio/fatiha/001-004.mp3",
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "1-5",
+      "surah": 1,
+      "ayah": 5,
+      "text": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "words": [
+        {
+          "text": "إِيَّاكَ",
+          "transliteration": "iyyāka",
+          "note": "Commence par un alif portant une hamza et une kasra (إِ) : « i ». Le yā’ porte une shadda : iyyā."
+        },
+        {
+          "text": "نَعْبُدُ",
+          "transliteration": "naʿbudu",
+          "note": "Mot déjà vu : naʿbudu (nous adorons)."
+        },
+        {
+          "text": "وَإِيَّاكَ",
+          "transliteration": "wa-iyyāka",
+          "note": "« wa » (et) + iyyāka."
+        },
+        {
+          "text": "نَسْتَعِينُ",
+          "transliteration": "nastaʿīn",
+          "note": "Arrêt en fin de verset : nastaʿīn."
+        }
+      ],
+      "transliteration": "iyyāka naʿbudu wa-iyyāka nastaʿīn",
+      "meaning": "C’est Toi seul que nous adorons, et c’est Toi seul dont nous demandons l’aide.",
+      "audio": "audio/fatiha/001-005.mp3",
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "1-6",
+      "surah": 1,
+      "ayah": 6,
+      "text": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+      "words": [
+        {
+          "text": "اهْدِنَا",
+          "transliteration": "ihdinā",
+          "note": "L’alif initial (alif de liaison) se prononce « i » au début de la lecture : ihdinā."
+        },
+        {
+          "text": "الصِّرَاطَ",
+          "transliteration": "ṣ-ṣirāṭa",
+          "note": "Article devant une lettre solaire (ṣ) : assimilé (ṣ-ṣ). Mot déjà vu : ṣirāṭ."
+        },
+        {
+          "text": "الْمُسْتَقِيمَ",
+          "transliteration": "l-mustaqīm",
+          "note": "Article devant une lettre lunaire (m) : le lām se prononce. Arrêt en fin de verset : mustaqīm."
+        }
+      ],
+      "transliteration": "ihdinā ṣ-ṣirāṭa l-mustaqīm",
+      "meaning": "Guide-nous sur le chemin droit.",
+      "audio": "audio/fatiha/001-006.mp3",
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    }
+  ]
+}

@@ -236,9 +236,28 @@ niveau des lettres ni des harakāt qu'il contient.
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**
 
-- **Al-Fātiḥa** (`src/data/fatiha.json`) : _en attente_. Le texte doit être récupéré depuis
-  Tanzil.net, pas saisi à la main. Chaque verset porte le statut « à valider », qui est
-  aussi affiché dans l'interface.
+- **Al-Fātiḥa, versets 1 à 6** (`src/data/fatiha.json`, écran `#/lecture/fatiha`) ☐
+  - **Texte arabe** : copié à l'identique depuis Tanzil.net, texte « Simple » version 1.1,
+    licence CC BY 3.0. Il a été téléchargé le 2026-11-08 avec ces options :
+    - sans signes de pause ;
+    - avec tatwīl sous l'alif suscrit (الرَّحْمَـٰنِ).
+  - Le texte n'est ni retouché ni normalisé : l'ordre Unicode des signes est celui de Tanzil.
+    Un test compare l'empreinte SHA-256 de chaque verset à celle du fichier d'origine.
+  - **À valider** : tout ce qui est rédigé par le projet.
+    - Les translittérations, mot par mot, en lecture continue avec arrêt en fin de verset
+      (« bismi llāhi r-raḥmāni r-raḥīm »). C'est un choix : on aurait pu donner chaque mot
+      isolé (« allāhi »).
+    - Le **sens** de chaque verset : une formulation provisoire, et non une traduction de
+      référence. À remplacer par une traduction validée, en respectant ses droits d'auteur.
+    - Les **notes** par mot, qui annoncent des notions pas encore enseignées : article
+      assimilé ou non (lettres « solaires » et « lunaires »), alif de liaison, alif suscrit,
+      hamza, diphtongue, arrêt en fin de verset.
+  - Le statut de chaque verset est dans `validation.status` (« à valider » / « validé »).
+    Un bandeau s'affiche tant qu'un verset n'est pas validé.
+  - **Obligations de la licence Tanzil** : citer la source avec un lien vers tanzil.net
+    (fait sur l'écran et dans le README) et conserver la notice de droits (champ
+    `source.notice` du JSON).
+  - Le verset 7, plus long, n'est pas inclus.
 - **Mots d'origine coranique** dans `words.json` : par exemple naʿbudu, ṣirāṭun, raḥīmun.
   Ils sont présentés hors de leur contexte, sous une forme grammaticale simple : ce ne sont
   pas des citations.
