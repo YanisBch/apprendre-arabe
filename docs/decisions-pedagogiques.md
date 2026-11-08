@@ -336,11 +336,25 @@ Ils sont rédigés par le projet et doivent être validés, comme pour al-Fāti�
 
 ### 38. Champs `source` et `licence` ☐
 
-- **Contenu de la v3 rédigé par le projet** : source « Rédaction du projet » et licence « à
-  définir », car le projet n'a pas encore de licence.
-- **Versets** : source « Tanzil, texte Simple 1.1 », licence CC BY 3.0, statut « à valider ».
-- **Contenu de la v1 et de la v2** : il n'a pas encore ces champs. Le script
-  `npm run check:content` le signale.
+- **Contenu rédigé par le projet** (v1, v2 et v3 : lettres, harakāt, mots, règles, noms,
+  pronoms) : source « Rédaction du projet » et licence « à définir », car le projet n'a pas
+  encore de licence. Chaque entrée porte aussi `validation` (« à valider », relecteur, date).
+- **Versets** (exemples de la v3 et al-Fātiḥa) : source « Tanzil, texte Simple 1.1 », licence
+  CC BY 3.0, statut « à valider ». Dans `fatiha.json`, chaque verset porte désormais sa propre
+  licence et son empreinte SHA-256 (`quran.sha256`) ; la licence du fichier
+  (`source.license`) et sa notice sont conservées.
+- **Mots d'origine coranique** (`words.json`, champ `quran`, `verbatim: false`) : 11 mots,
+  ceux d'al-Fātiḥa et ceux qui figurent aussi dans le lexique de grammaire, avec la même
+  référence que dans `nouns.json`.
+  - rabbi 1:2, raḥīmun 1:1, dīnun 1:4, naʿbudu 1:5, ṣirāṭun 1:6 ;
+  - kitābun 2:2, nūrun 24:35, šamsun 91:1, rasūlun 2:151, masǧidun 9:108, ʿilmun 2:120.
+  - Références **indicatives, à vérifier**. Pour rabbi, 1:2 porte la même forme écrite,
+    mais au sens de « Seigneur de » et non de « mon Seigneur ».
+  - **À trancher** : d'autres mots de la liste figurent dans le Coran (samīʿun, baṣīrun,
+    ʿalīmun, malikun, muḥammadun…) mais n'ont pas été marqués, car ce sont des mots courants.
+    L'enseignant peut étendre la liste (le test `src/data/provenance.test.js` la fixe).
+- **Vérification** : `npm run check:content` ne signale plus aucun élément « sans licence ».
+  Il reste les licences « non validées » et les textes coraniques « à valider ».
 
 ## Textes coraniques
 

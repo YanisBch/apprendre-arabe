@@ -19,7 +19,17 @@
       "transliteration": "ā",
       "pronunciation": "Lettre support, sans son propre : elle allonge le « a » (ā), comme un « a » tenu longtemps, ou porte la hamza (ʾ), un petit coup de glotte comme au début d’un « oh ! » prononcé avec insistance.",
       "similarTo": ["lam"],
-      "audio": "audio/alphabet/01-alif.mp3"
+      "audio": "audio/alphabet/01-alif.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "ba",
@@ -39,7 +49,17 @@
       "transliteration": "b",
       "pronunciation": "Comme le « b » de « bateau ».",
       "similarTo": ["ta", "tha", "nun", "ya"],
-      "audio": "audio/alphabet/02-ba.mp3"
+      "audio": "audio/alphabet/02-ba.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "ta",
@@ -59,7 +79,17 @@
       "transliteration": "t",
       "pronunciation": "Comme le « t » de « table ».",
       "similarTo": ["ba", "tha", "nun"],
-      "audio": "audio/alphabet/03-ta.mp3"
+      "audio": "audio/alphabet/03-ta.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "tha",
@@ -79,7 +109,17 @@
       "transliteration": "ṯ",
       "pronunciation": "Comme le « th » anglais de « think » : la langue entre les dents, sans voix.",
       "similarTo": ["ba", "ta", "nun"],
-      "audio": "audio/alphabet/04-tha.mp3"
+      "audio": "audio/alphabet/04-tha.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "jim",
@@ -99,7 +139,17 @@
       "transliteration": "ǧ",
       "pronunciation": "Comme le « dj » de « djembé ».",
       "similarTo": ["hha", "kha"],
-      "audio": "audio/alphabet/05-jim.mp3"
+      "audio": "audio/alphabet/05-jim.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "hha",
@@ -119,7 +169,17 @@
       "transliteration": "ḥ",
       "pronunciation": "Pas d'équivalent en français : un « h » soufflé fort, gorge serrée, comme pour embuer une vitre.",
       "similarTo": ["jim", "kha"],
-      "audio": "audio/alphabet/06-hha.mp3"
+      "audio": "audio/alphabet/06-hha.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "kha",
@@ -139,7 +199,17 @@
       "transliteration": "ḫ",
       "pronunciation": "Comme la « jota » espagnole ou le « ch » allemand de « Bach » : un raclement doux au fond de la bouche.",
       "similarTo": ["jim", "hha"],
-      "audio": "audio/alphabet/07-kha.mp3"
+      "audio": "audio/alphabet/07-kha.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "dal",
@@ -159,7 +229,17 @@
       "transliteration": "d",
       "pronunciation": "Comme le « d » de « dent ».",
       "similarTo": ["dhal"],
-      "audio": "audio/alphabet/08-dal.mp3"
+      "audio": "audio/alphabet/08-dal.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "dhal",
@@ -179,7 +259,17 @@
       "transliteration": "ḏ",
       "pronunciation": "Comme le « th » anglais de « this » : la langue entre les dents, avec la voix.",
       "similarTo": ["dal"],
-      "audio": "audio/alphabet/09-dhal.mp3"
+      "audio": "audio/alphabet/09-dhal.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "ra",
@@ -199,7 +289,17 @@
       "transliteration": "r",
       "pronunciation": "Un « r » roulé du bout de la langue, comme en espagnol ou en italien.",
       "similarTo": ["zay", "waw"],
-      "audio": "audio/alphabet/10-ra.mp3"
+      "audio": "audio/alphabet/10-ra.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "zay",
@@ -219,7 +319,17 @@
       "transliteration": "z",
       "pronunciation": "Comme le « z » de « zèbre ».",
       "similarTo": ["ra", "waw"],
-      "audio": "audio/alphabet/11-zay.mp3"
+      "audio": "audio/alphabet/11-zay.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "sin",
@@ -239,7 +349,17 @@
       "transliteration": "s",
       "pronunciation": "Comme le « s » de « sel ».",
       "similarTo": ["shin"],
-      "audio": "audio/alphabet/12-sin.mp3"
+      "audio": "audio/alphabet/12-sin.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "shin",
@@ -259,7 +379,17 @@
       "transliteration": "š",
       "pronunciation": "Comme le « ch » de « chat ».",
       "similarTo": ["sin"],
-      "audio": "audio/alphabet/13-shin.mp3"
+      "audio": "audio/alphabet/13-shin.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "sad",
@@ -279,7 +409,17 @@
       "transliteration": "ṣ",
       "pronunciation": "Un « s » emphatique : prononcé avec la langue abaissée et le fond de la bouche élargi, ce qui assombrit la voyelle qui suit.",
       "similarTo": ["dad"],
-      "audio": "audio/alphabet/14-sad.mp3"
+      "audio": "audio/alphabet/14-sad.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "dad",
@@ -299,7 +439,17 @@
       "transliteration": "ḍ",
       "pronunciation": "Un « d » emphatique : même position grave que ṣād. Sa prononciation exacte dans la récitation coranique demande l’écoute d’un enseignant.",
       "similarTo": ["sad"],
-      "audio": "audio/alphabet/15-dad.mp3"
+      "audio": "audio/alphabet/15-dad.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "tta",
@@ -319,7 +469,17 @@
       "transliteration": "ṭ",
       "pronunciation": "Un « t » emphatique : langue abaissée, son plus grave et plus plein que le « t » français.",
       "similarTo": ["zza"],
-      "audio": "audio/alphabet/16-tta.mp3"
+      "audio": "audio/alphabet/16-tta.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "zza",
@@ -339,7 +499,17 @@
       "transliteration": "ẓ",
       "pronunciation": "Le ḏāl (« th » de « this ») prononcé de façon emphatique.",
       "similarTo": ["tta"],
-      "audio": "audio/alphabet/17-zza.mp3"
+      "audio": "audio/alphabet/17-zza.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "ayn",
@@ -359,7 +529,17 @@
       "transliteration": "ʿ",
       "pronunciation": "Pas d'équivalent en français : une contraction du fond de la gorge, avec la voix. S'apprend à l'écoute.",
       "similarTo": ["ghayn"],
-      "audio": "audio/alphabet/18-ayn.mp3"
+      "audio": "audio/alphabet/18-ayn.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "ghayn",
@@ -379,7 +559,17 @@
       "transliteration": "ġ",
       "pronunciation": "Comme le « r » grasseyé parisien de « Paris ».",
       "similarTo": ["ayn"],
-      "audio": "audio/alphabet/19-ghayn.mp3"
+      "audio": "audio/alphabet/19-ghayn.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "fa",
@@ -399,7 +589,17 @@
       "transliteration": "f",
       "pronunciation": "Comme le « f » de « fleur ».",
       "similarTo": ["qaf"],
-      "audio": "audio/alphabet/20-fa.mp3"
+      "audio": "audio/alphabet/20-fa.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "qaf",
@@ -419,7 +619,17 @@
       "transliteration": "q",
       "pronunciation": "Un « k » prononcé très au fond de la gorge, contre la luette.",
       "similarTo": ["fa"],
-      "audio": "audio/alphabet/21-qaf.mp3"
+      "audio": "audio/alphabet/21-qaf.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "kaf",
@@ -439,7 +649,17 @@
       "transliteration": "k",
       "pronunciation": "Comme le « k » de « kilo ».",
       "similarTo": ["lam"],
-      "audio": "audio/alphabet/22-kaf.mp3"
+      "audio": "audio/alphabet/22-kaf.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "lam",
@@ -459,7 +679,17 @@
       "transliteration": "l",
       "pronunciation": "Comme le « l » de « lune ».",
       "similarTo": ["alif", "kaf"],
-      "audio": "audio/alphabet/23-lam.mp3"
+      "audio": "audio/alphabet/23-lam.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "mim",
@@ -479,7 +709,17 @@
       "transliteration": "m",
       "pronunciation": "Comme le « m » de « main ».",
       "similarTo": [],
-      "audio": "audio/alphabet/24-mim.mp3"
+      "audio": "audio/alphabet/24-mim.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "nun",
@@ -499,7 +739,17 @@
       "transliteration": "n",
       "pronunciation": "Comme le « n » de « nez ».",
       "similarTo": ["ba", "ta", "tha", "ya"],
-      "audio": "audio/alphabet/25-nun.mp3"
+      "audio": "audio/alphabet/25-nun.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "ha",
@@ -519,7 +769,17 @@
       "transliteration": "h",
       "pronunciation": "Un « h » expiré, comme dans l’anglais « house ». Il se prononce toujours.",
       "similarTo": [],
-      "audio": "audio/alphabet/26-ha.mp3"
+      "audio": "audio/alphabet/26-ha.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "waw",
@@ -539,7 +799,17 @@
       "transliteration": "w",
       "pronunciation": "Comme le « ou » de « oui ». Sert aussi à noter le « ou » long (ū).",
       "similarTo": ["ra", "zay"],
-      "audio": "audio/alphabet/27-waw.mp3"
+      "audio": "audio/alphabet/27-waw.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "ya",
@@ -559,7 +829,17 @@
       "transliteration": "y",
       "pronunciation": "Comme le « y » de « yeux ». Sert aussi à noter le « i » long (ī).",
       "similarTo": ["ba", "nun", "ta"],
-      "audio": "audio/alphabet/28-ya.mp3"
+      "audio": "audio/alphabet/28-ya.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     }
   ]
 }

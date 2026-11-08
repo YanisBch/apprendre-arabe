@@ -21,7 +21,17 @@
           "sound": "n"
         }
       ],
-      "audio": "audio/mots/min.mp3"
+      "audio": "audio/mots/min.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "an",
@@ -43,7 +53,17 @@
           "sound": "n"
         }
       ],
-      "audio": "audio/mots/an.mp3"
+      "audio": "audio/mots/an.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "qul",
@@ -65,7 +85,17 @@
           "sound": "l"
         }
       ],
-      "audio": "audio/mots/qul.mp3"
+      "audio": "audio/mots/qul.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "lam",
@@ -87,7 +117,17 @@
           "sound": "m"
         }
       ],
-      "audio": "audio/mots/lam.mp3"
+      "audio": "audio/mots/lam.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "huwa",
@@ -109,7 +149,17 @@
           "sound": "wa"
         }
       ],
-      "audio": "audio/mots/huwa.mp3"
+      "audio": "audio/mots/huwa.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "hiya",
@@ -131,7 +181,17 @@
           "sound": "ya"
         }
       ],
-      "audio": "audio/mots/hiya.mp3"
+      "audio": "audio/mots/hiya.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "rabbi",
@@ -153,7 +213,21 @@
           "sound": "bbi"
         }
       ],
-      "audio": "audio/mots/rabbi.mp3"
+      "audio": "audio/mots/rabbi.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:2"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "kataba",
@@ -181,7 +255,17 @@
           "sound": "ba"
         }
       ],
-      "audio": "audio/mots/kataba.mp3"
+      "audio": "audio/mots/kataba.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "khalaqa",
@@ -209,7 +293,17 @@
           "sound": "qa"
         }
       ],
-      "audio": "audio/mots/khalaqa.mp3"
+      "audio": "audio/mots/khalaqa.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "dhahaba",
@@ -237,7 +331,17 @@
           "sound": "ba"
         }
       ],
-      "audio": "audio/mots/dhahaba.mp3"
+      "audio": "audio/mots/dhahaba.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "qalam",
@@ -265,7 +369,17 @@
           "sound": "mun"
         }
       ],
-      "audio": "audio/mots/qalam.mp3"
+      "audio": "audio/mots/qalam.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "yad",
@@ -287,7 +401,17 @@
           "sound": "dun"
         }
       ],
-      "audio": "audio/mots/yad.mp3"
+      "audio": "audio/mots/yad.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "bab",
@@ -316,7 +440,17 @@
           "sound": "bun"
         }
       ],
-      "audio": "audio/mots/bab.mp3"
+      "audio": "audio/mots/bab.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "nur",
@@ -345,7 +479,21 @@
           "sound": "run"
         }
       ],
-      "audio": "audio/mots/nur.mp3"
+      "audio": "audio/mots/nur.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["24:35"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "din",
@@ -374,7 +522,21 @@
           "sound": "nun"
         }
       ],
-      "audio": "audio/mots/din.mp3"
+      "audio": "audio/mots/din.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:4"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "ilm",
@@ -402,7 +564,21 @@
           "sound": "mun"
         }
       ],
-      "audio": "audio/mots/ilm.mp3"
+      "audio": "audio/mots/ilm.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:120"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "shams",
@@ -430,7 +606,21 @@
           "sound": "sun"
         }
       ],
-      "audio": "audio/mots/shams.mp3"
+      "audio": "audio/mots/shams.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["91:1"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "malik",
@@ -458,7 +648,17 @@
           "sound": "kun"
         }
       ],
-      "audio": "audio/mots/malik.mp3"
+      "audio": "audio/mots/malik.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "kitab",
@@ -493,7 +693,21 @@
           "sound": "bun"
         }
       ],
-      "audio": "audio/mots/kitab.mp3"
+      "audio": "audio/mots/kitab.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:2"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "masjid",
@@ -527,7 +741,21 @@
           "sound": "dun"
         }
       ],
-      "audio": "audio/mots/masjid.mp3"
+      "audio": "audio/mots/masjid.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["9:108"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "rasul",
@@ -562,7 +790,21 @@
           "sound": "lun"
         }
       ],
-      "audio": "audio/mots/rasul.mp3"
+      "audio": "audio/mots/rasul.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:151"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "rahim",
@@ -597,7 +839,21 @@
           "sound": "mun"
         }
       ],
-      "audio": "audio/mots/rahim.mp3"
+      "audio": "audio/mots/rahim.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:1"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "karim",
@@ -632,7 +888,17 @@
           "sound": "mun"
         }
       ],
-      "audio": "audio/mots/karim.mp3"
+      "audio": "audio/mots/karim.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "muslim",
@@ -666,7 +932,17 @@
           "sound": "mun"
         }
       ],
-      "audio": "audio/mots/muslim.mp3"
+      "audio": "audio/mots/muslim.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "muhammad",
@@ -700,7 +976,17 @@
           "sound": "dun"
         }
       ],
-      "audio": "audio/mots/muhammad.mp3"
+      "audio": "audio/mots/muhammad.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "shukran",
@@ -735,7 +1021,17 @@
           "role": "silent"
         }
       ],
-      "audio": "audio/mots/shukran.mp3"
+      "audio": "audio/mots/shukran.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "sami",
@@ -770,7 +1066,17 @@
           "sound": "ʿun"
         }
       ],
-      "audio": "audio/mots/sami.mp3"
+      "audio": "audio/mots/sami.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "basir",
@@ -805,7 +1111,17 @@
           "sound": "run"
         }
       ],
-      "audio": "audio/mots/basir.mp3"
+      "audio": "audio/mots/basir.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "kabir",
@@ -840,7 +1156,17 @@
           "sound": "run"
         }
       ],
-      "audio": "audio/mots/kabir.mp3"
+      "audio": "audio/mots/kabir.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "saghir",
@@ -875,7 +1201,17 @@
           "sound": "run"
         }
       ],
-      "audio": "audio/mots/saghir.mp3"
+      "audio": "audio/mots/saghir.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "jamil",
@@ -910,7 +1246,17 @@
           "sound": "lun"
         }
       ],
-      "audio": "audio/mots/jamil.mp3"
+      "audio": "audio/mots/jamil.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "alim",
@@ -945,7 +1291,17 @@
           "sound": "mun"
         }
       ],
-      "audio": "audio/mots/alim.mp3"
+      "audio": "audio/mots/alim.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "sirat",
@@ -980,7 +1336,21 @@
           "sound": "ṭun"
         }
       ],
-      "audio": "audio/mots/sirat.mp3"
+      "audio": "audio/mots/sirat.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:6"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "yalamu",
@@ -1014,7 +1384,17 @@
           "sound": "mu"
         }
       ],
-      "audio": "audio/mots/yalamu.mp3"
+      "audio": "audio/mots/yalamu.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "nabudu",
@@ -1048,7 +1428,21 @@
           "sound": "du"
         }
       ],
-      "audio": "audio/mots/nabudu.mp3"
+      "audio": "audio/mots/nabudu.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:5"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     }
   ]
 }

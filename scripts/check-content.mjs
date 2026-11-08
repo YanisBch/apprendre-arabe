@@ -29,7 +29,7 @@ const datasets = [
   {
     file: 'src/data/fatiha.json',
     quranic: true,
-    // Licence déclarée pour tout le fichier (texte Tanzil), pas encore validée.
+    // Chaque verset porte sa licence ; celle du fichier (texte Tanzil) sert de repli.
     defaultLicence: { name: fatiha.source.license, status: 'à valider' },
     entries: entries(fatiha.verses),
   },

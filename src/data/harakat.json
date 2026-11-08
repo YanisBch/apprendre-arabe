@@ -23,7 +23,17 @@
         "transliteration": "ba"
       },
       "similarTo": ["fathatan", "long_a"],
-      "audio": "audio/harakat/01-fatha.mp3"
+      "audio": "audio/harakat/01-fatha.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "damma",
@@ -47,7 +57,17 @@
         "transliteration": "bu"
       },
       "similarTo": ["dammatan", "long_u"],
-      "audio": "audio/harakat/02-damma.mp3"
+      "audio": "audio/harakat/02-damma.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "kasra",
@@ -71,7 +91,17 @@
         "transliteration": "bi"
       },
       "similarTo": ["kasratan", "long_i"],
-      "audio": "audio/harakat/03-kasra.mp3"
+      "audio": "audio/harakat/03-kasra.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "sukun",
@@ -96,7 +126,17 @@
       },
       "note": "Exemple dans un mot : مِنْ (min), où le nūn final porte un sukūn.",
       "similarTo": ["shadda"],
-      "audio": "audio/harakat/04-sukun.mp3"
+      "audio": "audio/harakat/04-sukun.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "shadda",
@@ -121,7 +161,17 @@
       },
       "note": "La shadda est toujours accompagnée d’une voyelle (ici une fatḥa). Exemple dans un mot : رَبِّ (rabbi).",
       "similarTo": ["sukun"],
-      "audio": "audio/harakat/05-shadda.mp3"
+      "audio": "audio/harakat/05-shadda.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "fathatan",
@@ -146,7 +196,17 @@
       },
       "note": "Le tanwīn ne s’écrit qu’en fin de mot. Avec une fatḥatān, il est en général suivi d’un alif qui ne se prononce pas.",
       "similarTo": ["fatha", "dammatan"],
-      "audio": "audio/harakat/06-fathatan.mp3"
+      "audio": "audio/harakat/06-fathatan.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "dammatan",
@@ -171,7 +231,17 @@
       },
       "note": "Le tanwīn ne s’écrit qu’en fin de mot.",
       "similarTo": ["damma", "kasratan"],
-      "audio": "audio/harakat/07-dammatan.mp3"
+      "audio": "audio/harakat/07-dammatan.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "kasratan",
@@ -196,7 +266,17 @@
       },
       "note": "Le tanwīn ne s’écrit qu’en fin de mot.",
       "similarTo": ["kasra", "fathatan"],
-      "audio": "audio/harakat/08-kasratan.mp3"
+      "audio": "audio/harakat/08-kasratan.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "long_a",
@@ -220,7 +300,17 @@
         "transliteration": "bā"
       },
       "similarTo": ["fatha", "fathatan"],
-      "audio": "audio/harakat/09-long-a.mp3"
+      "audio": "audio/harakat/09-long-a.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "long_u",
@@ -244,7 +334,17 @@
         "transliteration": "bū"
       },
       "similarTo": ["damma", "dammatan"],
-      "audio": "audio/harakat/10-long-u.mp3"
+      "audio": "audio/harakat/10-long-u.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     },
     {
       "id": "long_i",
@@ -268,7 +368,17 @@
         "transliteration": "bī"
       },
       "similarTo": ["kasra", "kasratan"],
-      "audio": "audio/harakat/11-long-i.mp3"
+      "audio": "audio/harakat/11-long-i.mp3",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
     }
   ]
 }
