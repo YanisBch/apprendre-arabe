@@ -18,6 +18,10 @@ export default [
     },
   },
   {
+    files: ['src/sw.js'],
+    languageOptions: { globals: { ...globals.serviceworker } },
+  },
+  {
     // Les fichiers de configuration s'exécutent dans Node.
     files: ['*.config.js'],
     languageOptions: { globals: { ...globals.node } },

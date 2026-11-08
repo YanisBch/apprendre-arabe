@@ -8,11 +8,13 @@ import { h } from './dom.js';
 /**
  * Vérifie qu'un fichier audio existe vraiment. On contrôle le type de contenu,
  * car le serveur de développement renvoie la page HTML pour un fichier absent.
+ * Une requête GET (et non HEAD) est utilisée pour que le service worker
+ * puisse répondre depuis son cache, hors ligne.
  * @param {string} url
  */
 async function audioExists(url) {
   try {
-    const response = await fetch(url, { method: 'HEAD' });
+    const response = await fetch(url);
     return response.ok && (response.headers.get('content-type') ?? '').startsWith('audio/');
   } catch {
     return false;
