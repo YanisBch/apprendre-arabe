@@ -356,6 +356,94 @@ Ils sont rédigés par le projet et doivent être validés, comme pour al-Fāti�
 - **Vérification** : `npm run check:content` ne signale plus aucun élément « sans licence ».
   Il reste les licences « non validées » et les textes coraniques « à valider ».
 
+## v4 : parcours d'apprentissage (`src/data/parcours.json`, `src/core/pathway.js`)
+
+### 39. Découpage en 6 étapes ☐
+
+1. **Les lettres** (28 lettres)
+2. **Les harakāt** (11 signes), après les lettres
+3. **Lire des mots** (35 mots), après les harakāt
+4. **Règles de lecture** (article lunaire et solaire, tanwīn, pause, hamza, tā' marbūṭa),
+   après les mots
+5. **Grammaire** (genre, nombre, pronoms), après les règles de lecture
+6. **Lire des versets** (al-Fātiḥa), « bientôt disponible » : l'écran existe, mais il ne note
+   pas l'apprenant, donc aucun pourcentage ne peut être calculé. Il reste accessible depuis
+   Lecture.
+
+Les 9 règles de la v3 sont réparties entre les étapes 4 et 5. Les objectifs (« Vous saurez… »)
+et les durées estimées (60, 30, 45, 45, 30 et 30 min) sont des propositions à relire.
+
+### 40. Pourcentage d'une étape et seuil ☐
+
+- Le pourcentage est la part des éléments de l'étape **maîtrisés** (niveau 4 ou plus, voir
+  décision 8). Il est arrondi à l'inférieur, pour ne jamais afficher « 80 % » sur une étape
+  qui ne l'a pas atteint.
+- Une étape est **acquise** quand ce pourcentage atteint son seuil, **80 %** par défaut :
+  23 lettres sur 28, 9 harakāt sur 11, 28 mots sur 35, 5 règles sur 6, 3 règles sur 3.
+- Pour la grammaire (3 règles), 80 % revient à exiger les 3.
+
+### 41. Une étape acquise le reste ☐
+
+La date de la première acquisition est enregistrée (`pathway.acquired`). Si le score
+redescend ensuite (mauvaises réponses), l'étape reste acquise et la suite reste ouverte. Le
+pourcentage affiché, lui, est toujours le score actuel.
+
+### 42. États d'une étape ☐
+
+Un seul état par étape, calculé dans cet ordre de priorité : bientôt disponible, verrouillée
+(un prérequis n'est pas acquis), acquise, en cours (au moins un élément découvert), à faire.
+Chaque état a une couleur, une icône et un libellé : ○ À faire · ◐ En cours · ✓ Acquise ·
+🔒 Verrouillée · … Bientôt disponible.
+
+**Le verrouillage guide sans bloquer** : une étape verrouillée n'a pas de lien sur l'accueil
+et « Continuer » ne l'ouvre pas, mais les modules restent accessibles par la barre du bas,
+selon les règles de déblocage de la v2 et de la v3 (décisions 23 et 36). Un utilisateur qui
+avait déjà accès à la grammaire le garde.
+
+### 43. Test de positionnement ☐ (`src/core/placement.js`)
+
+- Proposé sur l'accueil quand la progression est entièrement vide et que le test n'a jamais
+  été passé ni écarté. Un utilisateur migré qui a déjà travaillé ne le voit donc pas d'office.
+  Il peut être relancé depuis l'accueil.
+- **2 questions par étape disponible, soit 10 au plus**, tirées au hasard dans le contenu de
+  l'étape, avec les générateurs des exercices : reconnaissance d'une lettre (forme isolée),
+  d'un signe, lecture d'un mot (sans translittération), question de grammaire dans un des
+  modes de la règle.
+- Une étape est validée si **ses 2 réponses sont justes**. Le test suit l'ordre du parcours
+  et **s'arrête à la première erreur**.
+- Une étape validée est marquée acquise **sans créer de données de répétition espacée**.
+  Son pourcentage affiché reste donc à 0 %, mais elle compte pour 100 % dans le pourcentage
+  global. Un second test ne retire aucune étape déjà validée.
+
+### 44. Bouton « Continuer » ☐ (`src/core/nextActivity.js`)
+
+1. Une étape acquise qui a **10 éléments ou plus à réviser** est révisée en premier.
+2. Sinon, on avance dans la première étape « en cours », à défaut la première « à faire ».
+   Les révisions dues ne passent pas systématiquement en premier : avec la répétition espacée
+   actuelle, un élément de niveau 0 ou 1 est presque toujours à réviser, et les séries
+   mêlent déjà nouveautés et révisions (décision 24).
+3. Si tout est acquis, on révise l'étape qui a le plus d'éléments à réviser.
+4. Sinon, « Tout est à jour ».
+
+Exercice ouvert pour chaque étape :
+
+- **Lettres, harakāt** : découverte de l'élément suivant tant que moins de 4 sont découverts
+  ou que les révisions dues restent sous 5, reconnaissance ensuite.
+- **Mots** : lecture guidée.
+- **Règles, grammaire** : explication de la prochaine règle jamais vue, puis le premier mode
+  de la règle la plus fragile.
+
+### 45. Positionnement et ouverture de la lecture ☐ (`src/core/unlocks.js`)
+
+La lecture (et donc la grammaire) s'ouvre aussi quand l'étape des harakāt a été validée par
+le test de positionnement, sans que les signes aient été « découverts » dans l'application.
+Les autres règles de déblocage sont inchangées.
+
+### 46. Pourcentage global ☐
+
+C'est la moyenne des étapes disponibles, **chacune comptant pareil**, et non le nombre
+d'éléments (sinon les 35 mots pèseraient près de quatre fois plus que les 9 règles).
+
 ## Textes coraniques
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**

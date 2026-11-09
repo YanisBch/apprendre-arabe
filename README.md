@@ -16,6 +16,10 @@ compte, y compris hors ligne.
 - **Grammaire (v3)** : 9 règles utiles à la lecture du Coran (article et lettres solaires /
   lunaires, tanwīn, pause, hamza, tā' marbūṭa, genre, nombre, pronoms), 38 noms et 8 pronoms
   annotés. Quatre modes : Explication, Application, Identification, Lecture en pause.
+- **Parcours (v4)** : l'accueil montre les étapes dans l'ordre (lettres, harakāt, mots, règles
+  de lecture, grammaire, puis versets « bientôt disponible »), leur état et leur pourcentage,
+  un pourcentage global et un bouton « Continuer » qui ouvre l'exercice le plus utile. Un test
+  de positionnement de 10 questions au plus permet de valider les étapes déjà connues.
 - Une progression par répétition espacée, séparée pour chaque module et enregistrée dans le
   navigateur.
 
@@ -55,20 +59,24 @@ src/
 │   ├── harakat.json         les 11 signes, avec leur modèle d'application à une lettre
 │   ├── words.json           les mots, découpés lettre par lettre (segments)
 │   ├── fatiha.json          al-Fātiḥa 1 à 6 (texte Tanzil inchangé + aides à la lecture)
-│   └── grammar/             règles (avec exemples), noms et pronoms annotés (v3)
+│   ├── grammar/             règles (avec exemples), noms et pronoms annotés (v3)
+│   └── parcours.json        étapes du parcours : prérequis, seuil, durée, contenu (v4)
 ├── core/                  logique pure, sans DOM, entièrement testée
 │   ├── spacedRepetition.js  niveaux, échéances, tirage pondéré, séries révisions + nouveautés
 │   ├── progress.js          progression par collection (lettres, harakāt, mots), % de maîtrise
 │   ├── migrations.js        migrations explicites du format enregistré (v1 → v2…)
 │   ├── storage.js           lecture/écriture dans localStorage, migration, sauvegardes
 │   ├── unlocks.js           règles de déblocage des exercices de la v2
+│   ├── pathway.js           parcours : état des étapes, pourcentages, acquisitions (v4)
+│   ├── nextActivity.js      exercice ouvert par le bouton « Continuer » (v4)
+│   ├── placement.js         test de positionnement (v4)
 │   ├── quiz.js              questions et distracteurs (alphabet)
 │   ├── harakat.js           application d'un signe à une lettre, questions sur les signes
 │   ├── reading.js           lecture guidée, variantes de lecture, dictée
 │   ├── grammar/             moteur de règles : article, tanwīn, pause, hamza, questions
 │   ├── contentAudit.js      audit des licences et des textes coraniques à valider
 │   └── random.js            mélange et tirage pondéré (générateur injectable)
-├── content/               accès au contenu pour les vues (alphabet, harakat, words, fatiha)
+├── content/               accès au contenu pour les vues (alphabet, harakat, words, fatiha, parcours)
 ├── views/                 un fichier par écran ; harakat/, reading/ (v2) et grammar/ (v3)
 ├── components/            éléments réutilisables (DOM, audio, question à choix, indicateur…)
 ├── styles/main.css        styles « mobile first », variables de couleurs, thème sombre
@@ -105,6 +113,9 @@ public/                    icônes, futurs fichiers audio
 - **Texte arabe** : il est enregistré en Unicode normalisé (NFC), ce qui fixe l'ordre des
   signes (par exemple la voyelle avant la shadda). Les tests le vérifient.
 - **Audio** : voir [docs/audio.md](docs/audio.md).
+- **Parcours** : modifier `src/data/parcours.json` (ordre, prérequis, seuil, durée, objectif,
+  `disponible`), puis lancer `npm test` : le test vérifie les identifiants, les prérequis
+  (toujours placés avant l'étape, donc sans cycle) et que chaque contenu cité existe.
 - **Nouveau module** :
   1. ajouter un fichier JSON dans `src/data/` et son accès dans `src/content/` ;
   2. ajouter ses écrans dans `src/views/` ;
@@ -119,12 +130,21 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
 
 ```json
 {
-  "version": 2,
+  "version": 4,
   "letters": { "ba": { "level": 3, "dueAt": 0, "correct": 5, "wrong": 1, "lastReviewedAt": 0 } },
   "harakat": {},
-  "words": {}
+  "words": {},
+  "grammar": {},
+  "pathway": {
+    "acquired": { "lettres": 1794222779633 },
+    "placement": { "status": "done", "at": 1794222809772, "validated": ["lettres"] }
+  }
 }
 ```
+
+`pathway` (v4) ne contient que ce qui ne peut pas être recalculé : la date à laquelle chaque
+étape a atteint son seuil (elle reste ensuite acquise) et le résultat du test de
+positionnement. L'état des étapes est toujours recalculé à partir des autres collections.
 
 **Changer de format**
 
@@ -137,10 +157,26 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
 - Les anciennes données sont migrées automatiquement.
 - Une copie brute est d'abord conservée sous `apprendre-arabe:progress:backup-vN` (N = ancienne
   version).
-- Les migrations v1 → v2 → v3 sont testées, dont une sur une copie réelle du localStorage v2
-  (`src/test-utils/fixtures/localStorage-v2.json`).
+- Les migrations v1 → v2 → v3 → v4 sont testées, dont une sur une copie réelle du localStorage
+  v2 (`src/test-utils/fixtures/localStorage-v2.json`) et une sur une sauvegarde v3 construite à
+  partir du format du code (`localStorage-v3.json`).
 - Des données illisibles ou d'une version inconnue sont aussi copiées (sous
-  `…:backup-unreadable`) avant d'être remplacées.
+  `…:backup-unreadable`) avant d'être remplacées, avec un avertissement dans la console.
+
+**Tester la migration dans le navigateur**
+
+1. Lancer `npm run dev` et ouvrir l'application.
+2. Dans la console du navigateur, remettre une ancienne sauvegarde, par exemple la v3 de test :
+
+   ```js
+   const fx = await fetch('/src/test-utils/fixtures/localStorage-v3.json').then((r) => r.json());
+   localStorage.setItem('apprendre-arabe:progress', fx.localStorage['apprendre-arabe:progress']);
+   location.reload();
+   ```
+
+3. Vérifier que `localStorage.getItem('apprendre-arabe:progress')` est en `"version":4`, que la
+   copie `apprendre-arabe:progress:backup-v3` existe, et que l'accueil affiche « Les lettres »
+   acquise et « Les harakāt » en cours.
 
 ## Crédits
 
