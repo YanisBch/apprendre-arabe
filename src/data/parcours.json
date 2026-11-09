@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "etapes": [
+    {
+      "id": "lettres",
+      "titre": "Les lettres",
+      "objectif": "Vous saurez reconnaître et nommer les 28 lettres de l’alphabet.",
+      "prerequis": [],
+      "seuil": 80,
+      "dureeEstimee": 60,
+      "disponible": true,
+      "contenu": { "type": "letters", "ids": "all" }
+    },
+    {
+      "id": "voyelles",
+      "titre": "Les harakāt",
+      "objectif": "Vous saurez lire une lettre avec sa voyelle, son sukūn, sa shadda ou son tanwīn.",
+      "prerequis": ["lettres"],
+      "seuil": 80,
+      "dureeEstimee": 30,
+      "disponible": true,
+      "contenu": { "type": "harakat", "ids": "all" }
+    },
+    {
+      "id": "mots",
+      "titre": "Lire des mots",
+      "objectif": "Vous saurez lire des mots vocalisés de 2 à 5 lettres.",
+      "prerequis": ["voyelles"],
+      "seuil": 80,
+      "dureeEstimee": 45,
+      "disponible": true,
+      "contenu": { "type": "words", "ids": "all" }
+    },
+    {
+      "id": "regles",
+      "titre": "Règles de lecture",
+      "objectif": "Vous saurez lire l’article, le tanwīn, la hamza et la fin d’un mot en pause.",
+      "prerequis": ["mots"],
+      "seuil": 80,
+      "dureeEstimee": 45,
+      "disponible": true,
+      "contenu": {
+        "type": "grammar",
+        "ids": ["article_moon", "article_sun", "tanwin", "pause", "hamza", "ta_marbuta"]
+      }
+    },
+    {
+      "id": "grammaire",
+      "titre": "Grammaire",
+      "objectif": "Vous saurez reconnaître le genre et le nombre d’un nom, et les pronoms.",
+      "prerequis": ["regles"],
+      "seuil": 80,
+      "dureeEstimee": 30,
+      "disponible": true,
+      "contenu": { "type": "grammar", "ids": ["gender", "number", "pronouns"] }
+    },
+    {
+      "id": "versets",
+      "titre": "Lire des versets",
+      "objectif": "Vous saurez lire les premiers versets d’al-Fātiḥa, mot par mot.",
+      "prerequis": ["regles"],
+      "seuil": 80,
+      "dureeEstimee": 30,
+      "disponible": false,
+      "contenu": { "type": "fatiha", "ids": "all" }
+    }
+  ]
+}

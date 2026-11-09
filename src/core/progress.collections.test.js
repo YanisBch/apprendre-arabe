@@ -14,13 +14,14 @@ const NOW = 1_700_000_000_000;
 
 describe('collections', () => {
   it('une progression vide contient toutes les collections', () => {
-    // v3 : ajout de la collection « grammar ».
+    // v3 : ajout de la collection « grammar ». v4 : ajout du suivi du parcours.
     expect(createEmptyProgress()).toEqual({
-      version: 3,
+      version: 4,
       letters: {},
       harakat: {},
       words: {},
       grammar: {},
+      pathway: { acquired: {}, placement: null },
     });
   });
 

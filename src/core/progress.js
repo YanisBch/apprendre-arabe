@@ -3,6 +3,8 @@
 //   - harakat : les signes de vocalisation (v2) ;
 //   - words   : les mots vocalisés (v2) ;
 //   - grammar : les règles de grammaire (v3).
+// S'y ajoute `pathway` (v4) : les étapes acquises du parcours et le test de positionnement
+// (voir pathway.js).
 // Chaque élément suivi a le même état de répétition espacée (voir spacedRepetition.js).
 // Toutes les fonctions sont pures : elles renvoient un nouvel objet
 // au lieu de modifier celui qu'on leur passe.
@@ -14,7 +16,7 @@ import { MASTERY_LEVEL, applyAnswer, createLetterState, isDue } from './spacedRe
  * À incrémenter à chaque changement de format, en ajoutant une migration
  * dans migrations.js.
  */
-export const PROGRESS_VERSION = 3;
+export const PROGRESS_VERSION = 4;
 
 /** Collections suivies dans la progression. */
 export const COLLECTIONS = ['letters', 'harakat', 'words', 'grammar'];
@@ -32,12 +34,30 @@ export const MIN_LETTERS_FOR_EXERCISES = 4;
  *   harakat: Record<string, ItemState>,
  *   words: Record<string, ItemState>,
  *   grammar: Record<string, ItemState>,
+ *   pathway: Pathway,
  * }} Progress
+ * @typedef {{ status: 'done' | 'skipped', at: number, validated: string[] }} Placement
+ * @typedef {{ acquired: Record<string, number>, placement: Placement | null }} Pathway
  */
+
+/**
+ * Suivi du parcours vide : aucune étape acquise, test de positionnement jamais proposé.
+ * @returns {Pathway}
+ */
+export function createEmptyPathway() {
+  return { acquired: {}, placement: null };
+}
 
 /** @returns {Progress} */
 export function createEmptyProgress() {
-  return { version: PROGRESS_VERSION, letters: {}, harakat: {}, words: {}, grammar: {} };
+  return {
+    version: PROGRESS_VERSION,
+    letters: {},
+    harakat: {},
+    words: {},
+    grammar: {},
+    pathway: createEmptyPathway(),
+  };
 }
 
 // ---------- Fonctions génériques (toutes collections) ----------

@@ -25,8 +25,9 @@ describe('migration v2 → v3', () => {
     });
   });
 
-  it('la version actuelle est la v3', () => {
-    expect(PROGRESS_VERSION).toBe(3);
+  // v4 : la version actuelle n'est plus figée à 3.
+  it('la version actuelle est au moins la v3', () => {
+    expect(PROGRESS_VERSION).toBeGreaterThanOrEqual(3);
     expect(isValidProgress(createEmptyProgress())).toBe(true);
   });
 
@@ -37,7 +38,7 @@ describe('migration v2 → v3', () => {
   it('enchaîne v1 → v2 → v3', () => {
     const v1 = { version: 1, letters: V2_DATA.letters };
     const migrated = migrate(v1);
-    expect(migrated.version).toBe(3);
+    expect(migrated.version).toBe(PROGRESS_VERSION);
     expect(migrated.letters).toEqual(V2_DATA.letters);
     expect(migrated.harakat).toEqual({});
     expect(migrated.grammar).toEqual({});
@@ -48,7 +49,7 @@ describe('chargement de la sauvegarde réelle v2', () => {
   it('migre sans rien perdre, à l’identique', () => {
     const storage = memoryStorage({ ...fixture.localStorage });
     const progress = loadProgress(storage);
-    expect(progress.version).toBe(3);
+    expect(progress.version).toBe(PROGRESS_VERSION);
     expect(progress.letters).toEqual(V2_DATA.letters);
     expect(progress.harakat).toEqual(V2_DATA.harakat);
     expect(progress.words).toEqual(V2_DATA.words);
@@ -67,7 +68,7 @@ describe('chargement de la sauvegarde réelle v2', () => {
     progress = recordItemAnswer(progress, 'grammar', 'article_sun', true, 0);
     saveProgress(progress, storage);
     const reloaded = loadProgress(storage);
-    expect(reloaded.version).toBe(3);
+    expect(reloaded.version).toBe(PROGRESS_VERSION);
     expect(reloaded.grammar.article_sun.level).toBe(1);
     expect(reloaded.words).toEqual(V2_DATA.words);
   });

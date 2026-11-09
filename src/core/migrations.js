@@ -18,6 +18,7 @@ export const COLLECTIONS_BY_VERSION = {
   1: ['letters'],
   2: ['letters', 'harakat', 'words'],
   3: ['letters', 'harakat', 'words', 'grammar'],
+  4: ['letters', 'harakat', 'words', 'grammar'],
 };
 
 /**
@@ -42,7 +43,38 @@ export const MIGRATIONS = {
     words: data.words,
     grammar: {},
   }),
+  // v3 → v4 : ajout du suivi du parcours (étapes acquises, test de positionnement).
+  // Les lettres, signes, mots et règles sont conservés sans aucune modification :
+  // l'état des étapes est recalculé à partir d'eux, ce qui était su reste su.
+  // Le test de positionnement n'est pas marqué : il reste proposable depuis l'accueil.
+  3: (data) => ({
+    version: 4,
+    letters: data.letters,
+    harakat: data.harakat,
+    words: data.words,
+    grammar: data.grammar,
+    pathway: { acquired: {}, placement: null },
+  }),
 };
+
+/**
+ * Indique si le suivi du parcours (v4) a la forme attendue.
+ * @param {unknown} pathway
+ */
+export function isValidPathway(pathway) {
+  if (typeof pathway !== 'object' || pathway === null || Array.isArray(pathway)) return false;
+  const { acquired, placement } = /** @type {any} */ (pathway);
+  if (typeof acquired !== 'object' || acquired === null || Array.isArray(acquired)) return false;
+  if (!Object.values(acquired).every((at) => typeof at === 'number')) return false;
+  if (placement === null) return true;
+  return (
+    typeof placement === 'object' &&
+    ['done', 'skipped'].includes(placement.status) &&
+    typeof placement.at === 'number' &&
+    Array.isArray(placement.validated) &&
+    placement.validated.every((id) => typeof id === 'string')
+  );
+}
 
 /**
  * Indique si des données ont la forme attendue pour leur version
@@ -53,7 +85,8 @@ export function isValidProgress(data) {
   if (typeof data !== 'object' || data === null) return false;
   const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
   const expected = COLLECTIONS_BY_VERSION[data.version];
-  return Boolean(expected) && expected.every((c) => isObject(data[c]));
+  if (!expected || !expected.every((c) => isObject(data[c]))) return false;
+  return data.version < 4 || isValidPathway(data.pathway);
 }
 
 /**

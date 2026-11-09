@@ -51,6 +51,16 @@ function backup(storage, key, raw) {
 }
 
 /**
+ * Signale en console que la progression enregistrée n'a pas pu être reprise.
+ * @param {string} reason
+ */
+function warn(reason) {
+  console.warn(
+    `Apprendre l'arabe : ${reason}. Une copie est conservée sous ${UNREADABLE_BACKUP_KEY} ou ${STORAGE_KEY}:backup-vN ; reprise avec une progression vide.`,
+  );
+}
+
+/**
  * Charge la progression, en migrant si besoin les données d'une ancienne version.
  * En cas d'absence, de données corrompues ou de version inconnue, renvoie une
  * progression vide plutôt que de planter (après avoir sauvegardé les données brutes).
@@ -72,11 +82,13 @@ export function loadProgress(storage = defaultStorage()) {
     parsed = JSON.parse(raw);
   } catch {
     backup(storage, UNREADABLE_BACKUP_KEY, raw);
+    warn('progression illisible (JSON invalide)');
     return createEmptyProgress();
   }
 
   if (!canMigrate(parsed)) {
     backup(storage, UNREADABLE_BACKUP_KEY, raw);
+    warn(`progression d'un format inconnu (version ${parsed?.version})`);
     return createEmptyProgress();
   }
   if (parsed.version === PROGRESS_VERSION) return parsed;
@@ -88,6 +100,7 @@ export function loadProgress(storage = defaultStorage()) {
   } catch {
     // Migration impossible : les données brutes restent dans la sauvegarde.
   }
+  warn(`migration impossible depuis la version ${parsed.version}`);
   return createEmptyProgress();
 }
 
