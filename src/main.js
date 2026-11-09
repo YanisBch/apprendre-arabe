@@ -19,6 +19,7 @@ import { harakaDiscoveryStartView, harakaDiscoveryView } from './views/harakat/d
 import { harakatHubView } from './views/harakat/hub.js';
 import { harakaRecognitionView } from './views/harakat/recognition.js';
 import { matchingView } from './views/matching.js';
+import { placementView } from './views/placement.js';
 import { dictationView } from './views/reading/dictation.js';
 import { fatihaView } from './views/reading/fatiha.js';
 import { guidedReadingView } from './views/reading/guided.js';
@@ -32,6 +33,13 @@ import { recognitionView } from './views/recognition.js';
  */
 const routes = [
   { pattern: '/', view: dashboardView, title: 'Accueil', nav: 'home' },
+  // Parcours (v4)
+  {
+    pattern: '/positionnement',
+    view: placementView,
+    title: 'Test de positionnement',
+    nav: 'home',
+  },
   // Module Alphabet (v1)
   { pattern: '/alphabet', view: alphabetHubView, title: 'Alphabet', nav: 'alphabet' },
   { pattern: '/decouverte', view: discoveryStartView, title: 'Découverte', nav: 'alphabet' },
