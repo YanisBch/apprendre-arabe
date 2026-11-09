@@ -853,3 +853,161 @@ main {
 .instruction {
   font-weight: 700;
 }
+
+/* ---------- Parcours (v4) ---------- */
+/* Chaque état a une couleur, mais aussi une icône et un libellé : il se lit sans couleur. */
+.pathway {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0 0 var(--gap);
+  list-style: none;
+}
+
+.step {
+  --step-color: var(--primary);
+  --step-bg: var(--surface);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--step-color);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+}
+
+.step[data-status='in_progress'] {
+  --step-color: var(--learning);
+  --step-bg: var(--learning-bg);
+}
+
+.step[data-status='acquired'] {
+  --step-color: var(--success);
+  --step-bg: var(--success-bg);
+}
+
+.step[data-status='locked'],
+.step[data-status='soon'] {
+  --step-color: var(--muted);
+  --step-bg: var(--surface-2);
+  background: var(--surface-2);
+  border-left-style: dashed;
+}
+
+.step-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--step-bg);
+  border: 2px solid var(--step-color);
+  font-weight: 800;
+}
+
+.step-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Le titre d'une étape ouverte est un lien : zone tactile d'au moins 48 px. */
+.step-title a {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: var(--text);
+}
+
+.step-title > span {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+}
+
+.step-status {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--step-color);
+  background: var(--step-bg);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.step-icon {
+  color: var(--step-color);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.step-objective {
+  margin: 0.6rem 0 0;
+}
+
+.step-meter .progress-bar {
+  margin: 0.6rem 0 0.25rem;
+}
+
+.step-meter .progress-bar > span {
+  background: var(--step-color);
+}
+
+.step-figures {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.step-detail {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Bouton « Continuer » fixé au-dessus de la barre de navigation. */
+.continue-bar {
+  position: fixed;
+  inset: auto 0 calc(var(--nav-height) + env(safe-area-inset-bottom)) 0;
+  z-index: 9;
+  padding: 0.6rem 1rem 0.4rem;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.continue-bar > * {
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-continue {
+  font-size: 1.1rem;
+}
+
+.continue-detail {
+  margin-top: 0.3rem;
+  margin-bottom: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.continue-spacer {
+  height: 5.5rem;
+}
+
+/* Sur fond gris, le rail de la barre de progression reste visible. */
+.step[data-status='locked'] .progress-bar {
+  background: var(--border);
+}

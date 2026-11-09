@@ -139,7 +139,7 @@ export function placementView(container) {
               h(
                 'ul',
                 { class: 'results-list' },
-                titles.map((t) => h('li', null, `✓ ${t}`)),
+                titles.map((t) => h('li', null, t)),
               ),
             ]
           : h('p', null, 'Aucune étape validée : vous commencez le parcours depuis le début.'),

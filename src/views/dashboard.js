@@ -1,45 +1,136 @@
-// Écran d'accueil : pourcentage de l'alphabet maîtrisé, grille des lettres,
-// accès aux trois modes d'exercice (v1), et indicateurs séparés pour les
-// harakāt et les mots (v2).
+// Écran d'accueil (v4) : le parcours d'apprentissage.
+// Pourcentage global, carte des étapes avec leur état (lisible sans couleur :
+// icône et libellé), et bouton « Continuer » fixé en bas, à portée du pouce.
+// Le test de positionnement est proposé aux nouveaux utilisateurs.
+// La grille des 28 lettres de la v1 est désormais sur la page Alphabet.
 
-import { letterIds, letters } from '../content/alphabet.js';
-import { ruleIds } from '../content/grammar.js';
-import { harakaIds } from '../content/harakat.js';
-import { wordIds } from '../content/words.js';
-import { append, arabic, h } from '../components/dom.js';
-import { masteryMeter } from '../components/masteryMeter.js';
+import { rules } from '../content/grammar.js';
+import { steps } from '../content/parcours.js';
+import { append, h } from '../components/dom.js';
+import { nextActivity } from '../core/nextActivity.js';
 import {
-  MIN_LETTERS_FOR_EXERCISES,
-  canPractice,
-  computeCollectionStats,
-  computeStats,
-  letterStatus,
-} from '../core/progress.js';
-import { getProgress, isPersistent, resetProgress } from '../store.js';
+  STEP_STATUS,
+  computeGlobalPercent,
+  computeStepViews,
+  shouldOfferPlacement,
+  skipPlacement,
+} from '../core/pathway.js';
+import { getProgress, isPersistent, resetProgress, updateProgress } from '../store.js';
 import { navigate } from '../router.js';
 
-const STATUS_LABELS = {
-  new: 'pas encore vue',
-  learning: 'en cours',
-  mastered: 'maîtrisée',
+/** Icône et libellé de chaque état : l'état se lit sans la couleur. */
+export const STATUS_DISPLAY = {
+  [STEP_STATUS.TODO]: { icon: '○', label: 'À faire' },
+  [STEP_STATUS.IN_PROGRESS]: { icon: '◐', label: 'En cours' },
+  [STEP_STATUS.ACQUIRED]: { icon: '✓', label: 'Acquise' },
+  [STEP_STATUS.LOCKED]: { icon: '🔒', label: 'Verrouillée' },
+  [STEP_STATUS.SOON]: { icon: '…', label: 'Bientôt disponible' },
 };
 
-/** Première lettre jamais découverte, ou la première de l'alphabet. */
-function nextLetterToDiscover(progress) {
-  return letters.find((l) => !progress.letters[l.id]) ?? letters[0];
+/** Page du module de chaque type de contenu. */
+const MODULE_LINKS = {
+  letters: '#/alphabet',
+  harakat: '#/harakat',
+  words: '#/lecture',
+  grammar: '#/grammaire',
+};
+
+const RULE_MODES = { ruleModes: Object.fromEntries(rules.map((r) => [r.id, r.modes])) };
+
+/** @param {string[]} titles */
+function listTitles(titles) {
+  const quoted = titles.map((t) => `« ${t} »`);
+  return quoted.length <= 1
+    ? quoted.join('')
+    : `${quoted.slice(0, -1).join(', ')} et ${quoted.at(-1)}`;
+}
+
+/**
+ * Une étape du parcours.
+ * @param {import('../core/pathway.js').StepView} view
+ * @param {number} position - numéro de l'étape (1, 2…)
+ * @param {Map<string, string>} titles - titre de chaque étape, par identifiant
+ */
+function stepItem(view, position, titles) {
+  const { step, status } = view;
+  const display = STATUS_DISPLAY[status];
+  const open = step.available && status !== STEP_STATUS.LOCKED;
+  const headingId = `step-${step.id}`;
+
+  let detail = null;
+  if (status === STEP_STATUS.LOCKED) {
+    detail = `Pour la débloquer : acquérez d’abord ${listTitles(
+      view.missingPrerequisites.map((id) => titles.get(id)),
+    )}.`;
+  } else if (view.acquiredBy === 'positionnement') {
+    detail = 'Validée par le test de positionnement.';
+  }
+
+  return h(
+    'li',
+    { class: 'step', dataset: { status }, 'aria-labelledby': headingId },
+    h(
+      'div',
+      { class: 'step-head' },
+      h('span', { class: 'step-number', 'aria-hidden': 'true' }, String(position)),
+      h(
+        'h2',
+        { id: headingId, class: 'step-title' },
+        open
+          ? h('a', { href: MODULE_LINKS[step.collection] }, step.title)
+          : h('span', null, step.title),
+      ),
+      h(
+        'span',
+        { class: 'step-status' },
+        h('span', { class: 'step-icon', 'aria-hidden': 'true' }, display.icon),
+        display.label,
+      ),
+    ),
+    h('p', { class: 'step-objective' }, step.objective),
+    step.available &&
+      h(
+        'div',
+        { class: 'step-meter' },
+        h(
+          'div',
+          {
+            class: 'progress-bar',
+            role: 'progressbar',
+            'aria-label': `${step.title} : pourcentage maîtrisé`,
+            'aria-valuemin': 0,
+            'aria-valuemax': 100,
+            'aria-valuenow': view.percent,
+          },
+          h('span', { style: `width: ${view.percent}%` }),
+        ),
+        h(
+          'p',
+          { class: 'muted step-figures' },
+          `${view.percent} % maîtrisé · seuil ${step.threshold} % · environ ${step.estimatedMinutes} min`,
+        ),
+      ),
+    !step.available &&
+      h('p', { class: 'muted step-figures' }, `Environ ${step.estimatedMinutes} min`),
+    detail && h('p', { class: 'step-detail' }, detail),
+  );
 }
 
 /** @type {import('../router.js').View} */
 export function dashboardView(container) {
   const progress = getProgress();
-  const stats = computeStats(progress, letterIds, Date.now());
-  const practiceUnlocked = canPractice(progress);
-  const next = nextLetterToDiscover(progress);
+  const views = computeStepViews(progress, steps, Date.now());
+  const global = computeGlobalPercent(views);
+  const available = views.filter((v) => v.step.available);
+  const acquiredCount = available.filter((v) => v.acquiredBy).length;
+  const next = nextActivity(progress, views, RULE_MODES);
+  const titles = new Map(steps.map((s) => [s.id, s.title]));
+  const offerPlacement = shouldOfferPlacement(progress);
 
-  const exerciseLink = (path, label) =>
-    practiceUnlocked
-      ? h('a', { class: 'btn', href: `#${path}` }, label)
-      : h('button', { class: 'btn', type: 'button', disabled: true }, label);
+  const redraw = () => {
+    container.replaceChildren();
+    dashboardView(container);
+  };
 
   append(
     container,
@@ -50,143 +141,107 @@ export function dashboardView(container) {
         'Votre progression ne peut pas être enregistrée sur cet appareil (stockage indisponible).',
       ),
 
+    offerPlacement &&
+      h(
+        'section',
+        { class: 'card stack', 'aria-labelledby': 'welcome-title' },
+        h('h2', { id: 'welcome-title' }, 'Bienvenue !'),
+        h(
+          'p',
+          null,
+          'Vous connaissez déjà un peu l’arabe ? Un court test permet de passer directement aux étapes qui vous conviennent.',
+        ),
+        h('a', { class: 'btn btn-primary', href: '#/positionnement' }, 'Passer le test'),
+        h(
+          'button',
+          {
+            class: 'btn',
+            type: 'button',
+            onclick: () => {
+              updateProgress((p) => skipPlacement(p, Date.now()));
+              redraw();
+            },
+          },
+          'Commencer depuis le début',
+        ),
+      ),
+
     h(
       'section',
-      { class: 'card mastery', 'aria-labelledby': 'mastery-title' },
-      h('h1', { id: 'mastery-title' }, 'Alphabet maîtrisé'),
-      h('p', { class: 'mastery-percent' }, `${stats.masteryPercent} %`),
+      { class: 'card mastery', 'aria-labelledby': 'pathway-title' },
+      h('h1', { id: 'pathway-title' }, 'Mon parcours'),
+      h('p', { class: 'mastery-percent' }, `${global} %`),
       h(
         'div',
         {
           class: 'progress-bar',
           role: 'progressbar',
-          'aria-label': 'Pourcentage de l’alphabet maîtrisé',
+          'aria-label': 'Progression globale dans le parcours',
           'aria-valuemin': 0,
           'aria-valuemax': 100,
-          'aria-valuenow': stats.masteryPercent,
+          'aria-valuenow': global,
         },
-        h('span', { style: `width: ${stats.masteryPercent}%` }),
+        h('span', { style: `width: ${global}%` }),
       ),
       h(
-        'dl',
-        { class: 'stats' },
-        h('div', null, h('dt', null, 'Découvertes'), h('dd', null, `${stats.seen}/${stats.total}`)),
-        h('div', null, h('dt', null, 'Maîtrisées'), h('dd', null, stats.mastered)),
-        h('div', null, h('dt', null, 'À réviser'), h('dd', null, stats.due)),
+        'p',
+        { class: 'muted' },
+        `${acquiredCount} étape${acquiredCount > 1 ? 's' : ''} acquise${acquiredCount > 1 ? 's' : ''} sur ${available.length}`,
       ),
+    ),
+
+    h(
+      'ol',
+      { class: 'pathway', 'aria-label': 'Étapes du parcours' },
+      views.map((view, i) => stepItem(view, i + 1, titles)),
     ),
 
     h(
       'section',
-      { class: 'card stack', 'aria-labelledby': 'practice-title' },
-      h('h2', { id: 'practice-title' }, 'S’entraîner'),
+      { class: 'card stack', 'aria-label': 'Autres actions' },
+      !offerPlacement &&
+        h('a', { class: 'btn', href: '#/positionnement' }, 'Refaire le test de positionnement'),
       h(
-        'a',
-        { class: 'btn btn-primary', href: `#/decouverte/${next.id}` },
-        stats.seen === 0 ? 'Commencer la découverte' : 'Continuer la découverte',
-      ),
-      !practiceUnlocked &&
-        h(
-          'p',
-          { class: 'muted' },
-          `Découvrez au moins ${MIN_LETTERS_FOR_EXERCISES} lettres pour débloquer les exercices.`,
-        ),
-      h(
-        'div',
-        { class: 'row' },
-        exerciseLink('/reconnaissance', 'Reconnaissance'),
-        exerciseLink('/association', 'Association'),
-      ),
-    ),
-
-    readingCard(progress),
-    grammarCard(progress),
-
-    h(
-      'section',
-      { class: 'card', 'aria-labelledby': 'letters-title' },
-      h('h2', { id: 'letters-title' }, 'Les 28 lettres'),
-      h(
-        'ul',
-        { class: 'letter-grid', dir: 'rtl' },
-        letters.map((letter) => {
-          const status = letterStatus(progress.letters[letter.id]);
-          return h(
-            'li',
-            null,
-            h(
-              'a',
-              {
-                class: 'letter-tile',
-                href: `#/decouverte/${letter.id}`,
-                dataset: { status },
-                'aria-label': `${letter.name.fr}, ${STATUS_LABELS[status]}`,
-              },
-              arabic('span', letter.char, { 'aria-hidden': 'true' }),
-            ),
-          );
-        }),
-      ),
-      h(
-        'ul',
-        { class: 'legend' },
-        h('li', { class: 'new' }, 'Pas encore vue'),
-        h('li', { class: 'learning' }, 'En cours'),
-        h('li', { class: 'mastered' }, 'Maîtrisée'),
-      ),
-    ),
-
-    h(
-      'button',
-      {
-        class: 'btn btn-danger',
-        type: 'button',
-        onclick: () => {
-          if (window.confirm('Effacer toute votre progression ? Cette action est définitive.')) {
-            resetProgress();
-            navigate('/');
-            // Le hash ne change pas si l'on est déjà sur l'accueil : on redessine.
-            container.replaceChildren();
-            dashboardView(container);
-          }
+        'button',
+        {
+          class: 'btn btn-danger',
+          type: 'button',
+          onclick: () => {
+            if (window.confirm('Effacer toute votre progression ? Cette action est définitive.')) {
+              resetProgress();
+              navigate('/');
+              // Le hash ne change pas si l'on est déjà sur l'accueil : on redessine.
+              redraw();
+            }
+          },
         },
-      },
-      'Réinitialiser ma progression',
+        'Réinitialiser ma progression',
+      ),
     ),
-  );
-}
 
-/**
- * Carte des modules de la v2 : un indicateur pour les harakāt, un pour les mots.
- * @param {import('../core/progress.js').Progress} progress
- */
-function readingCard(progress) {
-  const now = Date.now();
-  return h(
-    'section',
-    { class: 'card stack', 'aria-labelledby': 'reading-title' },
-    h('h2', { id: 'reading-title' }, 'Harakāt et lecture'),
-    masteryMeter('Harakāt', computeCollectionStats(progress, 'harakat', harakaIds, now)),
-    masteryMeter('Mots', computeCollectionStats(progress, 'words', wordIds, now)),
+    // Bouton « Continuer », fixé au-dessus de la barre de navigation.
+    h('div', { class: 'continue-spacer', 'aria-hidden': 'true' }),
     h(
       'div',
-      { class: 'row' },
-      h('a', { class: 'btn', href: '#/harakat' }, 'Harakāt'),
-      h('a', { class: 'btn', href: '#/lecture' }, 'Lecture'),
+      { class: 'continue-bar' },
+      next.path
+        ? h(
+            'a',
+            {
+              class: 'btn btn-primary btn-continue',
+              href: `#${next.path}`,
+              'aria-describedby': 'continue-detail',
+            },
+            'Continuer',
+          )
+        : h('button', { class: 'btn btn-continue', type: 'button', disabled: true }, 'Continuer'),
+      h(
+        'p',
+        { id: 'continue-detail', class: 'continue-detail' },
+        next.stepId
+          ? `${titles.get(next.stepId)} · ${next.kind === 'review' ? 'Révision · ' : ''}${next.label}`
+          : `${next.label} : revenez plus tard pour vos prochaines révisions.`,
+      ),
     ),
-  );
-}
-
-/**
- * Carte du module de la v3 : un indicateur pour la grammaire (règles maîtrisées).
- * @param {import('../core/progress.js').Progress} progress
- */
-function grammarCard(progress) {
-  return h(
-    'section',
-    { class: 'card stack', 'aria-labelledby': 'grammar-title' },
-    h('h2', { id: 'grammar-title' }, 'Grammaire'),
-    masteryMeter('Règles', computeCollectionStats(progress, 'grammar', ruleIds, Date.now())),
-    h('a', { class: 'btn', href: '#/grammaire' }, 'Grammaire'),
   );
 }
