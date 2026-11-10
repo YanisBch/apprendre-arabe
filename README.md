@@ -37,17 +37,18 @@ npm install
 npm run dev        # serveur de développement : http://localhost:5173
 ```
 
-| Commande                | Rôle                                                                                   |
-| ----------------------- | -------------------------------------------------------------------------------------- |
-| `npm run dev`           | serveur de développement avec rechargement automatique                                 |
-| `npm test`              | tests unitaires (Vitest)                                                               |
-| `npm run test:watch`    | tests relancés à chaque modification                                                   |
-| `npm run lint`          | vérification du code (ESLint)                                                          |
-| `npm run format`        | mise en forme du code (Prettier)                                                       |
-| `npm run build`         | compilation dans `dist/`                                                               |
-| `npm run preview`       | aperçu de la version compilée, avec le service worker                                  |
-| `npm run icons`         | régénère les icônes à partir de `public/icon.svg`                                      |
-| `npm run check:content` | vérifie licences et textes coraniques à valider (`-- --strict` : échoue s'il en reste) |
+| Commande                                           | Rôle                                                                                   |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `npm run dev`                                      | serveur de développement avec rechargement automatique                                 |
+| `npm test`                                         | tests unitaires (Vitest)                                                               |
+| `npm run test:watch`                               | tests relancés à chaque modification                                                   |
+| `npm run lint`                                     | vérification du code (ESLint)                                                          |
+| `npm run format`                                   | mise en forme du code (Prettier)                                                       |
+| `npm run build`                                    | compilation dans `dist/`                                                               |
+| `npm run preview`                                  | aperçu de la version compilée, avec le service worker                                  |
+| `npm run icons`                                    | régénère les icônes à partir de `public/icon.svg`                                      |
+| `npm run check:content`                            | vérifie licences et textes coraniques à valider (`-- --strict` : échoue s'il en reste) |
+| `npm run import:uthmani -- <fichier> <AAAA-MM-JJ>` | ajoute le texte ʿUthmānī de Tanzil aux versets (voir ci-dessous)                       |
 
 Le service worker n'est actif qu'avec la version compilée (`npm run build` puis
 `npm run preview`). C'est avec elle qu'il faut tester le mode hors ligne.
@@ -80,6 +81,7 @@ src/
 │   ├── grammar/             moteur de règles : article, tanwīn, pause, hamza, questions
 │   ├── contentAudit.js      audit des licences et des textes coraniques à valider
 │   ├── verification.js      mention « non vérifié » des entrées pas encore validées (v5)
+│   ├── quranText.js         lecture d'un fichier Tanzil, découpage d'un verset en mots (v5)
 │   └── random.js            mélange et tirage pondéré (générateur injectable)
 ├── content/               accès au contenu pour les vues (alphabet, harakat, words, fatiha, parcours)
 ├── views/                 un fichier par écran ; harakat/, reading/ (v2) et grammar/ (v3)
@@ -91,6 +93,7 @@ src/
 └── main.js                point d'entrée, routes et navigation
 tools/                     plugin Vite servant l'audio provisoire en développement seulement
 scripts/check-content.mjs  vérification du contenu avant publication
+scripts/import-uthmani.mjs import du texte ʿUthmānī depuis un fichier Tanzil (v5)
 docs/                      décisions pédagogiques, fichiers audio
 public/                    icônes, futurs fichiers audio
 ```
@@ -122,6 +125,18 @@ public/                    icônes, futurs fichiers audio
   d'autre : `"validation": { "status": "validé", "reviewedBy": "Nom", "date": "AAAA-MM-JJ" }`.
 - **Texte arabe** : il est enregistré en Unicode normalisé (NFC), ce qui fixe l'ordre des
   signes (par exemple la voyelle avant la shadda). Les tests le vérifient.
+  **Exception : le texte coranique** (`text` et `textUthmani` des versets, exemples tirés de
+  versets) est copié tel quel depuis Tanzil, sans normalisation. Pour le texte ʿUthmānī, la
+  normalisation NFC modifierait 5 782 versets sur 6 236.
+- **Texte ʿUthmānī (v5)** : les versets s'affichent en graphie ʿUthmānī (`textUthmani`), avec
+  la graphie simplifiée (`text`) repliée en dessous. Le texte n'est jamais saisi à la main :
+  1. télécharger sur [tanzil.net/download](https://tanzil.net/download/) le texte « Uthmani »,
+     format « Text (with aya numbers) », avec signes de pause, sajda, rubʿ et tatwīl ;
+  2. lancer `npm run import:uthmani -- chemin/quran-uthmani.txt AAAA-MM-JJ` (date du
+     téléchargement). Le script ajoute `textUthmani` et son empreinte à chaque verset de
+     `fatiha.json` et à chaque exemple « verse » de `rules.json`, sans rien changer d'autre ;
+  3. ajouter les empreintes des nouveaux versets dans `src/data/uthmani.test.js`, calculées
+     sur le fichier source (et non sur le JSON), puis lancer `npm test`.
 - **Audio** : voir [docs/audio.md](docs/audio.md).
 - **Parcours** : modifier `src/data/parcours.json` (ordre, prérequis, seuil, durée, objectif,
   `disponible`), puis lancer `npm test` : le test vérifie les identifiants, les prérequis
@@ -211,9 +226,10 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
 
 ## Crédits
 
-- Texte coranique : [Tanzil Project](https://tanzil.net), texte « Simple » version 1.1, sous
-  licence Creative Commons Attribution 3.0, reproduit sans modification. La notice de droits
-  complète figure dans `src/data/fatiha.json` (champ `source.notice`). Consultez
+- Texte coranique : [Tanzil Project](https://tanzil.net), textes « Uthmani » et « Simple »
+  version 1.1, sous licence Creative Commons Attribution 3.0, reproduits sans modification. Les
+  notices de droits complètes figurent dans `src/data/fatiha.json` (champs `source.notice` et
+  `sourceUthmani.notice`). Consultez
   [tanzil.net/updates](https://tanzil.net/updates/) pour suivre les corrections du texte.
 - Police [Amiri](https://github.com/aliftype/amiri) (licence SIL Open Font License),
   embarquée via `@fontsource/amiri`.

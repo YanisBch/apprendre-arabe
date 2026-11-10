@@ -3,27 +3,18 @@
 // sens et notes sont propres au projet et signalés « à valider ».
 // Cet écran ne note pas l'apprenant (pas de suivi de progression).
 
-import { surah, source, verses, hasUnvalidatedVerses } from '../../content/fatiha.js';
+import {
+  surah,
+  source,
+  sourceUthmani,
+  verses,
+  hasUnvalidatedVerses,
+} from '../../content/fatiha.js';
+import { highlightedText } from '../../components/highlightedText.js';
+import { simplifiedText } from '../../components/simplifiedText.js';
 import { audioButton } from '../../components/audioButton.js';
 import { verificationBadge } from '../../components/verificationBadge.js';
 import { arabic, h, replace } from '../../components/dom.js';
-
-/**
- * Le verset, avec un mot mis en évidence. Les mots étant séparés par des espaces,
- * chacun peut être placé dans son propre élément sans toucher à la liaison des lettres.
- * @param {import('../../content/fatiha.js').Verse} verse
- * @param {number} highlight
- */
-function verseWithHighlight(verse, highlight) {
-  const paragraph = arabic('p', '', { class: 'verse-text vocalized' });
-  verse.words.forEach((word, i) => {
-    if (i > 0) paragraph.append(' ');
-    paragraph.append(
-      h('span', { class: i === highlight ? 'segment is-current' : 'segment' }, word.text),
-    );
-  });
-  return paragraph;
-}
 
 /** @type {import('../../router.js').View} */
 export function fatihaView(container) {
@@ -33,7 +24,7 @@ export function fatihaView(container) {
       { class: 'muted source-credit' },
       'Texte coranique : ',
       h('a', { href: source.url, target: '_blank', rel: 'noopener' }, source.name),
-      ` (texte « ${source.text} », version ${source.textVersion}, licence ${source.license}), reproduit sans modification.`,
+      ` (textes « ${sourceUthmani.text} » et « ${source.text} », version ${source.textVersion}, licence ${source.license}), reproduits sans modification.`,
     );
   }
 
@@ -70,7 +61,7 @@ export function fatihaView(container) {
             h('h2', null, `Verset ${verse.ayah}`),
             verificationBadge(verse),
           ),
-          arabic('p', verse.text, { class: 'verse-text vocalized' }),
+          arabic('p', verse.textUthmani, { class: 'verse-text vocalized' }),
           h('p', { class: 'reading' }, verse.transliteration),
           h(
             'button',
@@ -97,11 +88,12 @@ export function fatihaView(container) {
         verificationBadge(verse),
         h('p', { class: 'muted' }, `Mot ${wordIndex + 1} / ${verse.words.length}`),
       ),
-      h('section', { class: 'card' }, verseWithHighlight(verse, wordIndex)),
+      h('section', { class: 'card' }, highlightedText(verse.textUthmani, [wordIndex])),
       h(
         'section',
         { class: 'card step-card', 'aria-live': 'polite' },
         arabic('p', word.text, { class: 'segment-big vocalized' }),
+        h('p', { class: 'muted small' }, 'Graphie simplifiée'),
         h('p', { class: 'reading' }, word.transliteration),
         h('p', { class: 'muted' }, word.note),
       ),
@@ -139,9 +131,10 @@ export function fatihaView(container) {
       h(
         'section',
         { class: 'card center' },
-        arabic('p', verse.text, { class: 'verse-text vocalized' }),
+        arabic('p', verse.textUthmani, { class: 'verse-text vocalized' }),
         h('p', { class: 'reading' }, verse.transliteration),
         h('p', { class: 'translation' }, `Sens : « ${verse.meaning} »`),
+        simplifiedText(verse.text),
         verificationBadge(verse),
         audioButton(verse),
       ),

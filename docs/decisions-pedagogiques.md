@@ -464,6 +464,26 @@ moins**. C'est une approximation : une erreur ramène le niveau à 1 au plus, et
 réponse le fait monter de 1. Un élément raté puis réussi une seule fois peut donc ne pas y
 figurer.
 
+### 49. Graphie affichée : ʿUthmānī à l'écran, simplifiée pour l'étude ☐
+
+- Les versets s'affichent en **graphie ʿUthmānī** (`textUthmani`) : liste et verset entier
+  d'al-Fātiḥa, verset de la lecture mot par mot, exemples de grammaire tirés de versets.
+- La **graphie simplifiée** (`text`) reste accessible sous chaque verset (« Graphie
+  simplifiée », repliée). Elle reste aussi celle de la carte du mot dans la lecture mot par
+  mot (avec la mention « Graphie simplifiée »), des notes et des exercices, rédigés pour elle.
+- **À valider** : un débutant voit donc deux écritures du même mot (par exemple ٱلْحَمْدُ
+  dans le verset et الْحَمْدُ sur la carte). Différences les plus visibles : l'alif de liaison
+  (ٱ), le petit alif (ٰ) à la place d'un alif écrit (ٱلْعَـٰلَمِينَ), le petit wāw et le
+  petit yā' (ۥ ۦ), le petit cercle sur l'alif muet (ا۟), le petit mīm (ۢ) avant un bā'.
+- **Exemple de la règle du tanwīn** (112:4) : en ʿUthmānī, أَحَدٌۢ porte un petit mīm,
+  lié à la lecture du verset suivant. Faut-il l'expliquer dans la note, ou garder la graphie
+  simplifiée comme texte principal pour cet exemple ?
+- Les **signes de pause** (ۚ ۖ ۗ ۛ ۜ…) sont séparés du mot par une espace dans le texte de
+  Tanzil : ils s'affichent entre deux mots, et non au-dessus de la fin du mot comme dans
+  certaines éditions imprimées. Aucun verset actuel n'en contient.
+- **Police** : Amiri (déjà embarquée) contient tous les signes du texte ʿUthmānī de Tanzil.
+  Vérifié à l'écran le 2026-11-10 : ۥ ۦ ۢ ۟ ۛ ۚ ۞ ۩, alif suscrit, alif de liaison.
+
 ## Textes coraniques
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**
@@ -490,6 +510,12 @@ figurer.
     (fait sur l'écran et dans le README) et conserver la notice de droits (champ
     `source.notice` du JSON).
   - Le verset 7, plus long, n'est pas inclus.
+- **Texte ʿUthmānī (v5)** : Tanzil, texte « Uthmani » version 1.1, licence CC BY 3.0,
+  téléchargé le 2026-11-10 (empreinte du fichier dans `fatiha.json → sourceUthmani`), avec
+  signes de pause, sajda, rubʿ et tatwīl. Importé par `scripts/import-uthmani.mjs`, sans
+  saisie ni retouche, pour al-Fātiḥa 1 à 6 et les 8 versets des exemples de grammaire. Un test
+  compare chaque verset à l'empreinte calculée sur le fichier source. Statut : « à valider »,
+  comme le reste (relire au moins une fois chaque verset contre un Muṣḥaf imprimé).
 - **Exemples de la v3 tirés de versets** (`rules.json`, 8 versets) : 91:2, 1:1, 112:4, 1:2,
   2:43, 55:46, 3:2, 15:9.
   - Ils sont copiés à l'identique depuis le fichier Tanzil déjà téléchargé et protégés par

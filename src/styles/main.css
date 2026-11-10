@@ -1049,3 +1049,19 @@ main {
   font-weight: 400;
   font-size: 0.8rem;
 }
+
+/* ---------- Graphie ʿUthmānī (v5) ---------- */
+
+.simplified-text summary {
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.simplified-text .verse-text {
+  font-size: 1.8rem;
+}
+
+.small {
+  font-size: 0.85rem;
+}

@@ -6,6 +6,7 @@ import { audioButton } from '../../components/audioButton.js';
 import { verificationBadge } from '../../components/verificationBadge.js';
 import { append, arabic, h } from '../../components/dom.js';
 import { highlightedText } from '../../components/highlightedText.js';
+import { simplifiedText } from '../../components/simplifiedText.js';
 import { richText } from '../../components/richText.js';
 import { markItemSeen } from '../../core/progress.js';
 import { canStudyGrammar } from '../../core/unlocks.js';
@@ -41,13 +42,17 @@ function exampleCard(example, index) {
       verificationBadge(example),
     ),
     example.kind === 'verse'
-      ? highlightedText(example.text, example.focus)
+      ? [highlightedText(example.textUthmani, example.focus), simplifiedText(example.text)]
       : arabic('p', example.text, { class: 'example-text vocalized' }),
     h('p', { class: 'reading center' }, example.transliteration),
     h('p', { class: 'translation center' }, `« ${example.translation} »`),
     h('p', null, richText(example.note)),
     audioButton(example),
-    h('p', { class: 'muted source-credit' }, `Source : ${example.source}`),
+    h(
+      'p',
+      { class: 'muted source-credit' },
+      `Source : ${example.kind === 'verse' ? `${example.sourceUthmani} ; ` : ''}${example.source}`,
+    ),
   );
 }
 
