@@ -27,12 +27,14 @@
         {
           "kind": "verse",
           "text": "وَالْقَمَرِ إِذَا تَلَاهَا",
+          "textUthmani": "وَٱلْقَمَرِ إِذَا تَلَىٰهَا",
           "focus": [0],
           "transliteration": "wa-l-qamari iḏā talāhā",
           "translation": "Et par la lune quand elle le suit !",
           "note": "وَالْقَمَرِ : qāf est une lettre lunaire, le lām porte un sukūn et se prononce (wa-l-qamari).",
           "audio": "audio/grammaire/article-moon-1.mp3",
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 91:2",
+          "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 91:2",
           "licence": {
             "name": "Creative Commons Attribution 3.0",
             "status": "à valider"
@@ -40,7 +42,8 @@
           "quran": {
             "references": ["91:2"],
             "verbatim": true,
-            "sha256": "4d07b790d52e3b2ca4b37124a78d38983987c63cde151dbdb60075d898b6b13b"
+            "sha256": "4d07b790d52e3b2ca4b37124a78d38983987c63cde151dbdb60075d898b6b13b",
+            "sha256Uthmani": "d8a4c9c825fe8056d828a97eea2616cb6b69248a56798754d778c9471f28e5d3"
           },
           "validation": {
             "status": "à valider",
@@ -100,12 +103,14 @@
         {
           "kind": "verse",
           "text": "بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ",
+          "textUthmani": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
           "focus": [2, 3],
           "transliteration": "bismi llāhi r-raḥmāni r-raḥīm",
           "translation": "Au nom d’Allah, le Tout-Miséricordieux, le Très-Miséricordieux.",
           "note": "الرَّحْمَـٰنِ et الرَّحِيمِ : rā’ est une lettre solaire ; le lām ne se prononce pas et le rā’ porte une shadda (r-raḥmāni).",
           "audio": "audio/grammaire/article-sun-1.mp3",
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 1:1",
+          "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 1:1",
           "licence": {
             "name": "Creative Commons Attribution 3.0",
             "status": "à valider"
@@ -113,7 +118,8 @@
           "quran": {
             "references": ["1:1"],
             "verbatim": true,
-            "sha256": "2e09e3328384d3102bb02102606527c612df771f3b86ffd244f6abe1c83de6a4"
+            "sha256": "2e09e3328384d3102bb02102606527c612df771f3b86ffd244f6abe1c83de6a4",
+            "sha256Uthmani": "1ad501ee473ec3953c6d669513e2ae2550ad333577aef0f156926b52f6972b61"
           },
           "validation": {
             "status": "à valider",
@@ -173,12 +179,14 @@
         {
           "kind": "verse",
           "text": "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+          "textUthmani": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
           "focus": [3, 4],
           "transliteration": "wa-lam yakun lahū kufuwan aḥad",
           "translation": "Et nul n’est égal à Lui.",
           "note": "كُفُوًا (kufuwan) et أَحَدٌ (aḥadun) sont indéfinis : ils portent un tanwīn. En fin de verset, on s’arrête : aḥad.",
           "audio": "audio/grammaire/tanwin-1.mp3",
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 112:4",
+          "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 112:4",
           "licence": {
             "name": "Creative Commons Attribution 3.0",
             "status": "à valider"
@@ -186,7 +194,8 @@
           "quran": {
             "references": ["112:4"],
             "verbatim": true,
-            "sha256": "6403575f05108ccb91d87bb395c5c3bc82a8e76a99cc4568b64621bc9ff584b0"
+            "sha256": "6403575f05108ccb91d87bb395c5c3bc82a8e76a99cc4568b64621bc9ff584b0",
+            "sha256Uthmani": "501757e7e551d18bc11deafa6e6fc4e5290fc31931b59ac5d12d89716efe273d"
           },
           "validation": {
             "status": "à valider",
@@ -246,12 +255,14 @@
         {
           "kind": "verse",
           "text": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+          "textUthmani": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
           "focus": [3],
           "transliteration": "al-ḥamdu li-llāhi rabbi l-ʿālamīn",
           "translation": "La louange est à Allah, Seigneur des mondes.",
           "note": "الْعَالَمِينَ se termine par une kasra ; en fin de verset, on s’arrête : l-ʿālamīn.",
           "audio": "audio/grammaire/pause-1.mp3",
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 1:2",
+          "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 1:2",
           "licence": {
             "name": "Creative Commons Attribution 3.0",
             "status": "à valider"
@@ -259,7 +270,8 @@
           "quran": {
             "references": ["1:2"],
             "verbatim": true,
-            "sha256": "f0d8c0de8bacf529b3e51853fc3a90c2375068a557798c5032a2d1593431f95e"
+            "sha256": "f0d8c0de8bacf529b3e51853fc3a90c2375068a557798c5032a2d1593431f95e",
+            "sha256Uthmani": "463f13295bc7d90e0ea221942d7b39359a137da8686420b58f63d0774eebda09"
           },
           "validation": {
             "status": "à valider",
@@ -392,12 +404,14 @@
         {
           "kind": "verse",
           "text": "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ",
+          "textUthmani": "وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَٱرْكَعُوا۟ مَعَ ٱلرَّٰكِعِينَ",
           "focus": [1, 3],
           "transliteration": "wa-aqīmū ṣ-ṣalāta wa-ātū z-zakāta wa-rkaʿū maʿa r-rākiʿīn",
           "translation": "Accomplissez la prière, acquittez l’aumône et inclinez-vous avec ceux qui s’inclinent.",
           "note": "الصَّلَاةَ et الزَّكَاةَ sont en liaison : on lit « t » (ṣ-ṣalāta, z-zakāta).",
           "audio": "audio/grammaire/ta-marbuta-1.mp3",
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 2:43",
+          "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 2:43",
           "licence": {
             "name": "Creative Commons Attribution 3.0",
             "status": "à valider"
@@ -405,7 +419,8 @@
           "quran": {
             "references": ["2:43"],
             "verbatim": true,
-            "sha256": "2a23d6d0c8ff14a2032622c08d6caabd6b3bf15fbf1422d551682fb7fe395588"
+            "sha256": "2a23d6d0c8ff14a2032622c08d6caabd6b3bf15fbf1422d551682fb7fe395588",
+            "sha256Uthmani": "fdc95670a2f3284162b189efc668692b824042929d2efaaa6e9fa9501fa4755e"
           },
           "validation": {
             "status": "à valider",
@@ -538,12 +553,14 @@
         {
           "kind": "verse",
           "text": "وَلِمَنْ خَافَ مَقَامَ رَبِّهِ جَنَّتَانِ",
+          "textUthmani": "وَلِمَنْ خَافَ مَقَامَ رَبِّهِۦ جَنَّتَانِ",
           "focus": [4],
           "transliteration": "wa-li-man ḫāfa maqāma rabbihī ǧannatān",
           "translation": "Et pour celui qui aura craint de comparaître devant son Seigneur, deux jardins.",
           "note": "جَنَّتَانِ : duel de جَنَّةٌ, terminaison -āni. En fin de verset : ǧannatān.",
           "audio": "audio/grammaire/number-1.mp3",
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 55:46",
+          "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 55:46",
           "licence": {
             "name": "Creative Commons Attribution 3.0",
             "status": "à valider"
@@ -551,7 +568,8 @@
           "quran": {
             "references": ["55:46"],
             "verbatim": true,
-            "sha256": "1831a24a8e291d789c807d55f33e6bd8c668fe58d5ce384f0cf18077082e66c9"
+            "sha256": "1831a24a8e291d789c807d55f33e6bd8c668fe58d5ce384f0cf18077082e66c9",
+            "sha256Uthmani": "dbba0c88766d3e93db50b6c6b9abc733bc17a92bb875a82833b6b5d85d662476"
           },
           "validation": {
             "status": "à valider",
@@ -611,12 +629,14 @@
         {
           "kind": "verse",
           "text": "اللَّهُ لَا إِلَـٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+          "textUthmani": "ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ",
           "focus": [4],
           "transliteration": "allāhu lā ilāha illā huwa l-ḥayyu l-qayyūm",
           "translation": "Allah : nulle divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même.",
           "note": "هُوَ (huwa) : « Lui », pronom de la 3e personne du masculin singulier.",
           "audio": "audio/grammaire/pronouns-1.mp3",
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 3:2",
+          "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 3:2",
           "licence": {
             "name": "Creative Commons Attribution 3.0",
             "status": "à valider"
@@ -624,7 +644,8 @@
           "quran": {
             "references": ["3:2"],
             "verbatim": true,
-            "sha256": "25549a7367e336f36de5816159738d50c5b1d3478b08d4a229a099a0aa2d1664"
+            "sha256": "25549a7367e336f36de5816159738d50c5b1d3478b08d4a229a099a0aa2d1664",
+            "sha256Uthmani": "6c0a08730d3e5d7601a33bad48ed76b679d13dd404bfe82eaac418c69be5876b"
           },
           "validation": {
             "status": "à valider",
@@ -635,12 +656,14 @@
         {
           "kind": "verse",
           "text": "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
+          "textUthmani": "إِنَّا نَحْنُ نَزَّلْنَا ٱلذِّكْرَ وَإِنَّا لَهُۥ لَحَـٰفِظُونَ",
           "focus": [1],
           "transliteration": "innā naḥnu nazzalnā ḏ-ḏikra wa-innā lahū la-ḥāfiẓūn",
           "translation": "C’est Nous qui avons fait descendre le Rappel, et c’est Nous qui en sommes les gardiens.",
           "note": "نَحْنُ (naḥnu) : « nous », ici le « nous » de majesté.",
           "audio": "audio/grammaire/pronouns-2.mp3",
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 15:9",
+          "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 15:9",
           "licence": {
             "name": "Creative Commons Attribution 3.0",
             "status": "à valider"
@@ -648,7 +671,8 @@
           "quran": {
             "references": ["15:9"],
             "verbatim": true,
-            "sha256": "30dee477e7eee958c5eacb2a58a2a65d3e2b60ecd7ce2afcc47e2566cae4c963"
+            "sha256": "30dee477e7eee958c5eacb2a58a2a65d3e2b60ecd7ce2afcc47e2566cae4c963",
+            "sha256Uthmani": "cfa6371977fee9d42be59d95a0231196e0068b3161ba28a341bf011b4b7667ca"
           },
           "validation": {
             "status": "à valider",

@@ -47,12 +47,54 @@
       "===================================================================="
     ]
   },
+  "sourceUthmani": {
+    "name": "Tanzil Project",
+    "url": "https://tanzil.net",
+    "text": "Uthmani",
+    "textVersion": "1.1",
+    "license": "Creative Commons Attribution 3.0",
+    "options": "avec signes de pause, de sajda et de rubʿ ; avec tatwīl",
+    "retrievedAt": "2026-11-10",
+    "fileSha256": "7f30c647331a61100ebf24a80507dc0fcdd9f2df97f1312b5b2dfcb982a7f326",
+    "scope": "Le champ « textUthmani » des versets est copié à l’identique, sans aucune modification ni normalisation Unicode.",
+    "notice": [
+      " PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK",
+      "====================================================================",
+      "",
+      "  Tanzil Quran Text (Uthmani, Version 1.1)",
+      "  Copyright (C) 2007-2026 Tanzil Project",
+      "  License: Creative Commons Attribution 3.0",
+      "",
+      "  This copy of the Quran text is carefully produced, highly",
+      "  verified and continuously monitored by a group of specialists",
+      "  at Tanzil Project.",
+      "",
+      "  TERMS OF USE:",
+      "",
+      "  - Permission is granted to copy and distribute verbatim copies",
+      "    of this text, but CHANGING IT IS NOT ALLOWED.",
+      "",
+      "  - This Quran text can be used in any website or application,",
+      "    provided that its source (Tanzil Project) is clearly indicated,",
+      "    and a link is made to tanzil.net to enable users to keep",
+      "    track of changes.",
+      "",
+      "  - This copyright notice shall be included in all verbatim copies",
+      "    of the text, and shall be reproduced appropriately in all files",
+      "    derived from or containing substantial portion of this text.",
+      "",
+      "  Please check updates at: http://tanzil.net/updates/",
+      "",
+      "===================================================================="
+    ]
+  },
   "verses": [
     {
       "id": "1-1",
       "surah": 1,
       "ayah": 1,
       "text": "بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ",
+      "textUthmani": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
       "words": [
         {
           "text": "بِسْمِ",
@@ -86,7 +128,8 @@
       "quran": {
         "references": ["1:1"],
         "verbatim": true,
-        "sha256": "2e09e3328384d3102bb02102606527c612df771f3b86ffd244f6abe1c83de6a4"
+        "sha256": "2e09e3328384d3102bb02102606527c612df771f3b86ffd244f6abe1c83de6a4",
+        "sha256Uthmani": "1ad501ee473ec3953c6d669513e2ae2550ad333577aef0f156926b52f6972b61"
       },
       "validation": {
         "status": "à valider",
@@ -99,6 +142,7 @@
       "surah": 1,
       "ayah": 2,
       "text": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+      "textUthmani": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
       "words": [
         {
           "text": "الْحَمْدُ",
@@ -132,7 +176,8 @@
       "quran": {
         "references": ["1:2"],
         "verbatim": true,
-        "sha256": "f0d8c0de8bacf529b3e51853fc3a90c2375068a557798c5032a2d1593431f95e"
+        "sha256": "f0d8c0de8bacf529b3e51853fc3a90c2375068a557798c5032a2d1593431f95e",
+        "sha256Uthmani": "463f13295bc7d90e0ea221942d7b39359a137da8686420b58f63d0774eebda09"
       },
       "validation": {
         "status": "à valider",
@@ -145,6 +190,7 @@
       "surah": 1,
       "ayah": 3,
       "text": "الرَّحْمَـٰنِ الرَّحِيمِ",
+      "textUthmani": "ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
       "words": [
         {
           "text": "الرَّحْمَـٰنِ",
@@ -168,7 +214,8 @@
       "quran": {
         "references": ["1:3"],
         "verbatim": true,
-        "sha256": "f060c47b93f0cd6b00d34781347a497802f70296e6fe5bf19371cd0bc2395fd1"
+        "sha256": "f060c47b93f0cd6b00d34781347a497802f70296e6fe5bf19371cd0bc2395fd1",
+        "sha256Uthmani": "29fdcd850fbbaf0e4b6bb93077b4fb2c6cdbcc2d8d1826a3b8f24131bc7621c5"
       },
       "validation": {
         "status": "à valider",
@@ -181,6 +228,7 @@
       "surah": 1,
       "ayah": 4,
       "text": "مَالِكِ يَوْمِ الدِّينِ",
+      "textUthmani": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
       "words": [
         {
           "text": "مَالِكِ",
@@ -209,7 +257,8 @@
       "quran": {
         "references": ["1:4"],
         "verbatim": true,
-        "sha256": "6f6ba24f8e1f558295c59d1fc532edaf8bfecb9820ea73a3c58a13869b2e73d4"
+        "sha256": "6f6ba24f8e1f558295c59d1fc532edaf8bfecb9820ea73a3c58a13869b2e73d4",
+        "sha256Uthmani": "f19e0a517a68a043e08be6066abc107fff347f785c2ec1efe8b7364663923ee2"
       },
       "validation": {
         "status": "à valider",
@@ -222,6 +271,7 @@
       "surah": 1,
       "ayah": 5,
       "text": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "textUthmani": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
       "words": [
         {
           "text": "إِيَّاكَ",
@@ -255,7 +305,8 @@
       "quran": {
         "references": ["1:5"],
         "verbatim": true,
-        "sha256": "c44ba775d0ba7689a0d97e83a27cd9b5d917cb569f98013518018b591b42c015"
+        "sha256": "c44ba775d0ba7689a0d97e83a27cd9b5d917cb569f98013518018b591b42c015",
+        "sha256Uthmani": "c44ba775d0ba7689a0d97e83a27cd9b5d917cb569f98013518018b591b42c015"
       },
       "validation": {
         "status": "à valider",
@@ -268,6 +319,7 @@
       "surah": 1,
       "ayah": 6,
       "text": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+      "textUthmani": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
       "words": [
         {
           "text": "اهْدِنَا",
@@ -296,7 +348,8 @@
       "quran": {
         "references": ["1:6"],
         "verbatim": true,
-        "sha256": "968163245a327a0a15fa63bfe7c825f23562f0b1c409b03b2b9750f362b27fd0"
+        "sha256": "968163245a327a0a15fa63bfe7c825f23562f0b1c409b03b2b9750f362b27fd0",
+        "sha256Uthmani": "e257cf2a178fab0948da4af9d74b8b6152ba03a5d8c0e7179f46203cd3864c39"
       },
       "validation": {
         "status": "à valider",
