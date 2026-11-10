@@ -56,10 +56,49 @@ npm run dev        # serveur de développement : http://localhost:5173
 | `npm run preview`                                  | aperçu de la version compilée, avec le service worker                                  |
 | `npm run icons`                                    | régénère les icônes à partir de `public/icon.svg`                                      |
 | `npm run check:content`                            | vérifie licences et textes coraniques à valider (`-- --strict` : échoue s'il en reste) |
+| `npm run check:offline`                            | compile, puis vérifie que tout ce qu'il faut est mis en cache pour le hors-ligne       |
 | `npm run import:uthmani -- <fichier> <AAAA-MM-JJ>` | ajoute le texte ʿUthmānī de Tanzil aux versets (voir ci-dessous)                       |
 
 Le service worker n'est actif qu'avec la version compilée (`npm run build` puis
 `npm run preview`). C'est avec elle qu'il faut tester le mode hors ligne.
+
+## Mode hors ligne
+
+Après une première visite, l'application s'ouvre sans réseau : le service worker
+(`src/sw.js`, Workbox) met en cache, dès son installation, la page, le JavaScript (qui contient
+tout le contenu JSON), le CSS, la police Amiri (`.woff2`), le manifeste et les icônes.
+
+- **Mise à jour** : chaque fichier mis en cache porte une empreinte de version. À chaque
+  nouvelle compilation, le nouveau service worker remplace l'ancien sans attendre
+  (`skipWaiting`, `clientsClaim`), ne retélécharge que les fichiers modifiés et supprime les
+  anciennes entrées (`cleanupOutdatedCaches`).
+- **Audio** : les fichiers placés dans `public/audio/` seront mis en cache automatiquement. Les
+  audios provisoires d'`audio-local/` ne le sont jamais (voir `docs/audio.md`).
+
+**Vérification automatique** : `npm run check:offline` compile l'application puis compare
+`dist/` à la liste de mise en cache de `dist/sw.js`. La commande échoue si un fichier
+nécessaire manque (page, JS, CSS, police arabe, manifeste) ou si la liste cite un fichier
+inexistant. Il faut Node.js 20.12 ou plus récent. La logique est testée dans
+`tools/offlineCheck.test.js`.
+
+**Vérification manuelle** (Chrome ou Edge ; Firefox : outils de développement, onglet
+Réseau, « Hors connexion ») :
+
+1. `npm run build`, puis `npm run preview` ; ouvrir http://localhost:4173.
+2. Outils de développement (F12), onglet **Application** → **Service workers** : `sw.js` est
+   « activated and is running ». Dans **Cache storage**, `workbox-precache-v2-…` contient
+   14 fichiers (dont `index.html` et les deux polices `amiri-arabic-…woff2`).
+3. Cocher **Offline** (onglet Application → Service workers, ou onglet Réseau), ou arrêter
+   `npm run preview`.
+4. Recharger la page : l'application s'affiche, avec le texte arabe dans la police Amiri.
+5. Naviguer : Lecture → Lecture libre, Grammaire… Tous les écrans s'ouvrent. Les boutons
+   « Écouter » restent désactivés, puisqu'aucun fichier audio n'est fourni.
+6. Décocher **Offline** (ou relancer `npm run preview`).
+
+Vérifié le 2026-11-10 avec Chromium 1254 en mode headless : service worker installé,
+14 fichiers en cache, serveur arrêté, rechargement et navigation hors ligne réussis. Le
+navigateur intégré à l'application Claude n'accepte pas les service workers : il ne convient
+pas pour ce test.
 
 ## Architecture
 
