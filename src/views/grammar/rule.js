@@ -47,7 +47,7 @@ function exampleCard(example, index) {
     h('p', { class: 'reading center' }, example.transliteration),
     h('p', { class: 'translation center' }, `« ${example.translation} »`),
     h('p', null, richText(example.note)),
-    audioButton(example),
+    audioButton(example, { loop: example.kind === 'verse' }),
     h(
       'p',
       { class: 'muted source-credit' },

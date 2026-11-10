@@ -1098,3 +1098,51 @@ main {
 .irab-panel dd {
   margin: 0;
 }
+
+/* ---------- Écoute (v5) ---------- */
+
+.audio-controls {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.audio-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.rate-selector {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rate-option {
+  min-height: var(--touch);
+  min-width: var(--touch);
+  padding: 0 0.75rem;
+  border: 0;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.rate-option + .rate-option {
+  border-left: 1px solid var(--border);
+}
+
+.rate-option[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+
+.loop-toggle {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}

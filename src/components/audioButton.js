@@ -1,9 +1,25 @@
 // Bouton « Écouter » pour la prononciation d'une lettre, d'un signe, d'un mot ou d'un verset.
 // Les fichiers audio ne sont pas encore fournis (voir docs/audio.md) :
 // le bouton reste désactivé tant que le fichier n'existe pas.
+// v5 : bouton lecture / arrêt, vitesse réglable (0,5×, 0,75×, 1×, retenue dans la progression)
+// et, pour un verset, lecture en boucle. Un seul son à la fois ; il s'arrête quand on change
+// d'écran (stopAudio, appelé par main.js).
 
 import { audioUrl } from '../content/alphabet.js';
+import { createPlayer, formatRate, getPlaybackRate, setPlaybackRate } from '../core/playback.js';
+import { PLAYBACK_RATES } from '../core/progress.js';
+import { getProgress, updateProgress } from '../store.js';
 import { h } from './dom.js';
+
+const player = createPlayer((url) => new Audio(url));
+
+/** Arrête le son en cours (changement d'écran). */
+export function stopAudio() {
+  player.stop();
+}
+
+/** Mises à jour des sélecteurs de vitesse affichés (retirées quand ils ont quitté la page). */
+const rateRefreshers = new Set();
 
 /**
  * Vérifie qu'un fichier audio existe vraiment. On contrôle le type de contenu,
@@ -21,28 +37,102 @@ async function audioExists(url) {
   }
 }
 
+/** Sélecteur de vitesse : trois boutons, celui de la vitesse retenue est enfoncé. */
+function rateSelector() {
+  const buttons = PLAYBACK_RATES.map((rate) =>
+    h(
+      'button',
+      {
+        class: 'rate-option',
+        type: 'button',
+        'aria-label': `Vitesse ${formatRate(rate)}`,
+        onclick: () => {
+          updateProgress((p) => setPlaybackRate(p, rate));
+          player.setRate(rate);
+          for (const refresh of rateRefreshers) if (!refresh()) rateRefreshers.delete(refresh);
+        },
+      },
+      formatRate(rate),
+    ),
+  );
+  const group = h(
+    'div',
+    { class: 'rate-selector', role: 'group', 'aria-label': 'Vitesse de lecture' },
+    buttons,
+  );
+  const update = () => {
+    const current = getPlaybackRate(getProgress());
+    buttons.forEach((b, i) =>
+      b.setAttribute('aria-pressed', String(PLAYBACK_RATES[i] === current)),
+    );
+  };
+  update();
+  // Renvoie false (et sera retiré) quand le sélecteur n'est plus affiché.
+  rateRefreshers.add(() => group.isConnected && (update(), true));
+  return group;
+}
+
 /**
- * @param {{ audio: string }} letter - tout élément de contenu ayant un champ `audio`
- * @returns {HTMLButtonElement}
+ * @param {{ audio: string }} entry - tout élément de contenu ayant un champ `audio`
+ * @param {{ loop?: boolean }} [options] - loop : proposer la lecture en boucle (versets)
+ * @returns {HTMLElement}
  */
-export function audioButton(letter) {
-  const url = audioUrl(letter);
+export function audioButton(entry, { loop: offerLoop = false } = {}) {
+  const url = audioUrl(entry);
+  const owner = {}; // identifie ce bouton auprès du lecteur
   const button = h(
     'button',
     { class: 'btn', type: 'button', disabled: true },
     'Audio bientôt disponible',
   );
+  const container = h('div', { class: 'audio-controls' }, button);
 
   audioExists(url).then((available) => {
     if (!available) return;
-    button.disabled = false;
-    button.textContent = '🔊 Écouter';
-    button.addEventListener('click', () => {
-      new Audio(url).play().catch(() => {
-        button.textContent = 'Lecture impossible';
-      });
+    let looping = false;
+    const loopButton =
+      offerLoop &&
+      h(
+        'button',
+        {
+          class: 'rate-option loop-toggle',
+          type: 'button',
+          'aria-pressed': 'false',
+          onclick: () => {
+            looping = !looping;
+            loopButton.setAttribute('aria-pressed', String(looping));
+            if (player.isPlaying(owner)) player.setLoop(looping);
+          },
+        },
+        '🔁 En boucle',
+      );
+
+    const render = () => {
+      const playing = player.isPlaying(owner);
+      button.textContent = playing ? '■ Arrêter' : '🔊 Écouter';
+      button.setAttribute('aria-pressed', String(playing));
+    };
+    const unsubscribe = player.subscribe(() => {
+      if (!container.isConnected) unsubscribe();
+      else render();
     });
+
+    button.disabled = false;
+    button.addEventListener('click', async () => {
+      if (player.isPlaying(owner)) {
+        player.stop();
+        return;
+      }
+      const ok = await player.play(url, {
+        rate: getPlaybackRate(getProgress()),
+        loop: looping,
+        owner,
+      });
+      if (!ok) button.textContent = 'Lecture impossible';
+    });
+    render();
+    container.append(h('div', { class: 'audio-options' }, rateSelector(), loopButton || null));
   });
 
-  return button;
+  return container;
 }

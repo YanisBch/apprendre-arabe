@@ -138,7 +138,7 @@ export function fatihaView(container) {
         h('p', { class: 'translation' }, `Sens : « ${verse.meaning} »`),
         simplifiedText(verse.text),
         verificationBadge(verse),
-        audioButton(verse),
+        audioButton(verse, { loop: true }),
       ),
       warning(),
       h(

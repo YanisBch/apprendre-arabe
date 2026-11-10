@@ -6,6 +6,7 @@ import '@fontsource/amiri/arabic-400.css';
 import '@fontsource/amiri/arabic-700.css';
 import './styles/main.css';
 
+import { stopAudio } from './components/audioButton.js';
 import { arabic, h } from './components/dom.js';
 import { startRouter } from './router.js';
 import { alphabetHubView } from './views/alphabetHub.js';
@@ -134,6 +135,7 @@ startRouter({
   routes,
   container: main,
   onChange: (route) => {
+    stopAudio(); // v5 : un son (en boucle notamment) ne continue pas sur l'écran suivant
     for (const link of navLinks) {
       if (link.dataset.nav === route.nav) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
