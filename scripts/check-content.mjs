@@ -5,10 +5,11 @@
 //   npm run check:content -- --strict  échoue (code 1) s'il reste quelque chose à valider
 //
 // Signale : les éléments sans licence ou dont la licence n'est pas « validée »,
-// et les textes coraniques encore « à valider ».
+// les textes coraniques encore « à valider » et (v5) les analyses d'iʿrāb « a_valider ».
 
 import { readFileSync } from 'node:fs';
 import { auditContent, formatReport } from '../src/core/contentAudit.js';
+import { pendingIrab } from '../src/core/irab.js';
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../src/data/${path}`, import.meta.url), 'utf8'));
@@ -46,4 +47,13 @@ const datasets = [
 
 const report = auditContent(datasets);
 console.log(formatReport(report));
-if (process.argv.includes('--strict') && !report.ok) process.exitCode = 1;
+
+// v5 : analyses d'iʿrāb (lecture mot par mot d'al-Fātiḥa).
+const irab = pendingIrab(fatiha.verses);
+console.log(
+  irab.length
+    ? `\n⚠ iʿrāb à valider (src/data/fatiha.json, verset#mot) : ${irab.length} — ${irab.join(', ')}`
+    : '\n✓ iʿrāb : rien à valider',
+);
+
+if (process.argv.includes('--strict') && (!report.ok || irab.length > 0)) process.exitCode = 1;

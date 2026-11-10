@@ -484,6 +484,24 @@ figurer.
 - **Police** : Amiri (déjà embarquée) contient tous les signes du texte ʿUthmānī de Tanzil.
   Vérifié à l'écran le 2026-11-10 : ۥ ۦ ۢ ۟ ۛ ۚ ۞ ۩, alif suscrit, alif de liaison.
 
+### 50. Iʿrāb : champs, désinences et analyses de démonstration ☐ (`src/core/irab.js`)
+
+- Chaque mot de la lecture mot par mot peut porter `irab` : `fonction` (texte libre),
+  `desinence` (ḍamma, fatḥa, kasra, sukūn, tanwīn ḍamm, tanwīn fatḥ, tanwīn kasr ou mabnī),
+  `statut` (« a_valider » / « valide ») et une `note` facultative. Affiché dans un encart replié
+  sous le mot, avec la mention « à valider ».
+- **Limite de la liste des désinences** : elle ne couvre que les voyelles. Les cas marqués par
+  une lettre ne s'y décrivent pas : duel et pluriel externe masculin (ٱلْعَـٰلَمِينَ, majrūr
+  par le yā'), « cinq noms », verbes aux cinq formes (nūn). Faut-il ajouter ces valeurs (yā',
+  wāw, alif, ḥaḏf an-nūn…) ou un champ `cas` (marfūʿ, manṣūb, majrūr, majzūm) ?
+- **3 analyses de démonstration**, toutes « a_valider », rédigées sans source :
+  - 1:2 الْحَمْدُ : sujet de la phrase nominale (mubtadaʾ), marfūʿ, ḍamma ;
+  - 1:4 الدِّينِ : complément du nom (muḍāf ilayhi) de « yawmi », majrūr, kasra, avec la
+    remarque que la kasra ne se prononce pas en pause ;
+  - 1:6 الصِّرَاطَ : second complément d'objet du verbe « ihdi », manṣūb, fatḥa.
+- Les termes français (« cas sujet », « cas direct », « cas indirect ») sont à confirmer.
+- `npm run check:content` liste les analyses encore « a_valider » (`--strict` échoue).
+
 ## Textes coraniques
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**

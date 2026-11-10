@@ -82,6 +82,7 @@ src/
 │   ├── contentAudit.js      audit des licences et des textes coraniques à valider
 │   ├── verification.js      mention « non vérifié » des entrées pas encore validées (v5)
 │   ├── quranText.js         lecture d'un fichier Tanzil, découpage d'un verset en mots (v5)
+│   ├── irab.js              iʿrāb : désinences, validation, analyses à valider (v5)
 │   └── random.js            mélange et tirage pondéré (générateur injectable)
 ├── content/               accès au contenu pour les vues (alphabet, harakat, words, fatiha, parcours)
 ├── views/                 un fichier par écran ; harakat/, reading/ (v2) et grammar/ (v3)
@@ -128,6 +129,10 @@ public/                    icônes, futurs fichiers audio
   **Exception : le texte coranique** (`text` et `textUthmani` des versets, exemples tirés de
   versets) est copié tel quel depuis Tanzil, sans normalisation. Pour le texte ʿUthmānī, la
   normalisation NFC modifierait 5 782 versets sur 6 236.
+- **Iʿrāb (v5)** : sur un mot de `fatiha.json` (`words[]`), ajouter
+  `"irab": { "fonction": "…", "desinence": "damma", "statut": "a_valider" }` (et une `note`
+  facultative). Valeurs de `desinence` : voir `DESINENCES` dans `src/core/irab.js`. L'analyse
+  s'affiche dans un encart replié sous le mot ; passer `statut` à « valide » après relecture.
 - **Texte ʿUthmānī (v5)** : les versets s'affichent en graphie ʿUthmānī (`textUthmani`), avec
   la graphie simplifiée (`text`) repliée en dessous. Le texte n'est jamais saisi à la main :
   1. télécharger sur [tanzil.net/download](https://tanzil.net/download/) le texte « Uthmani »,

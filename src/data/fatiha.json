@@ -147,7 +147,12 @@
         {
           "text": "الْحَمْدُ",
           "transliteration": "al-ḥamdu",
-          "note": "Article « al- » devant une lettre dite lunaire (ḥ) : le lām se prononce, avec un sukūn."
+          "note": "Article « al- » devant une lettre dite lunaire (ḥ) : le lām se prononce, avec un sukūn.",
+          "irab": {
+            "fonction": "Sujet de la phrase nominale (mubtadaʾ), au cas sujet (marfūʿ).",
+            "desinence": "damma",
+            "statut": "a_valider"
+          }
         },
         {
           "text": "لِلَّهِ",
@@ -243,7 +248,13 @@
         {
           "text": "الدِّينِ",
           "transliteration": "d-dīn",
-          "note": "Article devant une lettre solaire (d) : assimilé (d-d). Arrêt en fin de verset : dīn."
+          "note": "Article devant une lettre solaire (d) : assimilé (d-d). Arrêt en fin de verset : dīn.",
+          "irab": {
+            "fonction": "Complément du nom (muḍāf ilayhi) de « yawmi », au cas indirect (majrūr).",
+            "desinence": "kasra",
+            "statut": "a_valider",
+            "note": "En fin de verset, on marque l’arrêt : la kasra ne se prononce pas (dīn)."
+          }
         }
       ],
       "transliteration": "māliki yawmi d-dīn",
@@ -329,7 +340,12 @@
         {
           "text": "الصِّرَاطَ",
           "transliteration": "ṣ-ṣirāṭa",
-          "note": "Article devant une lettre solaire (ṣ) : assimilé (ṣ-ṣ). Mot déjà vu : ṣirāṭ."
+          "note": "Article devant une lettre solaire (ṣ) : assimilé (ṣ-ṣ). Mot déjà vu : ṣirāṭ.",
+          "irab": {
+            "fonction": "Second complément d’objet (mafʿūl bihi ṯānin) du verbe « ihdi » (guide-nous), au cas direct (manṣūb).",
+            "desinence": "fatha",
+            "statut": "a_valider"
+          }
         },
         {
           "text": "الْمُسْتَقِيمَ",

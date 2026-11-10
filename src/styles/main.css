@@ -1065,3 +1065,36 @@ main {
 .small {
   font-size: 0.85rem;
 }
+
+/* ---------- Iʿrāb (v5) ---------- */
+
+.irab-panel {
+  border-top: 1px dashed var(--border);
+  padding-top: 0.5rem;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.irab-panel summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.irab-panel summary .badge {
+  margin-left: 0.5rem;
+}
+
+.irab-panel dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0.5rem 0 0;
+}
+
+.irab-panel dt {
+  color: var(--muted);
+}
+
+.irab-panel dd {
+  margin: 0;
+}

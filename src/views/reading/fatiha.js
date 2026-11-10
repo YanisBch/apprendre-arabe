@@ -11,6 +11,7 @@ import {
   hasUnvalidatedVerses,
 } from '../../content/fatiha.js';
 import { highlightedText } from '../../components/highlightedText.js';
+import { irabPanel } from '../../components/irabPanel.js';
 import { simplifiedText } from '../../components/simplifiedText.js';
 import { audioButton } from '../../components/audioButton.js';
 import { verificationBadge } from '../../components/verificationBadge.js';
@@ -96,6 +97,7 @@ export function fatihaView(container) {
         h('p', { class: 'muted small' }, 'Graphie simplifiée'),
         h('p', { class: 'reading' }, word.transliteration),
         h('p', { class: 'muted' }, word.note),
+        irabPanel(word),
       ),
       h(
         'div',
