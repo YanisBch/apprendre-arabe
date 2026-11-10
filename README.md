@@ -22,6 +22,8 @@ compte, y compris hors ligne.
   de positionnement de 10 questions au plus permet de valider les étapes déjà connues.
 - Une progression par répétition espacée, séparée pour chaque module et enregistrée dans le
   navigateur.
+- **Sauvegarde (v5)** : export de la progression dans un fichier JSON et import, depuis
+  l'accueil (`#/sauvegarde`).
 
 > ⚠️ Le contenu pédagogique doit être validé par un enseignant avant publication :
 > voir [docs/decisions-pedagogiques.md](docs/decisions-pedagogiques.md).
@@ -66,6 +68,8 @@ src/
 │   ├── progress.js          progression par collection (lettres, harakāt, mots), % de maîtrise
 │   ├── migrations.js        migrations explicites du format enregistré (v1 → v2…)
 │   ├── storage.js           lecture/écriture dans localStorage, migration, sauvegardes
+│   ├── backup.js            export et import de la progression dans un fichier JSON (v5)
+│   ├── mistakes.js          liste des éléments à revoir (v5)
 │   ├── unlocks.js           règles de déblocage des exercices de la v2
 │   ├── pathway.js           parcours : état des étapes, pourcentages, acquisitions (v4)
 │   ├── nextActivity.js      exercice ouvert par le bouton « Continuer » (v4)
@@ -130,17 +134,24 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
 
 ```json
 {
-  "version": 4,
-  "letters": { "ba": { "level": 3, "dueAt": 0, "correct": 5, "wrong": 1, "lastReviewedAt": 0 } },
+  "version": 5,
+  "letters": { "ba": { "level": 1, "dueAt": 0, "correct": 5, "wrong": 1, "lastReviewedAt": 0 } },
   "harakat": {},
   "words": {},
   "grammar": {},
   "pathway": {
     "acquired": { "lettres": 1794222779633 },
     "placement": { "status": "done", "at": 1794222809772, "validated": ["lettres"] }
-  }
+  },
+  "mistakes": { "letters:ba": { "since": 1794222779633, "streak": 0 } },
+  "notes": { "letters:ba": { "text": "Je confonds avec tā'.", "updatedAt": 1794222779633 } },
+  "versesRead": { "1-1": 1794222779633 },
+  "preferences": { "playbackRate": 1 }
 }
 ```
+
+v5 : `mistakes` (éléments à revoir, sous des clés « collection:identifiant »), `notes` (notes
+personnelles), `versesRead` (versets marqués comme lus) et `preferences` (vitesse de lecture).
 
 `pathway` (v4) ne contient que ce qui ne peut pas être recalculé : la date à laquelle chaque
 étape a atteint son seuil (elle reste ensuite acquise) et le résultat du test de
@@ -157,11 +168,25 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
 - Les anciennes données sont migrées automatiquement.
 - Une copie brute est d'abord conservée sous `apprendre-arabe:progress:backup-vN` (N = ancienne
   version).
-- Les migrations v1 → v2 → v3 → v4 sont testées, dont une sur une copie réelle du localStorage
-  v2 (`src/test-utils/fixtures/localStorage-v2.json`) et une sur une sauvegarde v3 construite à
-  partir du format du code (`localStorage-v3.json`).
+- Les migrations v1 → v2 → v3 → v4 → v5 sont testées, dont une sur une copie réelle du
+  localStorage v2 (`src/test-utils/fixtures/localStorage-v2.json`) et sur des sauvegardes v3 et
+  v4 construites à partir du format du code (`localStorage-v3.json`, `localStorage-v4.json`).
+- Une copie réelle d'un navigateur en v4 peut être ajoutée sous
+  `src/test-utils/fixtures/localStorage-v4-reel.json` (même forme que les autres fixtures) :
+  le test correspondant de `migrations.v5.test.js` est sauté tant qu'elle n'existe pas.
 - Des données illisibles ou d'une version inconnue sont aussi copiées (sous
   `…:backup-unreadable`) avant d'être remplacées, avec un avertissement dans la console.
+
+**Exporter et importer**
+
+- L'écran « Sauvegarde » (`#/sauvegarde`, lien en bas de l'accueil) télécharge
+  `progression-AAAA-MM-JJ.json` : un en-tête (`format`, `exportedAt`) et la progression.
+- À l'import, le fichier est vérifié puis migré s'il vient d'une ancienne version. Une
+  progression seule, copiée du localStorage, est aussi acceptée. L'écran montre ce que
+  contient le fichier et demande confirmation avant de remplacer quoi que ce soit.
+- Avant de remplacer la progression, une copie est gardée sous
+  `apprendre-arabe:progress:backup-avant-import` (remplacée à chaque import). Un fichier refusé
+  (illisible, d'une autre application, d'une version plus récente, abîmé) ne change rien.
 
 **Tester la migration dans le navigateur**
 
@@ -174,7 +199,7 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
    location.reload();
    ```
 
-3. Vérifier que `localStorage.getItem('apprendre-arabe:progress')` est en `"version":4`, que la
+3. Vérifier que `localStorage.getItem('apprendre-arabe:progress')` est en `"version":5`, que la
    copie `apprendre-arabe:progress:backup-v3` existe, et que l'accueil affiche « Les lettres »
    acquise et « Les harakāt » en cours.
 

@@ -4,7 +4,7 @@
 import { steps } from './content/parcours.js';
 import { recordAcquisitions } from './core/pathway.js';
 import { createEmptyProgress } from './core/progress.js';
-import { clearProgress, loadProgress, saveProgress } from './core/storage.js';
+import { backupBeforeImport, clearProgress, loadProgress, saveProgress } from './core/storage.js';
 
 // Au démarrage, la progression est chargée (et migrée si elle vient d'une ancienne
 // version), puis réenregistrée tout de suite au format actuel.
@@ -25,6 +25,20 @@ export function getProgress() {
 export function updateProgress(updater) {
   progress = recordAcquisitions(updater(progress), steps, Date.now());
   persistent = saveProgress(progress);
+}
+
+/**
+ * Remplace toute la progression par une progression importée (déjà vérifiée et migrée).
+ * Une copie de la progression actuelle est d'abord conservée ; si elle échoue, rien n'est
+ * remplacé et la fonction renvoie false.
+ * @param {import('./core/progress.js').Progress} imported
+ * @returns {boolean}
+ */
+export function replaceProgress(imported) {
+  if (!backupBeforeImport()) return false;
+  progress = recordAcquisitions(imported, steps, Date.now());
+  persistent = saveProgress(progress);
+  return persistent;
 }
 
 /** Efface toute la progression. */

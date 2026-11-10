@@ -22,6 +22,9 @@ export function migrationBackupKey(version) {
 /** Clé de la copie de sauvegarde de données illisibles ou d'une version inconnue. */
 export const UNREADABLE_BACKUP_KEY = `${STORAGE_KEY}:backup-unreadable`;
 
+/** Clé de la copie de la progression faite juste avant un import (v5), remplacée à chaque import. */
+export const IMPORT_BACKUP_KEY = `${STORAGE_KEY}:backup-avant-import`;
+
 /**
  * Renvoie localStorage s'il est disponible (il peut être bloqué,
  * par exemple en navigation privée ou dans certains navigateurs).
@@ -115,6 +118,24 @@ export function saveProgress(progress, storage = defaultStorage()) {
   if (!storage) return false;
   try {
     storage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Garde une copie brute de la progression enregistrée avant de la remplacer par un import.
+ * Contrairement aux copies de migration, elle est remplacée à chaque import.
+ * Renvoie false si la copie n'a pas pu être faite (l'import doit alors être abandonné).
+ * @param {Pick<Storage, 'getItem' | 'setItem'> | null} [storage]
+ * @returns {boolean}
+ */
+export function backupBeforeImport(storage = defaultStorage()) {
+  if (!storage) return false;
+  try {
+    const raw = storage.getItem(STORAGE_KEY);
+    if (raw !== null) storage.setItem(IMPORT_BACKUP_KEY, raw);
     return true;
   } catch {
     return false;

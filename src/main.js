@@ -9,6 +9,7 @@ import './styles/main.css';
 import { arabic, h } from './components/dom.js';
 import { startRouter } from './router.js';
 import { alphabetHubView } from './views/alphabetHub.js';
+import { backupView } from './views/backup.js';
 import { dashboardView } from './views/dashboard.js';
 import { discoveryStartView, discoveryView } from './views/discovery.js';
 import { grammarHubView } from './views/grammar/hub.js';
@@ -40,6 +41,8 @@ const routes = [
     title: 'Test de positionnement',
     nav: 'home',
   },
+  // Sauvegarde (v5)
+  { pattern: '/sauvegarde', view: backupView, title: 'Sauvegarde', nav: 'home' },
   // Module Alphabet (v1)
   { pattern: '/alphabet', view: alphabetHubView, title: 'Alphabet', nav: 'alphabet' },
   { pattern: '/decouverte', view: discoveryStartView, title: 'Découverte', nav: 'alphabet' },

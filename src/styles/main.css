@@ -1011,3 +1011,29 @@ main {
 .step[data-status='locked'] .progress-bar {
   background: var(--border);
 }
+
+/* ---------- Sauvegarde (v5) ---------- */
+
+.file-input:focus-visible + label {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.compare-table th[scope='row'],
+.compare-table thead th:first-child {
+  text-align: left;
+  font-weight: 400;
+}
