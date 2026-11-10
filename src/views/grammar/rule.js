@@ -3,6 +3,7 @@
 
 import { getRule, getRuleNeighbors, rules } from '../../content/grammar.js';
 import { audioButton } from '../../components/audioButton.js';
+import { verificationBadge } from '../../components/verificationBadge.js';
 import { append, arabic, h } from '../../components/dom.js';
 import { highlightedText } from '../../components/highlightedText.js';
 import { richText } from '../../components/richText.js';
@@ -30,7 +31,6 @@ export function ruleStartView() {
 
 /** Un exemple : arabe, translittération, traduction, note, audio et provenance. */
 function exampleCard(example, index) {
-  const pending = example.validation.status !== 'validé';
   return h(
     'section',
     { class: 'card example-card' },
@@ -38,7 +38,7 @@ function exampleCard(example, index) {
       'div',
       { class: 'exercise-head' },
       h('h2', null, `Exemple ${index + 1}`),
-      pending && h('span', { class: 'badge' }, 'à valider'),
+      verificationBadge(example),
     ),
     example.kind === 'verse'
       ? highlightedText(example.text, example.focus)
@@ -76,7 +76,12 @@ export function ruleView(container, { id }) {
     h(
       'section',
       { class: 'card', 'aria-labelledby': 'rule-title' },
-      h('h1', { id: 'rule-title' }, rule.title),
+      h(
+        'div',
+        { class: 'exercise-head' },
+        h('h1', { id: 'rule-title' }, rule.title),
+        verificationBadge(rule),
+      ),
       h('p', { class: 'rule-summary' }, richText(rule.summary)),
       rule.explanation.map((paragraph) => h('p', null, richText(paragraph))),
     ),

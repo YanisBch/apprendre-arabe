@@ -5,6 +5,7 @@
 
 import { FORM_LABELS, getLetter, getNeighbors, letters } from '../content/alphabet.js';
 import { audioButton } from '../components/audioButton.js';
+import { verificationBadge } from '../components/verificationBadge.js';
 import { append, arabic, h } from '../components/dom.js';
 import { markSeen } from '../core/progress.js';
 import { FORMS } from '../core/quiz.js';
@@ -41,6 +42,7 @@ export function discoveryView(container, { id }) {
       arabic('span', letter.char, { class: 'big-letter', 'aria-hidden': 'true' }),
       h('h1', { id: 'letter-name', class: 'name-fr' }, letter.name.fr),
       arabic('p', letter.name.ar, { class: 'name-ar' }),
+      verificationBadge(letter),
       h('p', null, 'Translittération : ', h('span', { class: 'translit' }, letter.transliteration)),
     ),
 

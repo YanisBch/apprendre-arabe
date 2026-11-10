@@ -4,6 +4,7 @@
 import { getLetter } from '../../content/alphabet.js';
 import { getHaraka, getHarakaNeighbors, harakat } from '../../content/harakat.js';
 import { audioButton } from '../../components/audioButton.js';
+import { verificationBadge } from '../../components/verificationBadge.js';
 import { append, arabic, h } from '../../components/dom.js';
 import { CATEGORY_LABELS, applyHaraka } from '../../core/harakat.js';
 import { markItemSeen } from '../../core/progress.js';
@@ -48,6 +49,7 @@ export function harakaDiscoveryView(container, { id }) {
       arabic('span', haraka.symbol, { class: 'big-letter vocalized', 'aria-hidden': 'true' }),
       h('h1', { id: 'haraka-name', class: 'name-fr' }, haraka.name.fr),
       arabic('p', haraka.name.ar, { class: 'name-ar' }),
+      verificationBadge(haraka),
       h('p', null, 'Position : ', haraka.position),
     ),
 

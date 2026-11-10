@@ -8,6 +8,7 @@ import { getLetter } from '../../content/alphabet.js';
 import { getHaraka } from '../../content/harakat.js';
 import { getWord, wordIds, words } from '../../content/words.js';
 import { audioButton } from '../../components/audioButton.js';
+import { verificationBadge } from '../../components/verificationBadge.js';
 import { arabic, h, replace } from '../../components/dom.js';
 import { choiceQuestion } from '../../components/choiceQuestion.js';
 import { segmentedWord } from '../../components/segmentedWord.js';
@@ -127,6 +128,7 @@ export function guidedReadingView(container) {
         segmentedWord(word),
         h('p', { class: 'translit reading' }, word.transliteration),
         h('p', { class: 'translation' }, `« ${word.translation} »`),
+        verificationBadge(word),
         audioButton(word),
       ),
       h(
@@ -156,6 +158,7 @@ export function guidedReadingView(container) {
             'section',
             { class: 'card center' },
             h('p', { class: 'translation' }, `« ${word.translation} »`),
+            verificationBadge(word),
             audioButton(word),
             h(
               'button',

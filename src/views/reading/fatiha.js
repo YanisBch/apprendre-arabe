@@ -5,6 +5,7 @@
 
 import { surah, source, verses, hasUnvalidatedVerses } from '../../content/fatiha.js';
 import { audioButton } from '../../components/audioButton.js';
+import { verificationBadge } from '../../components/verificationBadge.js';
 import { arabic, h, replace } from '../../components/dom.js';
 
 /**
@@ -67,7 +68,7 @@ export function fatihaView(container) {
             'div',
             { class: 'exercise-head' },
             h('h2', null, `Verset ${verse.ayah}`),
-            verse.validation.status !== 'validé' && h('span', { class: 'badge' }, 'à valider'),
+            verificationBadge(verse),
           ),
           arabic('p', verse.text, { class: 'verse-text vocalized' }),
           h('p', { class: 'reading' }, verse.transliteration),
@@ -93,6 +94,7 @@ export function fatihaView(container) {
         'div',
         { class: 'exercise-head' },
         h('h1', null, `Verset ${verse.ayah}`),
+        verificationBadge(verse),
         h('p', { class: 'muted' }, `Mot ${wordIndex + 1} / ${verse.words.length}`),
       ),
       h('section', { class: 'card' }, verseWithHighlight(verse, wordIndex)),
@@ -140,6 +142,7 @@ export function fatihaView(container) {
         arabic('p', verse.text, { class: 'verse-text vocalized' }),
         h('p', { class: 'reading' }, verse.transliteration),
         h('p', { class: 'translation' }, `Sens : « ${verse.meaning} »`),
+        verificationBadge(verse),
         audioButton(verse),
       ),
       warning(),

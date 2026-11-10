@@ -79,6 +79,7 @@ src/
 │   ├── reading.js           lecture guidée, variantes de lecture, dictée
 │   ├── grammar/             moteur de règles : article, tanwīn, pause, hamza, questions
 │   ├── contentAudit.js      audit des licences et des textes coraniques à valider
+│   ├── verification.js      mention « non vérifié » des entrées pas encore validées (v5)
 │   └── random.js            mélange et tirage pondéré (générateur injectable)
 ├── content/               accès au contenu pour les vues (alphabet, harakat, words, fatiha, parcours)
 ├── views/                 un fichier par écran ; harakat/, reading/ (v2) et grammar/ (v3)
@@ -114,6 +115,11 @@ public/                    icônes, futurs fichiers audio
 - **Contenu de la v3** : chaque entrée porte `source`, `licence` (`status` : « à valider » /
   « validée ») et `validation` (« à valider » / « validé »). Lancer `npm run check:content`
   pour voir ce qui reste à valider avant publication.
+- **Vérification (v5)** : toute entrée dont `validation.status` ne vaut pas « validé » (ou qui
+  n'a pas de champ `validation`) affiche une petite mention « non vérifié » : fiches des
+  lettres et des harakāt, mots en lecture guidée et en dictée, versets d'al-Fātiḥa, règles et
+  exemples de grammaire. Pour retirer la mention, compléter le champ sans rien changer
+  d'autre : `"validation": { "status": "validé", "reviewedBy": "Nom", "date": "AAAA-MM-JJ" }`.
 - **Texte arabe** : il est enregistré en Unicode normalisé (NFC), ce qui fixe l'ordre des
   signes (par exemple la voyelle avant la shadda). Les tests le vérifient.
 - **Audio** : voir [docs/audio.md](docs/audio.md).

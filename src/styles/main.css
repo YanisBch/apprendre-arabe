@@ -1037,3 +1037,15 @@ main {
   text-align: left;
   font-weight: 400;
 }
+
+/* ---------- Mention « non vérifié » (v5) ---------- */
+
+.badge-unverified {
+  justify-self: center;
+  align-self: center;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.8rem;
+}
