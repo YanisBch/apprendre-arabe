@@ -8,7 +8,8 @@
 // Ne jamais modifier une migration déjà publiée : des utilisateurs ont peut-être
 // encore des données dans ce format.
 
-import { PROGRESS_VERSION } from './progress.js';
+import { initialMistakes, isValidMistakes } from './mistakes.js';
+import { PLAYBACK_RATES, PROGRESS_VERSION } from './progress.js';
 
 /**
  * Collections attendues pour chaque version du format.
@@ -19,6 +20,7 @@ export const COLLECTIONS_BY_VERSION = {
   2: ['letters', 'harakat', 'words'],
   3: ['letters', 'harakat', 'words', 'grammar'],
   4: ['letters', 'harakat', 'words', 'grammar'],
+  5: ['letters', 'harakat', 'words', 'grammar'],
 };
 
 /**
@@ -55,6 +57,22 @@ export const MIGRATIONS = {
     grammar: data.grammar,
     pathway: { acquired: {}, placement: null },
   }),
+  // v4 → v5 : ajout des éléments à revoir, des notes, des versets lus et des préférences.
+  // Tout le reste est conservé sans aucune modification.
+  // La liste des éléments à revoir part des éléments déjà ratés et encore au niveau 1
+  // ou moins (voir mistakes.js) : la v4 ne gardait pas l'historique des réponses.
+  4: (data) => ({
+    version: 5,
+    letters: data.letters,
+    harakat: data.harakat,
+    words: data.words,
+    grammar: data.grammar,
+    pathway: data.pathway,
+    mistakes: initialMistakes(data),
+    notes: {},
+    versesRead: {},
+    preferences: { playbackRate: 1 },
+  }),
 };
 
 /**
@@ -76,6 +94,30 @@ export function isValidPathway(pathway) {
   );
 }
 
+/** @param {unknown} value */
+function isPlainObject(value) {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/**
+ * Indique si les champs ajoutés en v5 ont la forme attendue.
+ * @param {any} data
+ */
+export function isValidV5Fields(data) {
+  const { mistakes, notes, versesRead, preferences } = data;
+  return (
+    isValidMistakes(mistakes) &&
+    isPlainObject(notes) &&
+    Object.values(notes).every(
+      (n) => isPlainObject(n) && typeof n.text === 'string' && typeof n.updatedAt === 'number',
+    ) &&
+    isPlainObject(versesRead) &&
+    Object.values(versesRead).every((at) => typeof at === 'number') &&
+    isPlainObject(preferences) &&
+    PLAYBACK_RATES.includes(preferences.playbackRate)
+  );
+}
+
 /**
  * Indique si des données ont la forme attendue pour leur version
  * (une version connue, et toutes ses collections présentes).
@@ -83,10 +125,10 @@ export function isValidPathway(pathway) {
  */
 export function isValidProgress(data) {
   if (typeof data !== 'object' || data === null) return false;
-  const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
   const expected = COLLECTIONS_BY_VERSION[data.version];
-  if (!expected || !expected.every((c) => isObject(data[c]))) return false;
-  return data.version < 4 || isValidPathway(data.pathway);
+  if (!expected || !expected.every((c) => isPlainObject(data[c]))) return false;
+  if (data.version >= 4 && !isValidPathway(data.pathway)) return false;
+  return data.version < 5 || isValidV5Fields(data);
 }
 
 /**

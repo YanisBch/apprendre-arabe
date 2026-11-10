@@ -444,6 +444,26 @@ Les autres règles de déblocage sont inchangées.
 C'est la moyenne des étapes disponibles, **chacune comptant pareil**, et non le nombre
 d'éléments (sinon les 35 mots pèseraient près de quatre fois plus que les 9 règles).
 
+## Version 5 : progression et pratique
+
+### 47. « Revoir les erreurs » : entrée et sortie de la liste ☐ (`src/core/mistakes.js`)
+
+- Une **mauvaise réponse** met l'élément dans la liste (ou remet sa série à zéro s'il y est
+  déjà).
+- Il en **sort après 2 bonnes réponses d'affilée** (`MISTAKE_EXIT_STREAK`).
+- Collections concernées : **lettres, harakāt et mots** (`MISTAKE_COLLECTIONS`). Les règles de
+  grammaire n'y sont pas : une règle ratée se retravaille par ses exercices.
+- La liste est enregistrée dans la progression (`mistakes`), indépendamment du niveau de
+  répétition espacée, qui continue de fonctionner comme avant.
+
+### 48. Liste de départ après la migration v4 → v5 ☐ (`initialMistakes`)
+
+La v4 ne gardait pas l'historique des réponses, seulement les compteurs et le niveau. La liste
+de départ contient donc les éléments **ratés au moins une fois et encore au niveau 1 ou
+moins**. C'est une approximation : une erreur ramène le niveau à 1 au plus, et chaque bonne
+réponse le fait monter de 1. Un élément raté puis réussi une seule fois peut donc ne pas y
+figurer.
+
 ## Textes coraniques
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**

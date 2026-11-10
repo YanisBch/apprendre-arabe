@@ -5,10 +5,14 @@
 //   - grammar : les règles de grammaire (v3).
 // S'y ajoute `pathway` (v4) : les étapes acquises du parcours et le test de positionnement
 // (voir pathway.js).
+// v5 : s'y ajoutent `mistakes` (éléments à revoir, voir mistakes.js), `notes` (notes
+// personnelles sur une lettre ou un mot), `versesRead` (versets marqués comme lus) et
+// `preferences` (vitesse de lecture de l'audio).
 // Chaque élément suivi a le même état de répétition espacée (voir spacedRepetition.js).
 // Toutes les fonctions sont pures : elles renvoient un nouvel objet
 // au lieu de modifier celui qu'on leur passe.
 
+import { applyMistakeAnswer } from './mistakes.js';
 import { MASTERY_LEVEL, applyAnswer, createLetterState, isDue } from './spacedRepetition.js';
 
 /**
@@ -16,10 +20,16 @@ import { MASTERY_LEVEL, applyAnswer, createLetterState, isDue } from './spacedRe
  * À incrémenter à chaque changement de format, en ajoutant une migration
  * dans migrations.js.
  */
-export const PROGRESS_VERSION = 4;
+export const PROGRESS_VERSION = 5;
 
 /** Collections suivies dans la progression. */
 export const COLLECTIONS = ['letters', 'harakat', 'words', 'grammar'];
+
+/** Vitesses de lecture proposées pour l'audio (v5). */
+export const PLAYBACK_RATES = [0.5, 0.75, 1];
+
+/** Préférences par défaut (v5). */
+export const DEFAULT_PREFERENCES = Object.freeze({ playbackRate: 1 });
 
 /** Nombre minimal d'éléments découverts pour débloquer les exercices d'une collection. */
 export const MIN_LETTERS_FOR_EXERCISES = 4;
@@ -35,7 +45,14 @@ export const MIN_LETTERS_FOR_EXERCISES = 4;
  *   words: Record<string, ItemState>,
  *   grammar: Record<string, ItemState>,
  *   pathway: Pathway,
+ *   mistakes: import('./mistakes.js').Mistakes,
+ *   notes: Record<string, Note>,
+ *   versesRead: Record<string, number>,
+ *   preferences: Preferences,
  * }} Progress
+ * @typedef {{ text: string, updatedAt: number }} Note
+ *   note personnelle, sous une clé « collection:identifiant » (ex. « letters:ba »)
+ * @typedef {{ playbackRate: number }} Preferences
  * @typedef {{ status: 'done' | 'skipped', at: number, validated: string[] }} Placement
  * @typedef {{ acquired: Record<string, number>, placement: Placement | null }} Pathway
  */
@@ -57,6 +74,10 @@ export function createEmptyProgress() {
     words: {},
     grammar: {},
     pathway: createEmptyPathway(),
+    mistakes: {},
+    notes: {},
+    versesRead: {},
+    preferences: { ...DEFAULT_PREFERENCES },
   };
 }
 
@@ -89,6 +110,7 @@ export function markItemSeen(progress, collection, id, now) {
 /**
  * Enregistre une réponse à un exercice. Un élément jamais découvert
  * est d'abord marqué comme découvert.
+ * v5 : la liste des éléments à revoir est mise à jour (voir mistakes.js).
  * @param {Progress} progress
  * @param {Collection} collection
  * @param {string} id
@@ -99,10 +121,13 @@ export function markItemSeen(progress, collection, id, now) {
 export function recordItemAnswer(progress, collection, id, isCorrect, now) {
   const seen = markItemSeen(progress, collection, id, now);
   const states = getStates(seen, collection);
-  return {
+  const updated = {
     ...seen,
     [collection]: { ...states, [id]: applyAnswer(states[id], isCorrect, now) },
   };
+  const mistakes = seen.mistakes ?? {};
+  const nextMistakes = applyMistakeAnswer(mistakes, collection, id, isCorrect, now);
+  return nextMistakes === mistakes ? updated : { ...updated, mistakes: nextMistakes };
 }
 
 /**

@@ -34,8 +34,9 @@ beforeEach(() => {
 afterEach(() => warn.mockRestore());
 
 describe('migration v3 → v4', () => {
-  it('la version actuelle est la v4', () => {
-    expect(PROGRESS_VERSION).toBe(4);
+  // v5 : la version actuelle est au moins la v4 (voir migrations.v5.test.js).
+  it('la version actuelle est au moins la v4', () => {
+    expect(PROGRESS_VERSION).toBeGreaterThanOrEqual(4);
     expect(isValidProgress(createEmptyProgress())).toBe(true);
   });
 
@@ -69,8 +70,9 @@ describe('migration v3 → v4', () => {
     ).toBe(true);
   });
 
+  // v5 : migrate() va désormais jusqu'à la v5 ; on enchaîne ici les étapes jusqu'à la v4.
   it('enchaîne v1 → v2 → v3 → v4', () => {
-    const migrated = migrate(JSON.parse(V1_RAW));
+    const migrated = MIGRATIONS[3](MIGRATIONS[2](MIGRATIONS[1](JSON.parse(V1_RAW))));
     expect(migrated).toEqual({
       version: 4,
       letters: JSON.parse(V1_RAW).letters,
