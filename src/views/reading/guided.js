@@ -9,6 +9,7 @@ import { getHaraka } from '../../content/harakat.js';
 import { getWord, wordIds, words } from '../../content/words.js';
 import { audioButton } from '../../components/audioButton.js';
 import { verificationBadge } from '../../components/verificationBadge.js';
+import { noteEditor } from '../../components/noteEditor.js';
 import { arabic, h, replace } from '../../components/dom.js';
 import { choiceQuestion } from '../../components/choiceQuestion.js';
 import { segmentedWord } from '../../components/segmentedWord.js';
@@ -130,6 +131,7 @@ export function guidedReadingView(container) {
         h('p', { class: 'translation' }, `« ${word.translation} »`),
         verificationBadge(word),
         audioButton(word),
+        noteEditor('words', word.id),
       ),
       h(
         'button',
@@ -160,6 +162,7 @@ export function guidedReadingView(container) {
             h('p', { class: 'translation' }, `« ${word.translation} »`),
             verificationBadge(word),
             audioButton(word),
+            noteEditor('words', word.id),
             h(
               'button',
               {

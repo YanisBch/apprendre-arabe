@@ -45,6 +45,11 @@ export function readingHubView(container) {
         label: 'Al-Fātiḥa',
         description: 'Lecture guidée des premiers versets (texte en cours de validation).',
       },
+      {
+        href: '#/lecture/libre',
+        label: 'Lecture libre',
+        description: 'Un verset en grand, à lire à son rythme, puis à marquer comme lu.',
+      },
     ],
     extra: h(
       'section',

@@ -25,8 +25,10 @@ import { placementView } from './views/placement.js';
 import { dictationView } from './views/reading/dictation.js';
 import { fatihaView } from './views/reading/fatiha.js';
 import { guidedReadingView } from './views/reading/guided.js';
+import { freeReadingView } from './views/reading/free.js';
 import { readingHubView } from './views/reading/hub.js';
 import { recognitionView } from './views/recognition.js';
+import { reviewView } from './views/review.js';
 
 /**
  * Routes de l'application. `nav` indique l'onglet de la barre du bas à mettre en évidence.
@@ -42,6 +44,8 @@ const routes = [
     title: 'Test de positionnement',
     nav: 'home',
   },
+  // Revoir les erreurs (v5)
+  { pattern: '/revoir', view: reviewView, title: 'Revoir les erreurs', nav: 'home' },
   // Sauvegarde (v5)
   { pattern: '/sauvegarde', view: backupView, title: 'Sauvegarde', nav: 'home' },
   // Module Alphabet (v1)
@@ -75,6 +79,14 @@ const routes = [
   { pattern: '/lecture/guidee', view: guidedReadingView, title: 'Lecture guidée', nav: 'reading' },
   { pattern: '/lecture/dictee', view: dictationView, title: 'Dictée visuelle', nav: 'reading' },
   { pattern: '/lecture/fatiha', view: fatihaView, title: 'Al-Fātiḥa', nav: 'reading' },
+  // Lecture libre (v5)
+  { pattern: '/lecture/libre', view: freeReadingView, title: 'Lecture libre', nav: 'reading' },
+  {
+    pattern: '/lecture/libre/:id',
+    view: freeReadingView,
+    title: 'Lecture libre',
+    nav: 'reading',
+  },
   // Module Grammaire (v3)
   { pattern: '/grammaire', view: grammarHubView, title: 'Grammaire', nav: 'grammar' },
   { pattern: '/grammaire/regle', view: ruleStartView, title: 'Explication', nav: 'grammar' },

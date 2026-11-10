@@ -6,6 +6,7 @@
 import { FORM_LABELS, getLetter, getNeighbors, letters } from '../content/alphabet.js';
 import { audioButton } from '../components/audioButton.js';
 import { verificationBadge } from '../components/verificationBadge.js';
+import { noteEditor } from '../components/noteEditor.js';
 import { append, arabic, h } from '../components/dom.js';
 import { markSeen } from '../core/progress.js';
 import { FORMS } from '../core/quiz.js';
@@ -52,6 +53,7 @@ export function discoveryView(container, { id }) {
       h('h2', { id: 'pron-title' }, 'Prononciation'),
       h('p', null, letter.pronunciation),
       audioButton(letter),
+      noteEditor('letters', letter.id),
     ),
 
     h(

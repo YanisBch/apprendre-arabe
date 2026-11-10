@@ -16,6 +16,7 @@ import {
   skipPlacement,
 } from '../core/pathway.js';
 import { getProgress, isPersistent, resetProgress, updateProgress } from '../store.js';
+import { countToReview } from './review.js';
 import { navigate } from '../router.js';
 
 /** Icône et libellé de chaque état : l'état se lit sans la couleur. */
@@ -126,6 +127,7 @@ export function dashboardView(container) {
   const next = nextActivity(progress, views, RULE_MODES);
   const titles = new Map(steps.map((s) => [s.id, s.title]));
   const offerPlacement = shouldOfferPlacement(progress);
+  const toReview = countToReview(progress);
 
   const redraw = () => {
     container.replaceChildren();
@@ -189,6 +191,20 @@ export function dashboardView(container) {
         `${acquiredCount} étape${acquiredCount > 1 ? 's' : ''} acquise${acquiredCount > 1 ? 's' : ''} sur ${available.length}`,
       ),
     ),
+
+    // v5 : éléments ratés à revoir en priorité.
+    toReview > 0 &&
+      h(
+        'section',
+        { class: 'card stack', 'aria-labelledby': 'review-title' },
+        h('h2', { id: 'review-title' }, 'Revoir les erreurs'),
+        h(
+          'p',
+          { class: 'muted' },
+          `${toReview} élément${toReview > 1 ? 's' : ''} raté${toReview > 1 ? 's' : ''} récemment (lettres, signes, mots).`,
+        ),
+        h('a', { class: 'btn btn-primary', href: '#/revoir' }, 'Revoir mes erreurs'),
+      ),
 
     h(
       'ol',

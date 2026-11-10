@@ -1146,3 +1146,79 @@ main {
   border: 1px solid var(--border);
   border-radius: 999px;
 }
+
+/* ---------- Pratique (v5) ---------- */
+
+.verse-big {
+  font-size: 3rem;
+  line-height: 2;
+}
+
+.verse-picker {
+  margin-bottom: var(--gap);
+}
+
+.verse-picker ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.verse-picker a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.verse-picker a[data-read='true']::after {
+  content: ' ✓';
+  color: var(--primary);
+}
+
+.verse-picker a[aria-current='page'] {
+  border: 2px solid var(--primary);
+  font-weight: 700;
+}
+
+.note-editor {
+  display: grid;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.note-editor summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.note-editor[open] {
+  display: grid;
+}
+
+.note-input {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.note-reminder {
+  border-left: 3px solid var(--primary);
+  padding-left: 0.75rem;
+  color: var(--muted);
+}

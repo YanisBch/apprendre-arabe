@@ -464,6 +464,20 @@ moins**. C'est une approximation : une erreur ramène le niveau à 1 au plus, et
 réponse le fait monter de 1. Un élément raté puis réussi une seule fois peut donc ne pas y
 figurer.
 
+### 51. Lecture libre et « revoir les erreurs » : accès et présentation ☐
+
+- **Lecture libre** (`#/lecture/libre`, page Lecture) : al-Fātiḥa 1 à 6 seulement (le verset 7
+  n'est pas encore dans le contenu), en graphie ʿUthmānī, sans exercice ni note. Elle est
+  ouverte à tous, sans condition de déblocage, comme l'écran al-Fātiḥa. L'étape « Lire des
+  versets » du parcours reste « bientôt disponible » : faut-il l'ouvrir maintenant ?
+- **Revoir les erreurs** : bouton sur l'accueil quand au moins un élément est à revoir.
+  Séries de 10 questions au plus, dans l'ordre de priorité de la décision 47 (d'abord les
+  éléments sans bonne réponse depuis l'erreur, puis les plus anciennes erreurs). Chaque
+  question reprend l'exercice habituel : reconnaître la lettre, reconnaître le signe, choisir
+  la bonne lecture du mot. Une note personnelle éventuelle s'affiche sous la question.
+- **Notes personnelles** : sur les fiches des lettres, sur les mots (lecture guidée, dictée,
+  révision des erreurs), 300 caractères au plus. Pas de note sur les signes ni sur les règles.
+
 ### 49. Graphie affichée : ʿUthmānī à l'écran, simplifiée pour l'étude ☐
 
 - Les versets s'affichent en **graphie ʿUthmānī** (`textUthmani`) : liste et verset entier

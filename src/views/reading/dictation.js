@@ -7,6 +7,7 @@ import { getLetter } from '../../content/alphabet.js';
 import { getWord, wordIds } from '../../content/words.js';
 import { audioButton } from '../../components/audioButton.js';
 import { verificationBadge } from '../../components/verificationBadge.js';
+import { noteEditor } from '../../components/noteEditor.js';
 import { append, arabic, h, replace } from '../../components/dom.js';
 import { getStates, recordItemAnswer } from '../../core/progress.js';
 import { buildDictationTiles, isExpectedTile } from '../../core/reading.js';
@@ -111,7 +112,7 @@ export function dictationView(container) {
       nextButton.focus();
     }
 
-    append(details, verificationBadge(word), audioButton(word));
+    append(details, verificationBadge(word), audioButton(word), noteEditor('words', word.id));
 
     replace(
       container,

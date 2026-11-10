@@ -24,6 +24,9 @@ compte, y compris hors ligne.
   navigateur.
 - **Sauvegarde (v5)** : export de la progression dans un fichier JSON et import, depuis
   l'accueil (`#/sauvegarde`).
+- **Pratique (v5)** : lecture libre des versets (marqués comme lus), « Revoir les erreurs »
+  depuis l'accueil (lettres, signes et mots ratés, en priorité), notes personnelles sur les
+  lettres et les mots, sauvegardées avec la progression.
 - **Écoute (v5)** : vitesse 0,5×, 0,75× ou 1× (retenue), lecture en boucle des versets, bouton
   lecture / arrêt. Voir [docs/audio.md](docs/audio.md).
 - **Texte coranique (v5)** : versets en graphie ʿUthmānī, graphie simplifiée repliée dessous ;
@@ -89,6 +92,9 @@ src/
 │   ├── quranText.js         lecture d'un fichier Tanzil, découpage d'un verset en mots (v5)
 │   ├── irab.js              iʿrāb : désinences, validation, analyses à valider (v5)
 │   ├── playback.js          écoute : vitesse retenue, boucle, lecteur unique (v5)
+│   ├── review.js            « revoir les erreurs » : série prioritaire et questions (v5)
+│   ├── freeReading.js       lecture libre : versets marqués comme lus (v5)
+│   ├── notes.js             notes personnelles sur les lettres et les mots (v5)
 │   └── random.js            mélange et tirage pondéré (générateur injectable)
 ├── content/               accès au contenu pour les vues (alphabet, harakat, words, fatiha, parcours)
 ├── views/                 un fichier par écran ; harakat/, reading/ (v2) et grammar/ (v3)

@@ -91,6 +91,26 @@ export function initialMistakes(data) {
 }
 
 /**
+ * @typedef {{ collection: string, id: string, since: number, streak: number }} MistakeItem
+ */
+
+/**
+ * Éléments à revoir, dans l'ordre où les proposer : d'abord ceux qui n'ont encore aucune
+ * bonne réponse depuis la dernière erreur, puis les plus anciennes erreurs.
+ * Les éléments qui n'existent plus dans le contenu sont ignorés.
+ * @param {import('./progress.js').Progress} progress
+ * @param {(collection: string, id: string) => boolean} exists
+ * @returns {MistakeItem[]}
+ */
+export function listMistakes(progress, exists = () => true) {
+  return Object.entries(progress.mistakes ?? {})
+    .map(([key, m]) => ({ ...parseItemKey(key), since: m.since, streak: m.streak }))
+    .filter((item) => MISTAKE_COLLECTIONS.includes(item.collection))
+    .filter((item) => exists(item.collection, item.id))
+    .sort((a, b) => a.streak - b.streak || a.since - b.since || a.id.localeCompare(b.id));
+}
+
+/**
  * Indique si la liste des erreurs a la forme attendue.
  * @param {unknown} mistakes
  */
