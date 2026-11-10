@@ -5,7 +5,8 @@
 //   npm run check:content -- --strict  échoue (code 1) s'il reste quelque chose à valider
 //
 // Signale : les éléments sans licence ou dont la licence n'est pas « validée »,
-// les textes coraniques encore « à valider » et (v5) les analyses d'iʿrāb « a_valider ».
+// les textes coraniques encore « à valider » et (v5) les analyses d'iʿrāb « a_valider »
+// et les fichiers audio sans source ni licence validée (audioMeta).
 
 import { readFileSync } from 'node:fs';
 import { auditContent, formatReport } from '../src/core/contentAudit.js';
@@ -56,4 +57,22 @@ console.log(
     : '\n✓ iʿrāb : rien à valider',
 );
 
-if (process.argv.includes('--strict') && (!report.ok || irab.length > 0)) process.exitCode = 1;
+// v5 : provenance des fichiers audio (champ audioMeta).
+const audioEntries = [];
+const collectAudio = (value) => {
+  if (Array.isArray(value)) value.forEach(collectAudio);
+  else if (value && typeof value === 'object') {
+    if (typeof value.audio === 'string') audioEntries.push(value);
+    Object.values(value).forEach(collectAudio);
+  }
+};
+[alphabet, harakat, words, fatiha, rules, nouns, pronouns].forEach(collectAudio);
+const audioPending = audioEntries.filter((e) => e.audioMeta?.licence?.status !== 'validée');
+console.log(
+  audioPending.length
+    ? `⚠ audio : ${audioPending.length} fichier(s) sur ${audioEntries.length} sans source ni licence validée`
+    : '✓ audio : sources et licences validées',
+);
+
+if (process.argv.includes('--strict') && (!report.ok || irab.length > 0 || audioPending.length > 0))
+  process.exitCode = 1;

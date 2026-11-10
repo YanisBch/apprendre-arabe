@@ -202,6 +202,30 @@ Pronoms, dans `public/audio/pronoms/` :
 - **Droits** : vérifiez que la licence des enregistrements permet une diffusion gratuite et
   publique, et indiquez la source dans le README.
 
+## Écoute (v5)
+
+- **Vitesse** : 0,5×, 0,75× ou 1×, sous chaque bouton « Écouter ». La vitesse choisie est
+  retenue (`preferences.playbackRate` dans la progression) et vaut pour tous les sons. La
+  hauteur de la voix est conservée (`preservesPitch`).
+- **Boucle** : pour un verset (al-Fātiḥa, exemples de grammaire tirés de versets), un bouton
+  « 🔁 En boucle ». Le bouton « Écouter » devient « ■ Arrêter » pendant la lecture.
+- Un seul son à la fois : en lancer un arrête le précédent, et changer d'écran arrête tout.
+- Ces réglages n'apparaissent qu'une fois le fichier audio trouvé ; sinon le bouton reste
+  désactivé (« Audio bientôt disponible »).
+
+**Provenance** : chaque entrée qui déclare un fichier audio porte aussi `audioMeta` :
+
+```json
+"audio": "audio/alphabet/02-ba.mp3",
+"audioMeta": { "source": "à renseigner", "licence": { "name": "à renseigner", "status": "à valider" } }
+```
+
+En ajoutant un fichier dans `public/audio/`, renseigner sa source (récitant, site,
+enregistrement) et sa licence, puis passer `status` à « validée » une fois les droits
+vérifiés. `npm run check:content` liste les fichiers dont la licence n'est pas validée. Les
+audios provisoires d'`audio-local/` (ci-dessous) ne sont pas décrits dans `audioMeta`, car
+ils ne doivent jamais être publiés.
+
 ## Audio provisoire (usage local)
 
 Pour les tests, des enregistrements provenant de nospetitsmusulmans.com (« Imagier audio de

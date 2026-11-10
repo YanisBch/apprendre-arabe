@@ -33,6 +33,13 @@
           "translation": "Et par la lune quand elle le suit !",
           "note": "وَالْقَمَرِ : qāf est une lettre lunaire, le lām porte un sukūn et se prononce (wa-l-qamari).",
           "audio": "audio/grammaire/article-moon-1.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 91:2",
           "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 91:2",
           "licence": {
@@ -59,6 +66,13 @@
           "translation": "le livre",
           "note": "kāf est une lettre lunaire : on entend le lām (al-kitābu).",
           "audio": "audio/grammaire/article-moon-2.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "nounId": "kitab",
           "source": "Rédaction du projet",
           "licence": {
@@ -109,6 +123,13 @@
           "translation": "Au nom d’Allah, le Tout-Miséricordieux, le Très-Miséricordieux.",
           "note": "الرَّحْمَـٰنِ et الرَّحِيمِ : rā’ est une lettre solaire ; le lām ne se prononce pas et le rā’ porte une shadda (r-raḥmāni).",
           "audio": "audio/grammaire/article-sun-1.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 1:1",
           "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 1:1",
           "licence": {
@@ -135,6 +156,13 @@
           "translation": "la lumière",
           "note": "nūn est une lettre solaire : le lām s’efface, le nūn est doublé (an-nūru).",
           "audio": "audio/grammaire/article-sun-2.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "nounId": "nur",
           "source": "Rédaction du projet",
           "licence": {
@@ -185,6 +213,13 @@
           "translation": "Et nul n’est égal à Lui.",
           "note": "كُفُوًا (kufuwan) et أَحَدٌ (aḥadun) sont indéfinis : ils portent un tanwīn. En fin de verset, on s’arrête : aḥad.",
           "audio": "audio/grammaire/tanwin-1.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 112:4",
           "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 112:4",
           "licence": {
@@ -211,6 +246,13 @@
           "translation": "un livre, une Écriture",
           "note": "Indéfini avec ḍammatān : « un livre ». Avec l’article : الْكِتَابُ.",
           "audio": "audio/grammaire/tanwin-2.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "nounId": "kitab",
           "source": "Rédaction du projet",
           "licence": {
@@ -261,6 +303,13 @@
           "translation": "La louange est à Allah, Seigneur des mondes.",
           "note": "الْعَالَمِينَ se termine par une kasra ; en fin de verset, on s’arrête : l-ʿālamīn.",
           "audio": "audio/grammaire/pause-1.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 1:2",
           "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 1:2",
           "licence": {
@@ -287,6 +336,13 @@
           "translation": "un livre, une Écriture",
           "note": "En liaison : kitābun. En pause : kitāb.",
           "audio": "audio/grammaire/pause-2.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "nounId": "kitab",
           "source": "Rédaction du projet",
           "licence": {
@@ -336,6 +392,13 @@
           "translation": "une terre",
           "note": "Hamza en début de mot avec fatḥa : sur l’alif (أ). La translittération ne note pas la hamza initiale.",
           "audio": "audio/grammaire/hamza-1.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "nounId": "ard",
           "source": "Rédaction du projet",
           "licence": {
@@ -360,6 +423,13 @@
           "translation": "un croyant",
           "note": "Hamza au milieu du mot : la ḍamma qui précède est plus forte que le sukūn, d’où le support wāw (ؤ).",
           "audio": "audio/grammaire/hamza-2.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "nounId": "mumin",
           "source": "Rédaction du projet",
           "licence": {
@@ -410,6 +480,13 @@
           "translation": "Accomplissez la prière, acquittez l’aumône et inclinez-vous avec ceux qui s’inclinent.",
           "note": "الصَّلَاةَ et الزَّكَاةَ sont en liaison : on lit « t » (ṣ-ṣalāta, z-zakāta).",
           "audio": "audio/grammaire/ta-marbuta-1.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 2:43",
           "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 2:43",
           "licence": {
@@ -436,6 +513,13 @@
           "translation": "une miséricorde",
           "note": "En liaison : raḥmatun. En pause : raḥmah.",
           "audio": "audio/grammaire/ta-marbuta-2.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "nounId": "rahmah",
           "source": "Rédaction du projet",
           "licence": {
@@ -485,6 +569,13 @@
           "translation": "un jardin ; le Paradis",
           "note": "Féminin marqué par la tā’ marbūṭa.",
           "audio": "audio/grammaire/gender-1.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "nounId": "jannah",
           "source": "Rédaction du projet",
           "licence": {
@@ -509,6 +600,13 @@
           "translation": "un soleil",
           "note": "Féminin sans marque : il faut le savoir.",
           "audio": "audio/grammaire/gender-2.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "nounId": "shams",
           "source": "Rédaction du projet",
           "licence": {
@@ -559,6 +657,13 @@
           "translation": "Et pour celui qui aura craint de comparaître devant son Seigneur, deux jardins.",
           "note": "جَنَّتَانِ : duel de جَنَّةٌ, terminaison -āni. En fin de verset : ǧannatān.",
           "audio": "audio/grammaire/number-1.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 55:46",
           "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 55:46",
           "licence": {
@@ -585,6 +690,13 @@
           "translation": "des croyants",
           "note": "Pluriel externe masculin en -ūna.",
           "audio": "audio/grammaire/number-2.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "nounId": "muminun",
           "source": "Rédaction du projet",
           "licence": {
@@ -635,6 +747,13 @@
           "translation": "Allah : nulle divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même.",
           "note": "هُوَ (huwa) : « Lui », pronom de la 3e personne du masculin singulier.",
           "audio": "audio/grammaire/pronouns-1.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 3:2",
           "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 3:2",
           "licence": {
@@ -662,6 +781,13 @@
           "translation": "C’est Nous qui avons fait descendre le Rappel, et c’est Nous qui en sommes les gardiens.",
           "note": "نَحْنُ (naḥnu) : « nous », ici le « nous » de majesté.",
           "audio": "audio/grammaire/pronouns-2.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
           "source": "Tanzil Project, texte « Simple » 1.1 (tanzil.net), Coran 15:9",
           "sourceUthmani": "Tanzil Project, texte « Uthmani » 1.1 (tanzil.net), Coran 15:9",
           "licence": {

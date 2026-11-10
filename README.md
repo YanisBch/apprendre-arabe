@@ -24,6 +24,11 @@ compte, y compris hors ligne.
   navigateur.
 - **Sauvegarde (v5)** : export de la progression dans un fichier JSON et import, depuis
   l'accueil (`#/sauvegarde`).
+- **Écoute (v5)** : vitesse 0,5×, 0,75× ou 1× (retenue), lecture en boucle des versets, bouton
+  lecture / arrêt. Voir [docs/audio.md](docs/audio.md).
+- **Texte coranique (v5)** : versets en graphie ʿUthmānī, graphie simplifiée repliée dessous ;
+  iʿrāb sous certains mots d'al-Fātiḥa ; mention « non vérifié » sur le contenu pas encore
+  relu.
 
 > ⚠️ Le contenu pédagogique doit être validé par un enseignant avant publication :
 > voir [docs/decisions-pedagogiques.md](docs/decisions-pedagogiques.md).
@@ -83,6 +88,7 @@ src/
 │   ├── verification.js      mention « non vérifié » des entrées pas encore validées (v5)
 │   ├── quranText.js         lecture d'un fichier Tanzil, découpage d'un verset en mots (v5)
 │   ├── irab.js              iʿrāb : désinences, validation, analyses à valider (v5)
+│   ├── playback.js          écoute : vitesse retenue, boucle, lecteur unique (v5)
 │   └── random.js            mélange et tirage pondéré (générateur injectable)
 ├── content/               accès au contenu pour les vues (alphabet, harakat, words, fatiha, parcours)
 ├── views/                 un fichier par écran ; harakat/, reading/ (v2) et grammar/ (v3)

@@ -13,6 +13,13 @@
       "number": "singular",
       "note": "L’alif final ne se prononce qu’en pause : « ana » en liaison, « anā » en pause.",
       "audio": "audio/pronoms/ana.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -40,6 +47,13 @@
       "number": "plural",
       "note": "Sert aussi de « nous » de majesté, quand Allah parle de Lui-même.",
       "audio": "audio/pronoms/nahnu.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -67,6 +81,13 @@
       "number": "singular",
       "note": "Masculin : fatḥa sur le tā’.",
       "audio": "audio/pronoms/anta.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -94,6 +115,13 @@
       "number": "plural",
       "note": "Devant un article, le mīm prend un ḍamma de liaison (antumu).",
       "audio": "audio/pronoms/antum.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -121,6 +149,13 @@
       "number": "singular",
       "note": "Désigne aussi Allah (« Lui »).",
       "audio": "audio/pronoms/huwa.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -148,6 +183,13 @@
       "number": "singular",
       "note": "Féminin de huwa.",
       "audio": "audio/pronoms/hiya.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -175,6 +217,13 @@
       "number": "plural",
       "note": "Devant un article, le mīm prend un ḍamma de liaison : humu l-mufliḥūn.",
       "audio": "audio/pronoms/hum.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -202,6 +251,13 @@
       "number": "plural",
       "note": "Féminin pluriel de hum.",
       "audio": "audio/pronoms/hunna.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",

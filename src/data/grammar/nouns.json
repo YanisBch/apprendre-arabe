@@ -25,6 +25,13 @@
       "hamza": null,
       "note": "Masculin singulier.",
       "audio": "audio/noms/kitab.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -64,6 +71,13 @@
       "hamza": null,
       "note": "Pluriel brisé de kitāb : la forme interne change.",
       "audio": "audio/noms/kutub.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -103,6 +117,13 @@
       "hamza": null,
       "note": "Féminin sans tā’ marbūṭa : à apprendre.",
       "audio": "audio/noms/shams.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -142,6 +163,13 @@
       "hamza": null,
       "note": "Masculin singulier.",
       "audio": "audio/noms/qamar.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -181,6 +209,13 @@
       "hamza": null,
       "note": "Masculin singulier.",
       "audio": "audio/noms/nur.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -220,6 +255,13 @@
       "hamza": null,
       "note": "Masculin singulier.",
       "audio": "audio/noms/din.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -259,6 +301,13 @@
       "hamza": null,
       "note": "Masculin singulier (dans l’usage coranique).",
       "audio": "audio/noms/sirat.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -298,6 +347,13 @@
       "hamza": null,
       "note": "Féminin sans tā’ marbūṭa : à apprendre.",
       "audio": "audio/noms/nar.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -337,6 +393,13 @@
       "hamza": null,
       "note": "Féminin marqué par la tā’ marbūṭa.",
       "audio": "audio/noms/salah.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -376,6 +439,13 @@
       "hamza": null,
       "note": "Féminin marqué par la tā’ marbūṭa.",
       "audio": "audio/noms/zakah.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -415,6 +485,13 @@
       "hamza": null,
       "note": "Féminin marqué par la tā’ marbūṭa.",
       "audio": "audio/noms/jannah.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -454,6 +531,13 @@
       "hamza": null,
       "note": "Duel en -āni : pas de tanwīn.",
       "audio": "audio/noms/jannatan.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -493,6 +577,13 @@
       "hamza": null,
       "note": "Pluriel externe féminin en -āt.",
       "audio": "audio/noms/jannat.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -532,6 +623,13 @@
       "hamza": null,
       "note": "Féminin marqué par la tā’ marbūṭa.",
       "audio": "audio/noms/rahmah.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -571,6 +669,13 @@
       "hamza": null,
       "note": "Féminin marqué par la tā’ marbūṭa.",
       "audio": "audio/noms/kalimah.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -613,6 +718,13 @@
       },
       "note": "Féminin sans tā’ marbūṭa : à apprendre.",
       "audio": "audio/noms/ard.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -655,6 +767,13 @@
       },
       "note": "Féminin sans tā’ marbūṭa : à apprendre.",
       "audio": "audio/noms/sama.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -697,6 +816,13 @@
       },
       "note": "Masculin singulier.",
       "audio": "audio/noms/iman.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -739,6 +865,13 @@
       },
       "note": "Masculin singulier.",
       "audio": "audio/noms/mumin.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -781,6 +914,13 @@
       },
       "note": "Pluriel externe masculin en -ūna : pas de tanwīn.",
       "audio": "audio/noms/muminun.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -823,6 +963,13 @@
       },
       "note": "Pluriel externe féminin en -āt (singulier : muʾminatun).",
       "audio": "audio/noms/muminat.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -865,6 +1012,13 @@
       },
       "note": "Féminin sans tā’ marbūṭa : à apprendre.",
       "audio": "audio/noms/bir.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -907,6 +1061,13 @@
       },
       "note": "Masculin singulier. Diphtongue « ay ».",
       "audio": "audio/noms/shay.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -949,6 +1110,13 @@
       },
       "note": "Masculin singulier.",
       "audio": "audio/noms/maa.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -988,6 +1156,13 @@
       "hamza": null,
       "note": "Masculin singulier.",
       "audio": "audio/noms/rasul.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1027,6 +1202,13 @@
       "hamza": null,
       "note": "Pluriel brisé de rasūl.",
       "audio": "audio/noms/rusul.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1066,6 +1248,13 @@
       "hamza": null,
       "note": "Masculin singulier.",
       "audio": "audio/noms/rajul.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1105,6 +1294,13 @@
       "hamza": null,
       "note": "Duel en -āni : pas de tanwīn.",
       "audio": "audio/noms/rajulan.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1144,6 +1340,13 @@
       "hamza": null,
       "note": "Pluriel brisé de raǧul.",
       "audio": "audio/noms/rijal.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1183,6 +1386,13 @@
       "hamza": null,
       "note": "Masculin singulier.",
       "audio": "audio/noms/bahr.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1222,6 +1432,13 @@
       "hamza": null,
       "note": "Duel en -āni : pas de tanwīn.",
       "audio": "audio/noms/bahran.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1261,6 +1478,13 @@
       "hamza": null,
       "note": "Masculin singulier. Diphtongue « ay ».",
       "audio": "audio/noms/layl.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1300,6 +1524,13 @@
       "hamza": null,
       "note": "Masculin singulier. Diphtongue « aw ».",
       "audio": "audio/noms/yawm.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1339,6 +1570,13 @@
       "hamza": null,
       "note": "Masculin singulier.",
       "audio": "audio/noms/qalb.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1378,6 +1616,13 @@
       "hamza": null,
       "note": "Féminin sans tā’ marbūṭa : à apprendre.",
       "audio": "audio/noms/nafs.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1417,6 +1662,13 @@
       "hamza": null,
       "note": "Masculin singulier.",
       "audio": "audio/noms/masjid.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1456,6 +1708,13 @@
       "hamza": null,
       "note": "Masculin singulier.",
       "audio": "audio/noms/dhikr.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1495,6 +1754,13 @@
       "hamza": null,
       "note": "Masculin singulier.",
       "audio": "audio/noms/ilm.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",

@@ -22,6 +22,13 @@
         }
       ],
       "audio": "audio/mots/min.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -54,6 +61,13 @@
         }
       ],
       "audio": "audio/mots/an.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -86,6 +100,13 @@
         }
       ],
       "audio": "audio/mots/qul.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -118,6 +139,13 @@
         }
       ],
       "audio": "audio/mots/lam.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -150,6 +178,13 @@
         }
       ],
       "audio": "audio/mots/huwa.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -182,6 +217,13 @@
         }
       ],
       "audio": "audio/mots/hiya.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -214,6 +256,13 @@
         }
       ],
       "audio": "audio/mots/rabbi.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -256,6 +305,13 @@
         }
       ],
       "audio": "audio/mots/kataba.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -294,6 +350,13 @@
         }
       ],
       "audio": "audio/mots/khalaqa.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -332,6 +395,13 @@
         }
       ],
       "audio": "audio/mots/dhahaba.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -370,6 +440,13 @@
         }
       ],
       "audio": "audio/mots/qalam.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -402,6 +479,13 @@
         }
       ],
       "audio": "audio/mots/yad.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -441,6 +525,13 @@
         }
       ],
       "audio": "audio/mots/bab.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -480,6 +571,13 @@
         }
       ],
       "audio": "audio/mots/nur.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -523,6 +621,13 @@
         }
       ],
       "audio": "audio/mots/din.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -565,6 +670,13 @@
         }
       ],
       "audio": "audio/mots/ilm.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -607,6 +719,13 @@
         }
       ],
       "audio": "audio/mots/shams.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -649,6 +768,13 @@
         }
       ],
       "audio": "audio/mots/malik.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -694,6 +820,13 @@
         }
       ],
       "audio": "audio/mots/kitab.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -742,6 +875,13 @@
         }
       ],
       "audio": "audio/mots/masjid.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -791,6 +931,13 @@
         }
       ],
       "audio": "audio/mots/rasul.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -840,6 +987,13 @@
         }
       ],
       "audio": "audio/mots/rahim.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -889,6 +1043,13 @@
         }
       ],
       "audio": "audio/mots/karim.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -933,6 +1094,13 @@
         }
       ],
       "audio": "audio/mots/muslim.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -977,6 +1145,13 @@
         }
       ],
       "audio": "audio/mots/muhammad.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1022,6 +1197,13 @@
         }
       ],
       "audio": "audio/mots/shukran.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1067,6 +1249,13 @@
         }
       ],
       "audio": "audio/mots/sami.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1112,6 +1301,13 @@
         }
       ],
       "audio": "audio/mots/basir.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1157,6 +1353,13 @@
         }
       ],
       "audio": "audio/mots/kabir.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1202,6 +1405,13 @@
         }
       ],
       "audio": "audio/mots/saghir.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1247,6 +1457,13 @@
         }
       ],
       "audio": "audio/mots/jamil.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1292,6 +1509,13 @@
         }
       ],
       "audio": "audio/mots/alim.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1337,6 +1561,13 @@
         }
       ],
       "audio": "audio/mots/sirat.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1385,6 +1616,13 @@
         }
       ],
       "audio": "audio/mots/yalamu.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
@@ -1429,6 +1667,13 @@
         }
       ],
       "audio": "audio/mots/nabudu.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
       "source": "Rédaction du projet",
       "licence": {
         "name": "Licence du projet (à définir)",
