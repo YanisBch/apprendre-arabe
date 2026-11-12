@@ -7,8 +7,11 @@
 // Signale : les éléments sans licence ou dont la licence n'est pas « validée »,
 // les textes coraniques encore « à valider » et (v5) les analyses d'iʿrāb « a_valider »
 // et les fichiers audio sans source ni licence validée (audioMeta).
+// v6 : les lettres incomplètes (formes, noms, prononciation, exemple) et le contenu des bases
+// (hamza, lettres solaires / lunaires, sons proches, leçons sur les voyelles).
 
 import { readFileSync } from 'node:fs';
+import { findLetterGaps, formatLetterGaps } from '../src/core/basics/letterAudit.js';
 import { auditContent, formatReport } from '../src/core/contentAudit.js';
 import { pendingIrab } from '../src/core/irab.js';
 
@@ -23,6 +26,10 @@ const fatiha = read('fatiha.json');
 const rules = read('grammar/rules.json');
 const nouns = read('grammar/nouns.json');
 const pronouns = read('grammar/pronouns.json');
+const hamza = read('hamza.json');
+const sunMoon = read('sunMoon.json');
+const soundPairs = read('soundPairs.json');
+const vowelLessons = read('vowelLessons.json');
 
 const datasets = [
   { file: 'src/data/alphabet.json', entries: entries(alphabet.letters) },
@@ -44,10 +51,35 @@ const datasets = [
   },
   { file: 'src/data/grammar/nouns.json', entries: entries(nouns.nouns) },
   { file: 'src/data/grammar/pronouns.json', entries: entries(pronouns.pronouns) },
+  // v6 : bases
+  {
+    file: 'src/data/alphabet.json (exemples)',
+    entries: alphabet.letters.map((l) => ({ id: l.id, entry: l.example })),
+  },
+  { file: 'src/data/hamza.json', entries: entries(hamza.forms) },
+  { file: 'src/data/sunMoon.json (règle)', entries: [{ id: 'sun_moon', entry: sunMoon.rule }] },
+  {
+    file: 'src/data/sunMoon.json (exemples)',
+    entries: sunMoon.letters.map((e) => ({ id: e.letterId, entry: e.example })),
+  },
+  { file: 'src/data/soundPairs.json', entries: entries(soundPairs.pairs) },
+  {
+    file: 'src/data/vowelLessons.json',
+    entries: [
+      { id: 'shortVowels', entry: vowelLessons.shortVowels },
+      ...entries(vowelLessons.longVowels),
+      { id: 'shortLong', entry: vowelLessons.shortLong },
+      ...entries(vowelLessons.supportSigns),
+    ],
+  },
 ];
 
 const report = auditContent(datasets);
 console.log(formatReport(report));
+
+// v6 : lettres incomplètes.
+const letterGaps = findLetterGaps(alphabet.letters);
+console.log(`\n${formatLetterGaps(letterGaps)}`);
 
 // v5 : analyses d'iʿrāb (lecture mot par mot d'al-Fātiḥa).
 const irab = pendingIrab(fatiha.verses);
@@ -66,7 +98,7 @@ const collectAudio = (value) => {
     Object.values(value).forEach(collectAudio);
   }
 };
-[alphabet, harakat, words, fatiha, rules, nouns, pronouns].forEach(collectAudio);
+[alphabet, harakat, words, fatiha, rules, nouns, pronouns, hamza, soundPairs].forEach(collectAudio);
 const audioPending = audioEntries.filter((e) => e.audioMeta?.licence?.status !== 'validée');
 console.log(
   audioPending.length
@@ -74,5 +106,8 @@ console.log(
     : '✓ audio : sources et licences validées',
 );
 
-if (process.argv.includes('--strict') && (!report.ok || irab.length > 0 || audioPending.length > 0))
+if (
+  process.argv.includes('--strict') &&
+  (!report.ok || irab.length > 0 || audioPending.length > 0 || letterGaps.length > 0)
+)
   process.exitCode = 1;

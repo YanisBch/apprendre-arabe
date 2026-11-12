@@ -29,6 +29,13 @@ compte, y compris hors ligne.
   lettres et les mots, sauvegardées avec la progression.
 - **Écoute (v5)** : vitesse 0,5×, 0,75× ou 1× (retenue), lecture en boucle des versets, bouton
   lecture / arrêt. Voir [docs/audio.md](docs/audio.md).
+- **Bases des lettres (v6)** : un exemple pour chaque lettre ; la hamza et ses 5 formes
+  (ء أ إ ؤ ئ) ; les lettres solaires et lunaires (leçon, classement d'un mot, ajout de ال
+  et prononciation) ; les 8 paires de sons proches (repère d'articulation, paire minimale,
+  exercice à l'oreille quand l'audio existe, sinon par la lecture).
+- **Bases des voyelles (v6)** : les voyelles brèves sur chaque lettre, les voyelles longues
+  (comme lettres et comme signes), brève ou longue, sukūn, shadda, tanwīn. Trois exercices :
+  identifier et lire une voyelle, dictée des voyelles, erreurs fréquentes.
 - **Texte coranique (v5)** : versets en graphie ʿUthmānī, graphie simplifiée repliée dessous ;
   iʿrāb sous certains mots d'al-Fātiḥa ; mention « non vérifié » sur le contenu pas encore
   relu.
@@ -110,6 +117,10 @@ src/
 │   ├── words.json           les mots, découpés lettre par lettre (segments)
 │   ├── fatiha.json          al-Fātiḥa 1 à 6 (texte Tanzil inchangé + aides à la lecture)
 │   ├── grammar/             règles (avec exemples), noms et pronoms annotés (v3)
+│   ├── hamza.json           les 5 formes de la hamza (v6)
+│   ├── sunMoon.json         lettres solaires et lunaires : règle et un exemple par lettre (v6)
+│   ├── soundPairs.json      les 8 paires de sons proches (v6)
+│   ├── vowelLessons.json    voyelles longues, brève / longue, signes d'appui (v6)
 │   └── parcours.json        étapes du parcours : prérequis, seuil, durée, contenu (v4)
 ├── core/                  logique pure, sans DOM, entièrement testée
 │   ├── spacedRepetition.js  niveaux, échéances, tirage pondéré, séries révisions + nouveautés
@@ -126,6 +137,8 @@ src/
 │   ├── harakat.js           application d'un signe à une lettre, questions sur les signes
 │   ├── reading.js           lecture guidée, variantes de lecture, dictée
 │   ├── grammar/             moteur de règles : article, tanwīn, pause, hamza, questions
+│   ├── basics/              v6 : solaires / lunaires, sons proches, voyelles, vocalisation,
+│   │                        lettres incomplètes (letterAudit.js)
 │   ├── contentAudit.js      audit des licences et des textes coraniques à valider
 │   ├── verification.js      mention « non vérifié » des entrées pas encore validées (v5)
 │   ├── quranText.js         lecture d'un fichier Tanzil, découpage d'un verset en mots (v5)
@@ -136,7 +149,8 @@ src/
 │   ├── notes.js             notes personnelles sur les lettres et les mots (v5)
 │   └── random.js            mélange et tirage pondéré (générateur injectable)
 ├── content/               accès au contenu pour les vues (alphabet, harakat, words, fatiha, parcours)
-├── views/                 un fichier par écran ; harakat/, reading/ (v2) et grammar/ (v3)
+├── views/                 un fichier par écran ; harakat/, reading/ (v2), grammar/ (v3) et
+│                          basics/ (v6, avec la série d'exercices commune session.js)
 ├── components/            éléments réutilisables (DOM, audio, question à choix, indicateur…)
 ├── styles/main.css        styles « mobile first », variables de couleurs, thème sombre
 ├── store.js               progression courante + sauvegarde automatique
@@ -164,6 +178,9 @@ public/                    icônes, futurs fichiers audio
 
 ## Ajouter ou modifier du contenu
 
+- **Lettres complètes (v6)** : chaque lettre doit avoir ses 4 formes, son nom en arabe et en
+  français, sa prononciation et un exemple (`example`). Le test de `alphabet.json` et
+  `npm run check:content` signalent toute lettre à laquelle il manque un de ces éléments.
 - **Lettres, signes, mots** : modifier le fichier JSON de `src/data/`, puis lancer `npm test`.
   Chaque fichier a son test de validation. Pour les mots, le test vérifie par exemple que les
   segments reconstituent exactement le mot, et leurs sons la translittération.
@@ -211,11 +228,13 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
 
 ```json
 {
-  "version": 5,
+  "version": 6,
   "letters": { "ba": { "level": 1, "dueAt": 0, "correct": 5, "wrong": 1, "lastReviewedAt": 0 } },
   "harakat": {},
   "words": {},
   "grammar": {},
+  "sunMoon": { "shin": { "level": 2, "dueAt": 0, "correct": 2, "wrong": 0, "lastReviewedAt": 0 } },
+  "soundPairs": {},
   "pathway": {
     "acquired": { "lettres": 1794222779633 },
     "placement": { "status": "done", "at": 1794222809772, "validated": ["lettres"] }
@@ -226,6 +245,10 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
   "preferences": { "playbackRate": 1 }
 }
 ```
+
+v6 : `sunMoon` (classement solaire / lunaire, une entrée par lettre) et `soundPairs` (une
+entrée par paire de sons proches), suivis par répétition espacée et dans « Revoir les
+erreurs ».
 
 v5 : `mistakes` (éléments à revoir, sous des clés « collection:identifiant »), `notes` (notes
 personnelles), `versesRead` (versets marqués comme lus) et `preferences` (vitesse de lecture).
@@ -245,9 +268,10 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
 - Les anciennes données sont migrées automatiquement.
 - Une copie brute est d'abord conservée sous `apprendre-arabe:progress:backup-vN` (N = ancienne
   version).
-- Les migrations v1 → v2 → v3 → v4 → v5 sont testées, dont une sur une copie réelle du
+- Les migrations v1 → v2 → v3 → v4 → v5 → v6 sont testées, dont une sur une copie réelle du
   localStorage v2 (`src/test-utils/fixtures/localStorage-v2.json`) et sur des sauvegardes v3 et
-  v4 construites à partir du format du code (`localStorage-v3.json`, `localStorage-v4.json`).
+  v4 construites à partir du format du code (`localStorage-v3.json`, `localStorage-v4.json`),
+  et sur une sauvegarde v5 (`localStorage-v5.json`, obtenue en migrant la v4 de test).
 - Une copie réelle d'un navigateur en v4 peut être ajoutée sous
   `src/test-utils/fixtures/localStorage-v4-reel.json` (même forme que les autres fixtures) :
   le test correspondant de `migrations.v5.test.js` est sauté tant qu'elle n'existe pas.
@@ -276,7 +300,7 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
    location.reload();
    ```
 
-3. Vérifier que `localStorage.getItem('apprendre-arabe:progress')` est en `"version":5`, que la
+3. Vérifier que `localStorage.getItem('apprendre-arabe:progress')` est en `"version":6`, que la
    copie `apprendre-arabe:progress:backup-v3` existe, et que l'accueil affiche « Les lettres »
    acquise et « Les harakāt » en cours.
 

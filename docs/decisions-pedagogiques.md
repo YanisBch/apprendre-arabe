@@ -516,6 +516,148 @@ figurer.
 - Les termes français (« cas sujet », « cas direct », « cas indirect ») sont à confirmer.
 - `npm run check:content` liste les analyses encore « a_valider » (`--strict` échoue).
 
+## Version 6 : bases des lettres et des voyelles
+
+Tout le contenu de la v6 est marqué « à valider » (`validation.status`), y compris les règles
+nouvelles. La mention « non vérifié » s'affiche sur chaque fiche, leçon et exemple.
+
+### 52. Lettres solaires et lunaires ☐ (`src/data/sunMoon.json`, `src/core/basics/sunMoon.js`)
+
+- **La règle existait déjà en v3** (règles de grammaire `article_sun` et `article_moon`,
+  `core/grammar/article.js`). La v6 la présente une seconde fois dans le module Alphabet,
+  lettre par lettre, et réutilise la même liste (`SUN_LETTERS`) : un test vérifie que les deux
+  concordent. Faut-il garder les deux présentations, ou renvoyer de l'une à l'autre ?
+- **Solaires** : ت ث د ذ ر ز س ش ص ض ط ظ ل ن. **Lunaires** : ا ب ج ح خ ع غ ف ق ك م ه و ي.
+- **L'alif compte parmi les lunaires**, avec la note qu'en début de mot il porte toujours une
+  hamza (أ, إ). Toutes les formes de la hamza (ء أ إ ؤ ئ آ) sont classées lunaires.
+- **Repère donné** : les solaires se prononcent avec la pointe de la langue, comme le lām
+  (repris de la décision 29).
+- Le lām reste écrit devant une solaire ; seule la prononciation change.
+
+### 53. Exemples des lettres solaires et lunaires ☐ (`sunMoon.json → letters[].example`)
+
+- Un nom par lettre, **relevé dans le vocabulaire coranique** et cité sous sa forme de
+  dictionnaire (indéfini, tanwīn), **et non tel qu'il figure dans le verset** :
+  `quran.verbatim: false`, avec une référence indicative (ex. شَمْسٌ → 91:1).
+- **Références à vérifier une à une** : elles ont été choisies sans téléchargement du texte de
+  Tanzil. Exemples retenus : 103:2, 90:1, 95:1, 2:22, 78:7, 1:2, 114:4, 1:4, 15:9, 13:13, 95:1,
+  86:1, 91:1, 2:3, 1:7, 86:1, 2:257, 103:1, 2:3, 89:1, 91:2, 2:2, 92:1, 59:23, 2:257, 27:20,
+  114:4, 93:9.
+- **Pour citer les versets eux-mêmes**, il faudra les importer depuis Tanzil, comme le texte
+  ʿUthmānī (`npm run import:uthmani`), et non les saisir.
+- Cas particuliers : ḍād a pour exemple ضَالِّينَ (pluriel sans tanwīn) ; lām a اللَّيْلُ,
+  où le lām de l'article s'assimile au lām du mot.
+- La forme définie et sa translittération ne sont pas saisies : elles sont calculées par
+  `addArticle` (v3), puis vérifiées par les tests.
+
+### 54. Exercices solaires / lunaires ☐ (`#/alphabet/solaires/…`)
+
+- **Classement** : un nom sans article, deux boutons « Lettre solaire » / « Lettre lunaire »,
+  toujours dans le même ordre. Mots tirés des exemples de `sunMoon.json` et des 38 noms de la
+  grammaire (v3).
+- **Transformation**, en deux étapes : choisir la forme écrite avec ال (4 propositions,
+  erreurs typiques de la v3), puis la prononciation. La question n'est réussie que si les deux
+  réponses sont justes.
+- **Prononciations erronées proposées** : lām prononcé devant une solaire (al-šamsu), tanwīn
+  conservé (aš-šamsun), lām effacé sans doublement (a-šamsu), lām prononcé et lettre doublée ;
+  pour une lunaire : assimilation (aq-qamaru), tanwīn conservé, lām oublié, article oublié.
+- Réponses enregistrées dans la collection `sunMoon`, sur la première lettre du mot.
+- Déblocage : le classement dès 4 lettres découvertes ; la transformation avec la lecture
+  (fatḥa, ḍamma, kasra, sukūn découverts).
+
+### 55. La hamza ☐ (`src/data/hamza.json`, `#/alphabet/hamza`)
+
+- Présentée à part, **hors des 28 lettres** (la décision 2 l'annonçait pour plus tard). Elle
+  n'entre pas dans le pourcentage de l'étape « Les lettres ».
+- 5 formes : ء (seule), أ, إ, ؤ, ئ. **Formes qui n'existent pas**, affichées « — » :
+  ء, ؤ, ئ en début de mot (la hamza initiale est toujours sur alif) ; إ ailleurs qu'en début
+  de mot. Seule ئ se lie à la lettre suivante.
+- Translittération ʾ ; **non notée en début de mot** (arḍun, īmānun), comme dans `nouns.json`.
+- Le choix du support renvoie à la règle de grammaire « hamza » (v3), sans la répéter.
+- Exemples : سَمَاءٌ, أَبٌ, إِيمَانٌ, مُؤْمِنٌ, بِئْرٌ.
+
+### 56. Exemple de chaque lettre ☐ (`alphabet.json → letters[].example`)
+
+- Champ ajouté aux 28 lettres, **sans modifier aucun autre champ**. Un nom courant, au
+  nominatif indéfini (tanwīn), qui commence par la lettre, sauf l'alif (بَابٌ, alif au
+  milieu) : `position` vaut « initial » ou « medial ».
+- **Avant la v6, aucune lettre n'avait d'exemple.** `npm run check:content` liste désormais
+  toute lettre à laquelle il manque une forme, un nom, la prononciation ou l'exemple
+  (`core/basics/letterAudit.js`) ; le test de `alphabet.json` échoue dans ce cas.
+- Sens à relire, notamment : غُرَابٌ (corbeau), هِلَالٌ (croissant de lune), ظِلٌّ (ombre).
+
+### 57. Sons proches ☐ (`src/data/soundPairs.json`, `src/core/basics/soundPairs.js`)
+
+- 8 paires : ص/س, ض/د, ط/ت, ظ/ذ, ح/ه, ع/ء, ق/ك, ث/س.
+- **Repères d'articulation** rédigés par le projet, approximatifs : à faire confirmer (lieu
+  d'articulation, emphase, comparaisons avec le français et l'anglais).
+- **Paires minimales** (deux mots qui ne diffèrent que par la lettre) : صَيْفٌ / سَيْفٌ,
+  ضَرْبٌ / دَرْبٌ, طِينٌ / تِينٌ, ظَلَّ / ذَلَّ, نَحْرٌ / نَهْرٌ, عَمَلٌ / أَمَلٌ,
+  قَلْبٌ / كَلْبٌ, ثَمَرٌ / سَمَرٌ. Sens à relire (en particulier ظَلَّ « il est resté »,
+  ذَلَّ « il s'est humilié », سَمَرٌ « une veillée »).
+- **Exercice** : 2 propositions, ou 3 quand une lettre de la paire est aussi confondue avec
+  une autre (ص / س reçoit ث, et ث / س reçoit ص).
+- **Sans audio** (aucun fichier fourni, décision prise au moment du plan) : l'exercice
+  se fait par la lecture. On lit la translittération (ṣayfun) et on retrouve le mot arabe
+  dans la paire minimale. Le repère d'articulation est donné après chaque réponse. Le
+  mode « à l'oreille » s'active seul, paire par paire, quand les fichiers audio des deux
+  lettres existent. En développement, les fichiers provisoires de l'alphabet suffisent pour 7
+  paires ; ع/ء reste en lecture (pas d'audio de la hamza).
+- Dans « Revoir les erreurs », une paire ratée revient sous forme de lecture : quel est le
+  bon mot de la paire minimale ?
+
+### 58. Voyelles longues : lettres et signes ☐ (`src/data/vowelLessons.json`)
+
+- **Alif** : jamais consonne ; allonge le « a » après une fatḥa, ou porte la hamza.
+- **Wāw et yā'** : consonnes quand ils portent une voyelle (وَلَدٌ, يَدٌ) ou un sukūn après
+  une fatḥa (diphtongues : قَوْلٌ, بَيْتٌ) ; voyelles longues sans signe après ḍamma ou kasra
+  (نُورٌ, دِينٌ).
+- **« Quand elles sont signes »** : interprété comme l'alif suscrit (هٰذَا, ذٰلِكَ), le petit
+  wāw (لَهُۥ) et le petit yā' (بِهِۦ) du texte ʿUthmānī. À confirmer : est-ce bien ce qui
+  est attendu, et faut-il les montrer dès ce stade ?
+- Paires brève / longue : ka / kā, ku / kū, ki / kī (calculées à partir de `harakat.json`),
+  et deux paires de mots : كَتَبَ / كَاتِبٌ, مَلِكٌ / مَالِكٌ.
+
+### 59. Signes d'appui ☐ (`vowelLessons.json → supportSigns`)
+
+- **Sukūn** : exemples en fin de mot, مِنْ et قُلْ.
+- **Shadda** : رَبِّ (rab-bi) et الشَّمْسُ, avec un renvoi aux lettres solaires.
+- **Tanwīn** : les trois sur le même nom (كِتَابٌ, كِتَابًا, كِتَابٍ). Le sens donné à
+  كِتَابًا (« complément ») et كِتَابٍ (« d'un livre ») simplifie les cas : à relire.
+- Les signes d'appui sont déjà suivis dans la collection `harakat` depuis la v2 : la v6 n'a
+  pas créé de collection pour eux.
+
+### 60. Exercices des voyelles ☐ (`src/core/basics/vowels.js`, `vocalization.js`)
+
+- **Identifier et lire** : une lettre avec fatḥa, ḍamma ou kasra. On choisit d'abord la
+  voyelle, puis sa lecture ; la question n'est réussie que si les deux réponses sont justes.
+  Pour une syllabe longue (kā…), une seule étape, et la syllabe de même timbre et d'autre
+  longueur est toujours proposée. Lettres supports : celles déjà découvertes (au moins 4),
+  l'alif exclu.
+- **Dictée des voyelles** : on lit (ou on écoute, quand l'audio existera) un mot, on voit ses
+  lettres, et on choisit le signe de chacune parmi 4 propositions de la même famille
+  (voyelles et sukūn ; shadda ; tanwīn). Les lettres de prolongation sont données.
+  La dictée visuelle de la v2 reste inchangée.
+- **Erreurs fréquentes** : un mot avec une seule erreur. On désigne la lettre fautive, puis
+  on choisit le bon signe. **Erreurs proposées** : voyelle brève remplacée par une autre,
+  sukūn remplacé par une voyelle, shadda oubliée, tanwīn oublié ou remplacé par un autre.
+  L'erreur la plus typique (shadda ou tanwīn oubliés) sort une fois sur deux.
+- **Effet sur le parcours** : ces exercices enregistrent leurs réponses dans les collections
+  `harakat` (identifier et lire) et `words` (dictée, erreurs fréquentes). Ils font donc
+  évoluer le pourcentage des étapes « Les harakāt » et « Lire des mots », comme les
+  exercices de la v2.
+- La **lecture guidée** (décomposer un mot lettre par lettre, puis le lire d'un trait)
+  existait déjà en v2 : elle n'a pas été refaite.
+
+### 61. Progression v6 ☐ (`src/core/progress.js`, `src/core/migrations.js`)
+
+- Deux collections : `sunMoon` (une entrée par lettre, 28) et `soundPairs` (une par paire,
+  8). Elles entrent dans « Revoir les erreurs » (même règle qu'en décision 47).
+- **Pas de nouvelle étape dans le parcours**, pour ne pas faire baisser le pourcentage global
+  des progressions existantes. Ces deux collections ne comptent pas dans le pourcentage.
+- La migration v5 → v6 conserve tout et ajoute les deux collections vides. La liste de départ
+  de la migration v4 → v5 reste calculée sur les lettres, signes et mots seulement.
+
 ## Textes coraniques
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**
@@ -565,3 +707,6 @@ figurer.
 - **Mots d'origine coranique** dans `words.json` : par exemple naʿbudu, ṣirāṭun, raḥīmun.
   Ils sont présentés hors de leur contexte, sous une forme grammaticale simple : ce ne sont
   pas des citations.
+- **Exemples de la v6** (`sunMoon.json`, 28 noms ; `vowelLessons.json`, الشَّمْسُ) : formes de
+  dictionnaire, citées hors contexte, `verbatim: false`, avec une référence indicative à
+  vérifier (décision 53). Statut : « à valider ».
