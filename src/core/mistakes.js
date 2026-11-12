@@ -8,8 +8,14 @@
 // dans deux collections.
 // Toutes les fonctions sont pures.
 
-/** Collections concernées par « revoir les erreurs ». */
-export const MISTAKE_COLLECTIONS = ['letters', 'harakat', 'words'];
+/** Collections concernées par « revoir les erreurs » en v5 (figées pour la migration v4 → v5). */
+export const V5_MISTAKE_COLLECTIONS = Object.freeze(['letters', 'harakat', 'words']);
+
+/**
+ * Collections concernées par « revoir les erreurs ».
+ * v6 : s'y ajoutent le classement solaire / lunaire et les sons proches.
+ */
+export const MISTAKE_COLLECTIONS = [...V5_MISTAKE_COLLECTIONS, 'sunMoon', 'soundPairs'];
 
 /** Nombre de bonnes réponses d'affilée pour sortir de la liste. */
 export const MISTAKE_EXIT_STREAK = 2;
@@ -77,7 +83,8 @@ export function applyMistakeAnswer(mistakes, collection, id, isCorrect, now) {
 export function initialMistakes(data) {
   /** @type {Mistakes} */
   const mistakes = {};
-  for (const collection of MISTAKE_COLLECTIONS) {
+  // Liste figée : cette migration ne doit pas changer quand de nouvelles collections arrivent.
+  for (const collection of V5_MISTAKE_COLLECTIONS) {
     for (const [id, state] of Object.entries(data[collection] ?? {})) {
       if (state.wrong > 0 && state.level <= 1) {
         mistakes[itemKey(collection, id)] = {

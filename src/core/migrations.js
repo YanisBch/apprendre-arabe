@@ -21,6 +21,7 @@ export const COLLECTIONS_BY_VERSION = {
   3: ['letters', 'harakat', 'words', 'grammar'],
   4: ['letters', 'harakat', 'words', 'grammar'],
   5: ['letters', 'harakat', 'words', 'grammar'],
+  6: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs'],
 };
 
 /**
@@ -72,6 +73,23 @@ export const MIGRATIONS = {
     notes: {},
     versesRead: {},
     preferences: { playbackRate: 1 },
+  }),
+  // v5 → v6 : ajout des collections « sunMoon » (lettres solaires / lunaires) et
+  // « soundPairs » (sons proches). Tout le reste est conservé sans aucune modification,
+  // y compris les éléments à revoir, les notes et les préférences.
+  5: (data) => ({
+    version: 6,
+    letters: data.letters,
+    harakat: data.harakat,
+    words: data.words,
+    grammar: data.grammar,
+    sunMoon: {},
+    soundPairs: {},
+    pathway: data.pathway,
+    mistakes: data.mistakes,
+    notes: data.notes,
+    versesRead: data.versesRead,
+    preferences: data.preferences,
   }),
 };
 
@@ -142,12 +160,14 @@ export function canMigrate(data) {
 /**
  * Applique, dans l'ordre, toutes les migrations nécessaires pour atteindre la version actuelle.
  * Les données d'origine ne sont pas modifiées.
+ * v6 : `target` permet de s'arrêter à une version intermédiaire (tests des anciennes migrations).
  * @param {any} data - données valides d'une version connue
+ * @param {number} [target] - version à atteindre (par défaut, la version actuelle)
  * @returns {import('./progress.js').Progress}
  */
-export function migrate(data) {
+export function migrate(data, target = PROGRESS_VERSION) {
   let current = data;
-  while (current.version < PROGRESS_VERSION) {
+  while (current.version < target) {
     const step = MIGRATIONS[current.version];
     if (!step) throw new Error(`Aucune migration depuis la version ${current.version}`);
     current = step(current);

@@ -42,8 +42,9 @@ beforeEach(() => {
 afterEach(() => warn.mockRestore());
 
 describe('migration v4 → v5', () => {
-  it('la version actuelle est la v5', () => {
-    expect(PROGRESS_VERSION).toBe(5);
+  it('la version actuelle est la v5 ou une version ultérieure', () => {
+    // v6 : PROGRESS_VERSION est passé à 6 ; la migration v4 → v5 reste testée telle quelle.
+    expect(PROGRESS_VERSION).toBeGreaterThanOrEqual(5);
     expect(isValidProgress(createEmptyProgress())).toBe(true);
   });
 
@@ -75,7 +76,8 @@ describe('migration v4 → v5', () => {
   });
 
   it('enchaîne v1 → v5 et retrouve les erreurs de la v1', () => {
-    expect(migrate(JSON.parse(V1_RAW))).toEqual({
+    // v6 : `migrate(…, 5)` s'arrête à la v5, dont le format est vérifié ici.
+    expect(migrate(JSON.parse(V1_RAW), 5)).toEqual({
       version: 5,
       letters: JSON.parse(V1_RAW).letters,
       harakat: {},
@@ -114,7 +116,7 @@ describe('chargement des anciennes sauvegardes en v5', () => {
     const storage = memoryStorage({ [STORAGE_KEY]: raw });
     const before = JSON.parse(raw);
     const progress = loadProgress(storage);
-    expect(progress.version).toBe(5);
+    expect(progress.version).toBe(PROGRESS_VERSION); // v6 : jusqu'à la version actuelle
     for (const c of ['letters', 'harakat', 'words', 'grammar']) {
       expect(progress[c]).toEqual(before[c] ?? {});
     }
@@ -128,7 +130,7 @@ describe('chargement des anciennes sauvegardes en v5', () => {
     const storage = memoryStorage({ [STORAGE_KEY]: V4_RAW });
     saveProgress(loadProgress(storage), storage);
     const reloaded = loadProgress(storage);
-    expect(reloaded.version).toBe(5);
+    expect(reloaded.version).toBe(PROGRESS_VERSION);
     expect(Object.keys(storage.data).sort()).toEqual([migrationBackupKey(4), STORAGE_KEY].sort());
   });
 
@@ -146,7 +148,7 @@ describe('chargement des anciennes sauvegardes en v5', () => {
     const storage = memoryStorage({ [STORAGE_KEY]: raw });
     const progress = loadProgress(storage);
     expect(before.version).toBe(4);
-    expect(progress.version).toBe(5);
+    expect(progress.version).toBe(PROGRESS_VERSION);
     for (const c of ['letters', 'harakat', 'words', 'grammar', 'pathway']) {
       expect(progress[c]).toEqual(before[c]);
     }

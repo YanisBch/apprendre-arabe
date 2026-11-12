@@ -8,6 +8,8 @@
 // v5 : s'y ajoutent `mistakes` (éléments à revoir, voir mistakes.js), `notes` (notes
 // personnelles sur une lettre ou un mot), `versesRead` (versets marqués comme lus) et
 // `preferences` (vitesse de lecture de l'audio).
+// v6 : s'y ajoutent deux collections de répétition espacée, `sunMoon` (classement solaire /
+// lunaire, une entrée par lettre ou hamza) et `soundPairs` (paires de sons proches).
 // Chaque élément suivi a le même état de répétition espacée (voir spacedRepetition.js).
 // Toutes les fonctions sont pures : elles renvoient un nouvel objet
 // au lieu de modifier celui qu'on leur passe.
@@ -20,10 +22,16 @@ import { MASTERY_LEVEL, applyAnswer, createLetterState, isDue } from './spacedRe
  * À incrémenter à chaque changement de format, en ajoutant une migration
  * dans migrations.js.
  */
-export const PROGRESS_VERSION = 5;
+export const PROGRESS_VERSION = 6;
 
 /** Collections suivies dans la progression. */
 export const COLLECTIONS = ['letters', 'harakat', 'words', 'grammar'];
+
+/** Collections ajoutées en v6 (bases : lettres solaires / lunaires, sons proches). */
+export const BASICS_COLLECTIONS = ['sunMoon', 'soundPairs'];
+
+/** Toutes les collections suivies par répétition espacée. */
+export const ALL_COLLECTIONS = [...COLLECTIONS, ...BASICS_COLLECTIONS];
 
 /** Vitesses de lecture proposées pour l'audio (v5). */
 export const PLAYBACK_RATES = [0.5, 0.75, 1];
@@ -37,13 +45,15 @@ export const MIN_LETTERS_FOR_EXERCISES = 4;
 /**
  * @typedef {import('./spacedRepetition.js').LetterState} ItemState
  * @typedef {ItemState} LetterState
- * @typedef {'letters' | 'harakat' | 'words' | 'grammar'} Collection
+ * @typedef {'letters' | 'harakat' | 'words' | 'grammar' | 'sunMoon' | 'soundPairs'} Collection
  * @typedef {{
  *   version: number,
  *   letters: Record<string, ItemState>,
  *   harakat: Record<string, ItemState>,
  *   words: Record<string, ItemState>,
  *   grammar: Record<string, ItemState>,
+ *   sunMoon: Record<string, ItemState>,
+ *   soundPairs: Record<string, ItemState>,
  *   pathway: Pathway,
  *   mistakes: import('./mistakes.js').Mistakes,
  *   notes: Record<string, Note>,
@@ -73,6 +83,8 @@ export function createEmptyProgress() {
     harakat: {},
     words: {},
     grammar: {},
+    sunMoon: {},
+    soundPairs: {},
     pathway: createEmptyPathway(),
     mistakes: {},
     notes: {},

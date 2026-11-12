@@ -16,12 +16,15 @@ describe('collections', () => {
   it('une progression vide contient toutes les collections', () => {
     // v3 : ajout de la collection « grammar ». v4 : ajout du suivi du parcours.
     // v5 : éléments à revoir, notes, versets lus et préférences.
+    // v6 : collections « sunMoon » et « soundPairs ».
     expect(createEmptyProgress()).toEqual({
-      version: 5,
+      version: 6,
       letters: {},
       harakat: {},
       words: {},
       grammar: {},
+      sunMoon: {},
+      soundPairs: {},
       pathway: { acquired: {}, placement: null },
       mistakes: {},
       notes: {},

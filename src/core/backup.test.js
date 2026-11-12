@@ -10,7 +10,7 @@ import {
   summarizeProgress,
 } from './backup.js';
 import { migrate } from './migrations.js';
-import { createEmptyProgress, recordItemAnswer } from './progress.js';
+import { PROGRESS_VERSION, createEmptyProgress, recordItemAnswer } from './progress.js';
 import {
   IMPORT_BACKUP_KEY,
   STORAGE_KEY,
@@ -59,7 +59,7 @@ describe('aller-retour export → import', () => {
     expect(result).toEqual({
       ok: true,
       progress,
-      fromVersion: 5,
+      fromVersion: PROGRESS_VERSION, // v6 : la progression d'exemple est au format actuel
       exportedAt: new Date(NOW).toISOString(),
     });
   });
