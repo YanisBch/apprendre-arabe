@@ -1,0 +1,759 @@
+{
+  "version": 1,
+  "rule": {
+    "id": "sun_moon",
+    "title": "Les lettres solaires et lunaires",
+    "summary": "Devant une lettre solaire, le lām de l’article ال ne se prononce pas et la lettre suivante prend une shadda ; devant une lettre lunaire, le lām se prononce.",
+    "explanation": [
+      "Les 28 lettres se répartissent en deux groupes de 14. Le nom vient de deux mots modèles : šams (« soleil ») commence par une lettre solaire, qamar (« lune ») par une lettre lunaire.",
+      "Lettres solaires : ت ث د ذ ر ز س ش ص ض ط ظ ل ن. Devant elles, le lām de l’article reste écrit mais ne se prononce pas : il s’assimile à la lettre suivante, qui est doublée et porte une shadda. شَمْسٌ (šamsun) → الشَّمْسُ (aš-šamsu).",
+      "Lettres lunaires : ا ب ج ح خ ع غ ف ق ك م ه و ي (et la hamza). Devant elles, le lām se prononce et porte un sukūn. قَمَرٌ (qamarun) → الْقَمَرُ (al-qamaru).",
+      "Repère : les lettres solaires se prononcent avec la pointe de la langue, près des dents ou des gencives, comme le lām lui-même.",
+      "Avec l’article, le nom perd son tanwīn : il garde seulement la voyelle brève (šamsun → aš-šamsu)."
+    ],
+    "sunLetters": "تثدذرزسشصضطظلن",
+    "moonLetters": "ابجحخعغفقكمهوي",
+    "grammarRuleIds": ["article_sun", "article_moon"],
+    "source": "Rédaction du projet",
+    "licence": {
+      "name": "Licence du projet (à définir)",
+      "status": "à valider"
+    },
+    "validation": {
+      "status": "à valider",
+      "reviewedBy": null,
+      "date": null
+    }
+  },
+  "letters": [
+    {
+      "letterId": "alif",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "إِنْسَانٌ",
+          "transliteration": "insānun"
+        },
+        "translation": "un être humain",
+        "quran": {
+          "references": ["103:2"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      },
+      "note": "En début de mot, l’alif porte toujours une hamza (أ ou إ) : il compte parmi les lettres lunaires."
+    },
+    {
+      "letterId": "ba",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "بَلَدٌ",
+          "transliteration": "baladun"
+        },
+        "translation": "une cité",
+        "quran": {
+          "references": ["90:1"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "ta",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "تِينٌ",
+          "transliteration": "tīnun"
+        },
+        "translation": "des figues",
+        "quran": {
+          "references": ["95:1"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "tha",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "ثَمَرَاتٌ",
+          "transliteration": "ṯamarātun"
+        },
+        "translation": "des fruits",
+        "quran": {
+          "references": ["2:22"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "jim",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "جِبَالٌ",
+          "transliteration": "ǧibālun"
+        },
+        "translation": "des montagnes",
+        "quran": {
+          "references": ["78:7"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "hha",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "حَمْدٌ",
+          "transliteration": "ḥamdun"
+        },
+        "translation": "une louange",
+        "quran": {
+          "references": ["1:2"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "kha",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "خَنَّاسٌ",
+          "transliteration": "ḫannāsun"
+        },
+        "translation": "celui qui se dérobe",
+        "quran": {
+          "references": ["114:4"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "dal",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "دِينٌ",
+          "transliteration": "dīnun"
+        },
+        "translation": "une rétribution, une religion",
+        "quran": {
+          "references": ["1:4"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "dhal",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "ذِكْرٌ",
+          "transliteration": "ḏikrun"
+        },
+        "translation": "un rappel",
+        "quran": {
+          "references": ["15:9"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "ra",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "رَعْدٌ",
+          "transliteration": "raʿdun"
+        },
+        "translation": "un tonnerre",
+        "quran": {
+          "references": ["13:13"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "zay",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "زَيْتُونٌ",
+          "transliteration": "zaytūnun"
+        },
+        "translation": "des olives",
+        "quran": {
+          "references": ["95:1"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "sin",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "سَمَاءٌ",
+          "transliteration": "samāʾun"
+        },
+        "translation": "un ciel",
+        "quran": {
+          "references": ["86:1"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "shin",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "شَمْسٌ",
+          "transliteration": "šamsun"
+        },
+        "translation": "un soleil",
+        "quran": {
+          "references": ["91:1"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "sad",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "صَلَاةٌ",
+          "transliteration": "ṣalātun"
+        },
+        "translation": "une prière",
+        "quran": {
+          "references": ["2:3"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "dad",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "ضَالِّينَ",
+          "transliteration": "ḍāllīna"
+        },
+        "translation": "des égarés",
+        "quran": {
+          "references": ["1:7"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "tta",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "طَارِقٌ",
+          "transliteration": "ṭāriqun"
+        },
+        "translation": "un astre nocturne",
+        "quran": {
+          "references": ["86:1"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "zza",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "ظُلُمَاتٌ",
+          "transliteration": "ẓulumātun"
+        },
+        "translation": "des ténèbres",
+        "quran": {
+          "references": ["2:257"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "ayn",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "عَصْرٌ",
+          "transliteration": "ʿaṣrun"
+        },
+        "translation": "une époque",
+        "quran": {
+          "references": ["103:1"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "ghayn",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "غَيْبٌ",
+          "transliteration": "ġaybun"
+        },
+        "translation": "l’invisible",
+        "quran": {
+          "references": ["2:3"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "fa",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "فَجْرٌ",
+          "transliteration": "faǧrun"
+        },
+        "translation": "une aube",
+        "quran": {
+          "references": ["89:1"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "qaf",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "قَمَرٌ",
+          "transliteration": "qamarun"
+        },
+        "translation": "une lune",
+        "quran": {
+          "references": ["91:2"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "kaf",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "كِتَابٌ",
+          "transliteration": "kitābun"
+        },
+        "translation": "un livre, une Écriture",
+        "quran": {
+          "references": ["2:2"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "lam",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "لَيْلٌ",
+          "transliteration": "laylun"
+        },
+        "translation": "une nuit",
+        "quran": {
+          "references": ["92:1"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "mim",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "مَلِكٌ",
+          "transliteration": "malikun"
+        },
+        "translation": "un roi",
+        "quran": {
+          "references": ["59:23"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "nun",
+      "type": "sun",
+      "example": {
+        "indefinite": {
+          "text": "نُورٌ",
+          "transliteration": "nūrun"
+        },
+        "translation": "une lumière",
+        "quran": {
+          "references": ["2:257"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "ha",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "هُدْهُدٌ",
+          "transliteration": "hudhudun"
+        },
+        "translation": "une huppe",
+        "quran": {
+          "references": ["27:20"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "waw",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "وَسْوَاسٌ",
+          "transliteration": "waswāsun"
+        },
+        "translation": "un mauvais conseiller",
+        "quran": {
+          "references": ["114:4"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    },
+    {
+      "letterId": "ya",
+      "type": "moon",
+      "example": {
+        "indefinite": {
+          "text": "يَتِيمٌ",
+          "transliteration": "yatīmun"
+        },
+        "translation": "un orphelin",
+        "quran": {
+          "references": ["93:9"],
+          "verbatim": false
+        },
+        "note": "Mot relevé dans le Coran, cité ici sous sa forme de dictionnaire et non tel qu’il figure dans le verset.",
+        "source": "Rédaction du projet, d’après le vocabulaire coranique (à vérifier sur Tanzil)",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      }
+    }
+  ]
+}

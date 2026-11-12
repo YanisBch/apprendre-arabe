@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "note": "La hamza (identifiant « hamza ») est décrite dans hamza.json ; les autres identifiants sont ceux de alphabet.json.",
+  "pairs": [
+    {
+      "id": "sad-sin",
+      "order": 1,
+      "letters": ["sad", "sin"],
+      "tip": "ṣād est un « s » emphatique : le dos de la langue remonte vers le palais, la bouche se creuse et le son devient plus grave ; la voyelle voisine s’assombrit (ṣa tire vers « so »). sīn est un « s » ordinaire, clair.",
+      "minimalPair": [
+        {
+          "letterId": "sad",
+          "text": "صَيْفٌ",
+          "transliteration": "ṣayfun",
+          "translation": "un été"
+        },
+        {
+          "letterId": "sin",
+          "text": "سَيْفٌ",
+          "transliteration": "sayfun",
+          "translation": "une épée"
+        }
+      ],
+      "audio": "audio/sons/sad-sin.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dad-dal",
+      "order": 2,
+      "letters": ["dad", "dal"],
+      "tip": "ḍād est un « d » emphatique : les bords de la langue s’appuient contre les molaires, le son est grave et plein. dāl est un « d » français, clair.",
+      "minimalPair": [
+        {
+          "letterId": "dad",
+          "text": "ضَرْبٌ",
+          "transliteration": "ḍarbun",
+          "translation": "un coup"
+        },
+        {
+          "letterId": "dal",
+          "text": "دَرْبٌ",
+          "transliteration": "darbun",
+          "translation": "un chemin"
+        }
+      ],
+      "audio": "audio/sons/dad-dal.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "tta-ta",
+      "order": 3,
+      "letters": ["tta", "ta"],
+      "tip": "ṭā’ est un « t » emphatique : la langue appuie fort derrière les dents, le dos de la langue remonte, le son est grave. tā’ est un « t » français, léger.",
+      "minimalPair": [
+        {
+          "letterId": "tta",
+          "text": "طِينٌ",
+          "transliteration": "ṭīnun",
+          "translation": "de l’argile"
+        },
+        {
+          "letterId": "ta",
+          "text": "تِينٌ",
+          "transliteration": "tīnun",
+          "translation": "des figues"
+        }
+      ],
+      "audio": "audio/sons/tta-ta.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "zza-dhal",
+      "order": 4,
+      "letters": ["zza", "dhal"],
+      "tip": "ẓā’ et ḏāl se prononcent tous deux avec la pointe de la langue entre les dents, comme le « th » anglais de « this ». ẓā’ est emphatique (son grave, langue creusée) ; ḏāl est clair.",
+      "minimalPair": [
+        {
+          "letterId": "zza",
+          "text": "ظَلَّ",
+          "transliteration": "ẓalla",
+          "translation": "il est resté"
+        },
+        {
+          "letterId": "dhal",
+          "text": "ذَلَّ",
+          "transliteration": "ḏalla",
+          "translation": "il s’est humilié"
+        }
+      ],
+      "audio": "audio/sons/zza-dhal.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hha-ha",
+      "order": 5,
+      "letters": ["hha", "ha"],
+      "tip": "ḥā’ vient du milieu de la gorge, qui se resserre : un souffle fort et frotté, comme pour faire de la buée sur une vitre. hā’ est un souffle léger, comme le « h » anglais de « house ».",
+      "minimalPair": [
+        {
+          "letterId": "hha",
+          "text": "نَحْرٌ",
+          "transliteration": "naḥrun",
+          "translation": "le haut de la poitrine"
+        },
+        {
+          "letterId": "ha",
+          "text": "نَهْرٌ",
+          "transliteration": "nahrun",
+          "translation": "un fleuve"
+        }
+      ],
+      "audio": "audio/sons/hha-ha.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ayn-hamza",
+      "order": 6,
+      "letters": ["ayn", "hamza"],
+      "tip": "ʿayn est une contraction du milieu de la gorge, avec la voix : un son serré qui colore la voyelle. La hamza est un simple arrêt du souffle, sans frottement, comme la coupure de « uh-oh ».",
+      "minimalPair": [
+        {
+          "letterId": "ayn",
+          "text": "عَمَلٌ",
+          "transliteration": "ʿamalun",
+          "translation": "une action"
+        },
+        {
+          "letterId": "hamza",
+          "text": "أَمَلٌ",
+          "transliteration": "amalun",
+          "translation": "un espoir"
+        }
+      ],
+      "audio": "audio/sons/ayn-hamza.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qaf-kaf",
+      "order": 7,
+      "letters": ["qaf", "kaf"],
+      "tip": "qāf se prononce tout au fond de la bouche, contre la luette : un « k » sourd et grave. kāf est le « k » français, plus en avant.",
+      "minimalPair": [
+        {
+          "letterId": "qaf",
+          "text": "قَلْبٌ",
+          "transliteration": "qalbun",
+          "translation": "un cœur"
+        },
+        {
+          "letterId": "kaf",
+          "text": "كَلْبٌ",
+          "transliteration": "kalbun",
+          "translation": "un chien"
+        }
+      ],
+      "audio": "audio/sons/qaf-kaf.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "tha-sin",
+      "order": 8,
+      "letters": ["tha", "sin"],
+      "tip": "ṯā’ se prononce avec la pointe de la langue entre les dents, comme le « th » anglais de « think ». sīn est un « s » français : la langue reste derrière les dents.",
+      "minimalPair": [
+        {
+          "letterId": "tha",
+          "text": "ثَمَرٌ",
+          "transliteration": "ṯamarun",
+          "translation": "des fruits"
+        },
+        {
+          "letterId": "sin",
+          "text": "سَمَرٌ",
+          "transliteration": "samarun",
+          "translation": "une veillée"
+        }
+      ],
+      "audio": "audio/sons/tha-sin.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    }
+  ]
+}

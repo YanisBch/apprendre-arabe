@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "note": "La hamza n’est pas comptée parmi les 28 lettres de base : elle est présentée à part, avec ses supports. La règle du support est détaillée dans la règle de grammaire « hamza ».",
+  "forms": [
+    {
+      "id": "hamza",
+      "order": 1,
+      "char": "ء",
+      "name": {
+        "ar": "هَمْزَة",
+        "fr": "hamza seule"
+      },
+      "support": "sur la ligne",
+      "forms": {
+        "isolated": "ء",
+        "initial": null,
+        "medial": "ء",
+        "final": "ء"
+      },
+      "connectsToNext": false,
+      "transliteration": "ʾ",
+      "pronunciation": "Un coup de glotte : le souffle s’arrête net puis repart, comme la coupure au milieu de « uh-oh ». En début de mot, la translittération ne la note pas.",
+      "note": "Seule sur la ligne, elle ne se lie jamais aux lettres voisines. On la trouve surtout en fin de mot, après une voyelle longue ou un sukūn.",
+      "example": {
+        "text": "سَمَاءٌ",
+        "transliteration": "samāʾun",
+        "translation": "un ciel",
+        "position": "final",
+        "source": "Rédaction du projet",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      },
+      "grammarRuleId": "hamza",
+      "audio": "audio/alphabet/hamza-1.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hamza_alif_above",
+      "order": 2,
+      "char": "أ",
+      "name": {
+        "ar": "أَلِف مَهْمُوزَة",
+        "fr": "hamza sur alif"
+      },
+      "support": "au-dessus d’un alif",
+      "forms": {
+        "isolated": "أ",
+        "initial": "أ",
+        "medial": "ـأ",
+        "final": "ـأ"
+      },
+      "connectsToNext": false,
+      "transliteration": "ʾ",
+      "pronunciation": "Un coup de glotte : le souffle s’arrête net puis repart, comme la coupure au milieu de « uh-oh ». En début de mot, la translittération ne la note pas.",
+      "note": "Comme l’alif, elle ne se lie pas à la lettre suivante. En début de mot, la hamza est toujours portée par un alif.",
+      "example": {
+        "text": "أَبٌ",
+        "transliteration": "abun",
+        "translation": "un père",
+        "position": "initial",
+        "source": "Rédaction du projet",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      },
+      "grammarRuleId": "hamza",
+      "audio": "audio/alphabet/hamza-2.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hamza_alif_below",
+      "order": 3,
+      "char": "إ",
+      "name": {
+        "ar": "هَمْزَة تَحْتَ الأَلِف",
+        "fr": "hamza sous alif"
+      },
+      "support": "sous un alif",
+      "forms": {
+        "isolated": "إ",
+        "initial": "إ",
+        "medial": null,
+        "final": null
+      },
+      "connectsToNext": false,
+      "transliteration": "ʾ",
+      "pronunciation": "Un coup de glotte : le souffle s’arrête net puis repart, comme la coupure au milieu de « uh-oh ». En début de mot, la translittération ne la note pas.",
+      "note": "Seulement en début de mot, quand la hamza porte une kasra.",
+      "example": {
+        "text": "إِيمَانٌ",
+        "transliteration": "īmānun",
+        "translation": "la foi",
+        "position": "initial",
+        "source": "Rédaction du projet",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      },
+      "grammarRuleId": "hamza",
+      "audio": "audio/alphabet/hamza-3.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hamza_waw",
+      "order": 4,
+      "char": "ؤ",
+      "name": {
+        "ar": "هَمْزَة عَلَى الوَاو",
+        "fr": "hamza sur wāw"
+      },
+      "support": "sur un wāw",
+      "forms": {
+        "isolated": "ؤ",
+        "initial": null,
+        "medial": "ـؤ",
+        "final": "ـؤ"
+      },
+      "connectsToNext": false,
+      "transliteration": "ʾ",
+      "pronunciation": "Un coup de glotte : le souffle s’arrête net puis repart, comme la coupure au milieu de « uh-oh ». En début de mot, la translittération ne la note pas.",
+      "note": "Comme le wāw, elle ne se lie pas à la lettre suivante. Elle apparaît surtout quand la voyelle la plus forte autour d’elle est une ḍamma.",
+      "example": {
+        "text": "مُؤْمِنٌ",
+        "transliteration": "muʾminun",
+        "translation": "un croyant",
+        "position": "medial",
+        "source": "Rédaction du projet",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      },
+      "grammarRuleId": "hamza",
+      "audio": "audio/alphabet/hamza-4.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hamza_ya",
+      "order": 5,
+      "char": "ئ",
+      "name": {
+        "ar": "هَمْزَة عَلَى اليَاء",
+        "fr": "hamza sur yā’"
+      },
+      "support": "sur un yā’ sans points",
+      "forms": {
+        "isolated": "ئ",
+        "initial": null,
+        "medial": "ـئـ",
+        "final": "ـئ"
+      },
+      "connectsToNext": true,
+      "transliteration": "ʾ",
+      "pronunciation": "Un coup de glotte : le souffle s’arrête net puis repart, comme la coupure au milieu de « uh-oh ». En début de mot, la translittération ne la note pas.",
+      "note": "Le yā’ perd ses deux points. Elle apparaît quand la voyelle la plus forte autour d’elle est une kasra.",
+      "example": {
+        "text": "بِئْرٌ",
+        "transliteration": "biʾrun",
+        "translation": "un puits",
+        "position": "medial",
+        "source": "Rédaction du projet",
+        "licence": {
+          "name": "Licence du projet (à définir)",
+          "status": "à valider"
+        },
+        "validation": {
+          "status": "à valider",
+          "reviewedBy": null,
+          "date": null
+        }
+      },
+      "grammarRuleId": "hamza",
+      "audio": "audio/alphabet/hamza-5.mp3",
+      "audioMeta": {
+        "source": "",
+        "licence": {
+          "name": "",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    }
+  ]
+}
