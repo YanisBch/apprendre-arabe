@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "shortVowels": {
+    "intro": "Trois petits signes notent les voyelles brèves. Chacune se prononce sur un seul temps, juste après la lettre qui la porte.",
+    "harakaIds": ["fatha", "damma", "kasra"],
+    "exampleLetterId": "kaf",
+    "source": "Rédaction du projet",
+    "licence": {
+      "name": "Licence du projet (à définir)",
+      "status": "à valider"
+    },
+    "validation": {
+      "status": "à valider",
+      "reviewedBy": null,
+      "date": null
+    }
+  },
+  "longVowels": [
+    {
+      "id": "alif",
+      "letterId": "alif",
+      "longId": "long_a",
+      "shortId": "fatha",
+      "asLetter": "L’alif n’est jamais une consonne. Après une fatḥa, il ne porte aucun signe et allonge le « a » : كَا se lit kā, sur deux temps. En début de mot, il sert seulement de support à la hamza (أَ, إِ).",
+      "asSign": "Dans le texte coranique, un petit alif posé au-dessus de la lettre (alif suscrit, ـٰ) note un « ā » qui n’est pas écrit comme lettre.",
+      "examples": [
+        {
+          "role": "longue",
+          "text": "بَابٌ",
+          "transliteration": "bābun",
+          "translation": "une porte"
+        },
+        {
+          "role": "signe",
+          "text": "هٰذَا",
+          "transliteration": "hāḏā",
+          "translation": "ceci",
+          "note": "Le petit alif sur le hā’ se lit ā, comme un alif écrit."
+        },
+        {
+          "role": "signe",
+          "text": "ذٰلِكَ",
+          "transliteration": "ḏālika",
+          "translation": "cela",
+          "note": "Le petit alif sur le ḏāl se lit ā."
+        }
+      ],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "waw",
+      "letterId": "waw",
+      "longId": "long_u",
+      "shortId": "damma",
+      "asLetter": "Le wāw est une consonne (« w ») quand il porte lui-même une voyelle, ou un sukūn après une fatḥa (diphtongue « aw »). Il devient voyelle longue « ū » quand il suit une ḍamma sans porter de signe : نُو se lit nū, sur deux temps.",
+      "asSign": "Dans le texte coranique, un petit wāw (ۥ) placé après un pronom hā’ allonge sa ḍamma : لَهُۥ se lit lahū.",
+      "examples": [
+        {
+          "role": "consonne",
+          "text": "وَلَدٌ",
+          "transliteration": "waladun",
+          "translation": "un enfant",
+          "note": "Le wāw porte une fatḥa : c’est une consonne."
+        },
+        {
+          "role": "diphtongue",
+          "text": "قَوْلٌ",
+          "transliteration": "qawlun",
+          "translation": "une parole",
+          "note": "Fatḥa puis wāw avec sukūn : on lit « aw »."
+        },
+        {
+          "role": "longue",
+          "text": "نُورٌ",
+          "transliteration": "nūrun",
+          "translation": "une lumière",
+          "note": "Ḍamma puis wāw sans signe : on lit « ū »."
+        },
+        {
+          "role": "signe",
+          "text": "لَهُۥ",
+          "transliteration": "lahū",
+          "translation": "à lui",
+          "note": "Petit wāw après le pronom : la ḍamma s’allonge."
+        }
+      ],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ya",
+      "letterId": "ya",
+      "longId": "long_i",
+      "shortId": "kasra",
+      "asLetter": "Le yā’ est une consonne (« y ») quand il porte lui-même une voyelle, ou un sukūn après une fatḥa (diphtongue « ay »). Il devient voyelle longue « ī » quand il suit une kasra sans porter de signe : دِي se lit dī, sur deux temps.",
+      "asSign": "Dans le texte coranique, un petit yā’ (ۦ) placé après un pronom hā’ allonge sa kasra : بِهِۦ se lit bihī.",
+      "examples": [
+        {
+          "role": "consonne",
+          "text": "يَدٌ",
+          "transliteration": "yadun",
+          "translation": "une main",
+          "note": "Le yā’ porte une fatḥa : c’est une consonne."
+        },
+        {
+          "role": "diphtongue",
+          "text": "بَيْتٌ",
+          "transliteration": "baytun",
+          "translation": "une maison",
+          "note": "Fatḥa puis yā’ avec sukūn : on lit « ay »."
+        },
+        {
+          "role": "longue",
+          "text": "دِينٌ",
+          "transliteration": "dīnun",
+          "translation": "une religion",
+          "note": "Kasra puis yā’ sans signe : on lit « ī »."
+        },
+        {
+          "role": "signe",
+          "text": "بِهِۦ",
+          "transliteration": "bihī",
+          "translation": "par lui",
+          "note": "Petit yā’ après le pronom : la kasra s’allonge."
+        }
+      ],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    }
+  ],
+  "shortLong": {
+    "intro": "Une voyelle brève dure un temps ; la voyelle longue correspondante dure deux temps. À l’écrit, la longue ajoute une lettre de prolongation sans signe : alif après fatḥa, wāw après ḍamma, yā’ après kasra.",
+    "letterId": "kaf",
+    "wordPairs": [
+      {
+        "short": {
+          "role": "brève",
+          "text": "كَتَبَ",
+          "transliteration": "kataba",
+          "translation": "il a écrit"
+        },
+        "long": {
+          "role": "longue",
+          "text": "كَاتِبٌ",
+          "transliteration": "kātibun",
+          "translation": "un écrivain"
+        }
+      },
+      {
+        "short": {
+          "role": "brève",
+          "text": "مَلِكٌ",
+          "transliteration": "malikun",
+          "translation": "un roi"
+        },
+        "long": {
+          "role": "longue",
+          "text": "مَالِكٌ",
+          "transliteration": "mālikun",
+          "translation": "un possesseur"
+        }
+      }
+    ],
+    "source": "Rédaction du projet",
+    "licence": {
+      "name": "Licence du projet (à définir)",
+      "status": "à valider"
+    },
+    "validation": {
+      "status": "à valider",
+      "reviewedBy": null,
+      "date": null
+    }
+  },
+  "supportSigns": [
+    {
+      "id": "sukun",
+      "harakaId": "sukun",
+      "title": "Le sukūn : pas de voyelle",
+      "explanation": "Le petit rond (ـْ) indique que la lettre ne porte aucune voyelle : on la prononce seule, collée à la syllabe précédente. On le trouve souvent en fin de mot, et toujours sur le lām de l’article devant une lettre lunaire.",
+      "examples": [
+        {
+          "role": "fin de mot",
+          "text": "مِنْ",
+          "transliteration": "min",
+          "translation": "de, à partir de",
+          "note": "Le nūn final porte un sukūn : on s’arrête sur « n »."
+        },
+        {
+          "role": "fin de mot",
+          "text": "قُلْ",
+          "transliteration": "qul",
+          "translation": "dis !",
+          "note": "Le lām final porte un sukūn."
+        }
+      ],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "shadda",
+      "harakaId": "shadda",
+      "title": "La shadda : la lettre doublée",
+      "explanation": "La shadda (ـّ) double la lettre : on la prononce deux fois, d’abord sans voyelle, puis avec la voyelle qu’elle porte (rabbi = rab-bi). Devant une lettre solaire, le lām de l’article ال ne se prononce pas : la lettre solaire prend une shadda.",
+      "sunMoonLink": true,
+      "examples": [
+        {
+          "role": "doublement",
+          "text": "رَبِّ",
+          "transliteration": "rabbi",
+          "translation": "mon Seigneur",
+          "note": "Le bā’ est doublé : rab-bi."
+        },
+        {
+          "role": "lettre solaire",
+          "text": "الشَّمْسُ",
+          "transliteration": "aš-šamsu",
+          "translation": "le soleil",
+          "note": "Šīn est solaire : le lām ne se lit pas, šīn prend la shadda (aš-šamsu).",
+          "quran": {
+            "references": ["91:1"],
+            "verbatim": false
+          }
+        }
+      ],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "tanwin",
+      "harakaId": "fathatan",
+      "title": "Le tanwīn : la fin des noms indéfinis",
+      "explanation": "Le tanwīn double le signe de la dernière voyelle et se prononce voyelle + « n ». Il marque un nom indéfini (« un… ») ; il disparaît quand le nom prend l’article ال. Le fatḥatān est le plus souvent suivi d’un alif qui ne se prononce pas.",
+      "harakaIds": ["fathatan", "dammatan", "kasratan"],
+      "examples": [
+        {
+          "role": "ḍammatān",
+          "text": "كِتَابٌ",
+          "transliteration": "kitābun",
+          "translation": "un livre",
+          "note": "Deux ḍamma : « un »."
+        },
+        {
+          "role": "fatḥatān",
+          "text": "كِتَابًا",
+          "transliteration": "kitāban",
+          "translation": "un livre (complément)",
+          "note": "Deux fatḥa, puis un alif muet : « an »."
+        },
+        {
+          "role": "kasratān",
+          "text": "كِتَابٍ",
+          "transliteration": "kitābin",
+          "translation": "d’un livre",
+          "note": "Deux kasra : « in »."
+        }
+      ],
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    }
+  ]
+}
