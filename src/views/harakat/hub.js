@@ -3,7 +3,7 @@
 import { harakaIds, harakat } from '../../content/harakat.js';
 import { arabic, h } from '../../components/dom.js';
 import { computeCollectionStats, getStates, letterStatus } from '../../core/progress.js';
-import { MIN_HARAKAT_FOR_EXERCISES, canPracticeHarakat } from '../../core/unlocks.js';
+import { MIN_HARAKAT_FOR_EXERCISES, canPracticeHarakat, canReadWords } from '../../core/unlocks.js';
 import { getProgress } from '../../store.js';
 import { renderHub } from '../hub.js';
 
@@ -31,6 +31,37 @@ export function harakatHubView(container) {
         lockedReason: canPracticeHarakat(progress)
           ? null
           : `Découvrez au moins ${MIN_HARAKAT_FOR_EXERCISES} signes pour débloquer cet exercice.`,
+      },
+      // v6 : leçon sur les voyelles et les signes d'appui, et trois exercices.
+      {
+        href: '#/harakat/voyelles',
+        label: 'Voyelles et signes d’appui',
+        description:
+          'Les voyelles brèves sur chaque lettre, les voyelles longues, sukūn, shadda et tanwīn.',
+      },
+      {
+        href: '#/harakat/lire',
+        label: 'Identifier et lire',
+        description: 'Reconnaître la voyelle d’une lettre, la lire, distinguer brève et longue.',
+        lockedReason: canPracticeHarakat(progress)
+          ? null
+          : `Découvrez au moins ${MIN_HARAKAT_FOR_EXERCISES} signes pour débloquer cet exercice.`,
+      },
+      {
+        href: '#/harakat/dictee',
+        label: 'Dictée des voyelles',
+        description: 'Retrouver la vocalisation d’un mot, lettre par lettre.',
+        lockedReason: canReadWords(progress)
+          ? null
+          : 'Découvrez d’abord fatḥa, ḍamma, kasra et sukūn.',
+      },
+      {
+        href: '#/harakat/erreurs',
+        label: 'Erreurs fréquentes',
+        description: 'Trouver la lettre mal vocalisée dans un mot, puis la corriger.',
+        lockedReason: canReadWords(progress)
+          ? null
+          : 'Découvrez d’abord fatḥa, ḍamma, kasra et sukūn.',
       },
     ],
     extra: h(

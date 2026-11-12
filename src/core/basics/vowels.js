@@ -103,11 +103,12 @@ export function buildVowelQuestion(letter, harakat, random = Math.random, vowelI
  * @param {Letter} letter
  * @param {Haraka[]} harakat
  * @param {() => number} [random]
+ * @param {string} [targetIdOrNull] - syllabe imposée (sinon tirée au hasard)
  */
-export function buildLengthQuestion(letter, harakat, random = Math.random) {
+export function buildLengthQuestion(letter, harakat, random = Math.random, targetIdOrNull = null) {
   if (!canCarryHaraka(letter)) throw new Error(`La lettre ${letter.id} ne porte pas de voyelle`);
   const all = [...SHORT_VOWEL_IDS, ...Object.values(LONG_OF)];
-  const [targetId] = shuffle(all, random);
+  const targetId = targetIdOrNull ?? shuffle(all, random)[0];
   const counterpartId = LONG_OF[targetId] ?? SHORT_OF[targetId];
   const others = shuffle(
     all.filter((id) => id !== targetId && id !== counterpartId),

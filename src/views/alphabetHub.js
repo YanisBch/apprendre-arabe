@@ -87,6 +87,23 @@ export function alphabetHubView(container) {
         description: 'Relier chaque lettre à sa translittération.',
         lockedReason: locked,
       },
+      // v6 : la hamza, les lettres solaires et lunaires, les sons proches.
+      {
+        href: '#/alphabet/hamza',
+        label: 'La hamza',
+        description: 'Ses 5 formes (ء أ إ ؤ ئ), absentes des 28 lettres de base.',
+      },
+      {
+        href: '#/alphabet/solaires',
+        label: 'Lettres solaires et lunaires',
+        description:
+          'L’effet de chaque lettre sur l’article ال, puis classement et transformation.',
+      },
+      {
+        href: '#/alphabet/sons',
+        label: 'Sons proches',
+        description: 'Les 8 paires de lettres que l’on confond à l’oreille, et un exercice.',
+      },
     ],
     extra: letterGrid(progress),
   });

@@ -1222,3 +1222,140 @@ main {
   padding-left: 0.75rem;
   color: var(--muted);
 }
+
+/* ---------- v6 : bases (lettres solaires / lunaires, sons proches, voyelles) ---------- */
+
+.example-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.example-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.example-note {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.row.wrap {
+  flex-wrap: wrap;
+}
+
+.sun-moon-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.sun-moon-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.sun-moon-letter {
+  font-size: 2.2rem;
+  line-height: 1.2;
+  min-width: 2.5rem;
+  text-align: center;
+}
+
+.sun-moon-detail p {
+  margin: 0.15rem 0;
+  overflow-wrap: anywhere;
+}
+
+.sun-moon-name {
+  font-weight: 600;
+}
+
+.vowel-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.vowel-big {
+  font-size: 1.8rem;
+  margin-inline-end: 0.5rem;
+}
+
+.vowel-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.vowel-table th,
+.vowel-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.35rem 0.25rem;
+  text-align: start;
+  vertical-align: baseline;
+}
+
+.vowel-table td .translit {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.choices-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.slots {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.slot {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  background: var(--surface);
+}
+
+.slot p {
+  margin: 0 0 0.25rem;
+}
+
+.slot-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.slot-options .choice[aria-pressed='true'] {
+  outline: 3px solid var(--primary);
+  outline-offset: -3px;
+}
+
+.slot-fixed .choice-arabic {
+  font-size: 1.8rem;
+}
+
+.slot[data-result='correct'] {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.slot[data-result='wrong'] {
+  border-color: var(--error);
+  background: var(--error-bg);
+}

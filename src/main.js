@@ -11,6 +11,20 @@ import { arabic, h } from './components/dom.js';
 import { startRouter } from './router.js';
 import { alphabetHubView } from './views/alphabetHub.js';
 import { backupView } from './views/backup.js';
+import {
+  classificationView,
+  hamzaView,
+  soundPairsExerciseView,
+  soundPairsLessonView,
+  sunMoonLessonView,
+  transformationView,
+} from './views/basics/letters.js';
+import {
+  correctionView,
+  vocalizationDictationView,
+  vowelReadingView,
+  vowelsLessonView,
+} from './views/basics/vowels.js';
 import { dashboardView } from './views/dashboard.js';
 import { discoveryStartView, discoveryView } from './views/discovery.js';
 import { grammarHubView } from './views/grammar/hub.js';
@@ -54,6 +68,33 @@ const routes = [
   { pattern: '/decouverte/:id', view: discoveryView, title: 'Découverte', nav: 'alphabet' },
   { pattern: '/reconnaissance', view: recognitionView, title: 'Reconnaissance', nav: 'alphabet' },
   { pattern: '/association', view: matchingView, title: 'Association', nav: 'alphabet' },
+  // Bases sur les lettres (v6)
+  { pattern: '/alphabet/hamza', view: hamzaView, title: 'La hamza', nav: 'alphabet' },
+  {
+    pattern: '/alphabet/solaires',
+    view: sunMoonLessonView,
+    title: 'Lettres solaires et lunaires',
+    nav: 'alphabet',
+  },
+  {
+    pattern: '/alphabet/solaires/classement',
+    view: classificationView,
+    title: 'Solaire ou lunaire ?',
+    nav: 'alphabet',
+  },
+  {
+    pattern: '/alphabet/solaires/transformation',
+    view: transformationView,
+    title: 'Ajouter ال et prononcer',
+    nav: 'alphabet',
+  },
+  { pattern: '/alphabet/sons', view: soundPairsLessonView, title: 'Sons proches', nav: 'alphabet' },
+  {
+    pattern: '/alphabet/sons/exercice',
+    view: soundPairsExerciseView,
+    title: 'Sons proches',
+    nav: 'alphabet',
+  },
   // Module Harakāt (v2)
   { pattern: '/harakat', view: harakatHubView, title: 'Harakāt', nav: 'harakat' },
   {
@@ -72,6 +113,26 @@ const routes = [
     pattern: '/harakat/reconnaissance',
     view: harakaRecognitionView,
     title: 'Reconnaissance des harakāt',
+    nav: 'harakat',
+  },
+  // Bases sur les voyelles (v6)
+  {
+    pattern: '/harakat/voyelles',
+    view: vowelsLessonView,
+    title: 'Voyelles et signes d’appui',
+    nav: 'harakat',
+  },
+  { pattern: '/harakat/lire', view: vowelReadingView, title: 'Identifier et lire', nav: 'harakat' },
+  {
+    pattern: '/harakat/dictee',
+    view: vocalizationDictationView,
+    title: 'Dictée des voyelles',
+    nav: 'harakat',
+  },
+  {
+    pattern: '/harakat/erreurs',
+    view: correctionView,
+    title: 'Erreurs fréquentes',
     nav: 'harakat',
   },
   // Module Lecture (v2)

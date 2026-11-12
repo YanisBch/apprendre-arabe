@@ -28,13 +28,21 @@ const rateRefreshers = new Set();
  * puisse répondre depuis son cache, hors ligne.
  * @param {string} url
  */
-async function audioExists(url) {
+export async function audioExists(url) {
   try {
     const response = await fetch(url);
     return response.ok && (response.headers.get('content-type') ?? '').startsWith('audio/');
   } catch {
     return false;
   }
+}
+
+/**
+ * Indique si le fichier audio d'un élément existe (v6 : choix du mode des sons proches).
+ * @param {{ audio: string }} entry
+ */
+export function hasAudio(entry) {
+  return audioExists(audioUrl(entry));
 }
 
 /** Sélecteur de vitesse : trois boutons, celui de la vitesse retenue est enfoncé. */

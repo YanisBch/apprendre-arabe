@@ -56,6 +56,22 @@ export function discoveryView(container, { id }) {
       noteEditor('letters', letter.id),
     ),
 
+    // v6 : un exemple par lettre.
+    letter.example &&
+      h(
+        'section',
+        { class: 'card', 'aria-labelledby': 'example-title' },
+        h('h2', { id: 'example-title' }, 'Exemple'),
+        arabic('p', letter.example.text, { class: 'example-text vocalized' }),
+        h(
+          'p',
+          { class: 'center' },
+          h('span', { class: 'translit' }, letter.example.transliteration),
+          ` · « ${letter.example.translation} » `,
+          verificationBadge(letter.example),
+        ),
+      ),
+
     h(
       'section',
       { class: 'card', 'aria-labelledby': 'forms-title' },
