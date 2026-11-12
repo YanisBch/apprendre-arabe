@@ -1,12 +1,15 @@
 // « Revoir les erreurs » (v5) : une série de questions sur les éléments mal réussis
 // (voir mistakes.js), les plus prioritaires d'abord. Chaque question reprend l'exercice
 // habituel de l'élément : reconnaître une lettre, reconnaître un signe, lire un mot.
+// v6 : classer un mot (lettre solaire ou lunaire) et lire un mot d'une paire de sons proches.
 // Fonctions pures : le contenu et le hasard sont passés en paramètres.
 
+import { buildClassificationQuestion, wordsForLetter } from './basics/sunMoon.js';
 import { buildHarakaQuestion } from './harakat.js';
 import { listMistakes } from './mistakes.js';
 import { getStates } from './progress.js';
 import { buildRecognitionQuestion } from './quiz.js';
+import { shuffle } from './random.js';
 import { buildReadingChoices } from './reading.js';
 
 /** Nombre maximal de questions par série. */
@@ -20,11 +23,13 @@ const MIN_KNOWN_CARRIERS = 4;
  * @property {any[]} letters
  * @property {any[]} harakat
  * @property {any[]} words
+ * @property {import('./basics/sunMoon.js').SunMoonWord[]} [sunMoonPool] - v6
+ * @property {any[]} [soundPairs] - v6
  */
 
 /**
  * @typedef {object} ReviewQuestion
- * @property {'letters' | 'harakat' | 'words'} collection
+ * @property {'letters' | 'harakat' | 'words' | 'sunMoon' | 'soundPairs'} collection
  * @property {string} id
  * @property {string} prompt - consigne
  * @property {string} text - texte arabe affiché
@@ -42,6 +47,8 @@ export function contentExists(content) {
     letters: new Set(content.letters.map((x) => x.id)),
     harakat: new Set(content.harakat.map((x) => x.id)),
     words: new Set(content.words.map((x) => x.id)),
+    sunMoon: new Set((content.sunMoonPool ?? []).map((w) => w.letterId)),
+    soundPairs: new Set((content.soundPairs ?? []).map((p) => p.id)),
   };
   return (collection, id) => ids[collection]?.has(id) ?? false;
 }
@@ -111,6 +118,42 @@ export function buildReviewQuestion(item, progress, content, random = Math.rando
       choices: readings.map((r) => ({ id: r, label: r })),
       correctId: word.transliteration,
       answer: `${word.transliteration} (« ${word.translation} »)`,
+    };
+  }
+
+  if (collection === 'sunMoon') {
+    const [word] = shuffle(wordsForLetter(content.sunMoonPool ?? [], id), random);
+    const q = buildClassificationQuestion(word);
+    return {
+      collection,
+      id,
+      prompt: 'Ce mot commence-t-il par une lettre solaire ou lunaire ?',
+      text: word.indefinite.text,
+      choices: q.choices.map((c) => ({ id: c.id, label: c.label })),
+      correctId: q.correctId,
+      answer: `une ${q.choices.find((c) => c.id === q.correctId).label.toLowerCase()}. ${q.explanation}`,
+    };
+  }
+
+  if (collection === 'soundPairs') {
+    // Sans audio : on lit un mot de la paire minimale et on choisit sa translittération.
+    const pair = (content.soundPairs ?? []).find((p) => p.id === id);
+    const [target] = shuffle(pair.minimalPair, random);
+    return {
+      collection,
+      id,
+      prompt: 'Comment se lit ce mot ?',
+      text: target.text,
+      choices: shuffle(
+        pair.minimalPair.map((w) => ({
+          id: w.transliteration,
+          label: w.transliteration,
+          detail: w.translation,
+        })),
+        random,
+      ),
+      correctId: target.transliteration,
+      answer: `${target.transliteration} (« ${target.translation} »). ${pair.tip}`,
     };
   }
 

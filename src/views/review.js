@@ -6,6 +6,7 @@
 import { letters } from '../content/alphabet.js';
 import { harakat } from '../content/harakat.js';
 import { words } from '../content/words.js';
+import { soundPairs, sunMoonPool } from '../content/basics.js';
 import { choiceQuestion } from '../components/choiceQuestion.js';
 import { arabic, h, replace } from '../components/dom.js';
 import { noteEditor } from '../components/noteEditor.js';
@@ -14,10 +15,17 @@ import { recordItemAnswer } from '../core/progress.js';
 import { buildReviewQuestion, planReview } from '../core/review.js';
 import { getProgress, updateProgress } from '../store.js';
 
-const CONTENT = { letters, harakat, words };
+// v6 : s'y ajoutent les mots du classement solaire / lunaire et les paires de sons proches.
+const CONTENT = { letters, harakat, words, sunMoonPool, soundPairs };
 
 /** Libellé de chaque type d'élément. */
-const KIND_LABELS = { letters: 'Lettre', harakat: 'Signe', words: 'Mot' };
+const KIND_LABELS = {
+  letters: 'Lettre',
+  harakat: 'Signe',
+  words: 'Mot',
+  sunMoon: 'Solaire ou lunaire',
+  soundPairs: 'Sons proches',
+};
 
 /**
  * Nombre d'éléments à revoir (pour le bouton de l'accueil).
