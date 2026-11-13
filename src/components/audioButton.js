@@ -45,8 +45,12 @@ export function hasAudio(entry) {
   return audioExists(audioUrl(entry));
 }
 
-/** Sélecteur de vitesse : trois boutons, celui de la vitesse retenue est enfoncé. */
-function rateSelector() {
+/**
+ * Sélecteur de vitesse : trois boutons, celui de la vitesse retenue est enfoncé.
+ * v7 : exporté pour la lecture pas à pas, avec un rappel facultatif à chaque changement.
+ * @param {(rate: number) => void} [onChange]
+ */
+export function rateSelector(onChange = null) {
   const buttons = PLAYBACK_RATES.map((rate) =>
     h(
       'button',
@@ -58,6 +62,7 @@ function rateSelector() {
           updateProgress((p) => setPlaybackRate(p, rate));
           player.setRate(rate);
           for (const refresh of rateRefreshers) if (!refresh()) rateRefreshers.delete(refresh);
+          onChange?.(rate);
         },
       },
       formatRate(rate),

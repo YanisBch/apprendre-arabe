@@ -99,22 +99,58 @@
         {
           "text": "بِسْمِ",
           "transliteration": "bismi",
-          "note": "« bi » (par, au) + « ismi » (nom) : dans cette formule, l’alif de « ism » ne s’écrit pas."
+          "note": "« bi » (par, au) + « ismi » (nom) : dans cette formule, l’alif de « ism » ne s’écrit pas.",
+          "audio": "audio/fatiha/001-001-01.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "اللَّهِ",
           "transliteration": "llāhi",
-          "note": "Le nom d’Allah. Son alif initial (alif de liaison) ne se prononce pas après une voyelle ; le lām porte une shadda. Après un « i », ce lām se prononce léger."
+          "note": "Le nom d’Allah. Son alif initial (alif de liaison) ne se prononce pas après une voyelle ; le lām porte une shadda. Après un « i », ce lām se prononce léger.",
+          "audio": "audio/fatiha/001-001-02.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "الرَّحْمَـٰنِ",
           "transliteration": "r-raḥmāni",
-          "note": "Article « al- » devant une lettre dite solaire (r) : le lām ne se prononce pas et le rā’ est doublé (r-r). Le petit alif au-dessus du trait (alif suscrit) allonge le « a » : raḥmān."
+          "note": "Article « al- » devant une lettre dite solaire (r) : le lām ne se prononce pas et le rā’ est doublé (r-r). Le petit alif au-dessus du trait (alif suscrit) allonge le « a » : raḥmān.",
+          "audio": "audio/fatiha/001-001-03.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "الرَّحِيمِ",
           "transliteration": "r-raḥīm",
-          "note": "Même article assimilé (r-r). En fin de verset, on marque l’arrêt : la dernière voyelle ne se prononce pas (raḥīm)."
+          "note": "Même article assimilé (r-r). En fin de verset, on marque l’arrêt : la dernière voyelle ne se prononce pas (raḥīm).",
+          "audio": "audio/fatiha/001-001-04.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         }
       ],
       "transliteration": "bismi llāhi r-raḥmāni r-raḥīm",
@@ -159,22 +195,58 @@
             "fonction": "Sujet de la phrase nominale (mubtadaʾ), au cas sujet (marfūʿ).",
             "desinence": "damma",
             "statut": "a_valider"
-          }
+          },
+          "audio": "audio/fatiha/001-002-01.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "لِلَّهِ",
           "transliteration": "li-llāhi",
-          "note": "« li » (à, pour) + le nom d’Allah : l’alif d’Allah disparaît à l’écrit."
+          "note": "« li » (à, pour) + le nom d’Allah : l’alif d’Allah disparaît à l’écrit.",
+          "audio": "audio/fatiha/001-002-02.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "رَبِّ",
           "transliteration": "rabbi",
-          "note": "Mot déjà vu : rabbi, avec une shadda sur le bā’."
+          "note": "Mot déjà vu : rabbi, avec une shadda sur le bā’.",
+          "audio": "audio/fatiha/001-002-03.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "الْعَالَمِينَ",
           "transliteration": "l-ʿālamīn",
-          "note": "Article devant une lettre lunaire (ʿ) ; son alif ne se prononce pas car il suit une voyelle (liaison). Arrêt en fin de verset : ʿālamīn."
+          "note": "Article devant une lettre lunaire (ʿ) ; son alif ne se prononce pas car il suit une voyelle (liaison). Arrêt en fin de verset : ʿālamīn.",
+          "audio": "audio/fatiha/001-002-04.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         }
       ],
       "transliteration": "al-ḥamdu li-llāhi rabbi l-ʿālamīn",
@@ -214,12 +286,30 @@
         {
           "text": "الرَّحْمَـٰنِ",
           "transliteration": "ar-raḥmāni",
-          "note": "Article devant une lettre solaire (r) : le lām ne se prononce pas, le rā’ est doublé. Au début de la lecture, l’alif de l’article se prononce « a »."
+          "note": "Article devant une lettre solaire (r) : le lām ne se prononce pas, le rā’ est doublé. Au début de la lecture, l’alif de l’article se prononce « a ».",
+          "audio": "audio/fatiha/001-003-01.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "الرَّحِيمِ",
           "transliteration": "r-raḥīm",
-          "note": "Même article assimilé (r-r). Arrêt en fin de verset : raḥīm."
+          "note": "Même article assimilé (r-r). Arrêt en fin de verset : raḥīm.",
+          "audio": "audio/fatiha/001-003-02.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         }
       ],
       "transliteration": "ar-raḥmāni r-raḥīm",
@@ -259,12 +349,30 @@
         {
           "text": "مَالِكِ",
           "transliteration": "māliki",
-          "note": "māliki : le « a » est long (alif de prolongation)."
+          "note": "māliki : le « a » est long (alif de prolongation).",
+          "audio": "audio/fatiha/001-004-01.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "يَوْمِ",
           "transliteration": "yawmi",
-          "note": "Diphtongue « aw » : un wāw avec sukūn après une fatḥa (pas encore étudiée)."
+          "note": "Diphtongue « aw » : un wāw avec sukūn après une fatḥa (pas encore étudiée).",
+          "audio": "audio/fatiha/001-004-02.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "الدِّينِ",
@@ -275,7 +383,16 @@
             "desinence": "kasra",
             "statut": "a_valider",
             "note": "En fin de verset, on marque l’arrêt : la kasra ne se prononce pas (dīn)."
-          }
+          },
+          "audio": "audio/fatiha/001-004-03.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         }
       ],
       "transliteration": "māliki yawmi d-dīn",
@@ -315,22 +432,58 @@
         {
           "text": "إِيَّاكَ",
           "transliteration": "iyyāka",
-          "note": "Commence par un alif portant une hamza et une kasra (إِ) : « i ». Le yā’ porte une shadda : iyyā."
+          "note": "Commence par un alif portant une hamza et une kasra (إِ) : « i ». Le yā’ porte une shadda : iyyā.",
+          "audio": "audio/fatiha/001-005-01.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "نَعْبُدُ",
           "transliteration": "naʿbudu",
-          "note": "Mot déjà vu : naʿbudu (nous adorons)."
+          "note": "Mot déjà vu : naʿbudu (nous adorons).",
+          "audio": "audio/fatiha/001-005-02.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "وَإِيَّاكَ",
           "transliteration": "wa-iyyāka",
-          "note": "« wa » (et) + iyyāka."
+          "note": "« wa » (et) + iyyāka.",
+          "audio": "audio/fatiha/001-005-03.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "نَسْتَعِينُ",
           "transliteration": "nastaʿīn",
-          "note": "Arrêt en fin de verset : nastaʿīn."
+          "note": "Arrêt en fin de verset : nastaʿīn.",
+          "audio": "audio/fatiha/001-005-04.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         }
       ],
       "transliteration": "iyyāka naʿbudu wa-iyyāka nastaʿīn",
@@ -370,7 +523,16 @@
         {
           "text": "اهْدِنَا",
           "transliteration": "ihdinā",
-          "note": "L’alif initial (alif de liaison) se prononce « i » au début de la lecture : ihdinā."
+          "note": "L’alif initial (alif de liaison) se prononce « i » au début de la lecture : ihdinā.",
+          "audio": "audio/fatiha/001-006-01.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "الصِّرَاطَ",
@@ -380,12 +542,30 @@
             "fonction": "Second complément d’objet (mafʿūl bihi ṯānin) du verbe « ihdi » (guide-nous), au cas direct (manṣūb).",
             "desinence": "fatha",
             "statut": "a_valider"
-          }
+          },
+          "audio": "audio/fatiha/001-006-02.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         },
         {
           "text": "الْمُسْتَقِيمَ",
           "transliteration": "l-mustaqīm",
-          "note": "Article devant une lettre lunaire (m) : le lām se prononce. Arrêt en fin de verset : mustaqīm."
+          "note": "Article devant une lettre lunaire (m) : le lām se prononce. Arrêt en fin de verset : mustaqīm.",
+          "audio": "audio/fatiha/001-006-03.mp3",
+          "audioMeta": {
+            "source": "à renseigner",
+            "licence": {
+              "name": "à renseigner",
+              "status": "à valider"
+            }
+          },
+          "timing": null
         }
       ],
       "transliteration": "ihdinā ṣ-ṣirāṭa l-mustaqīm",
@@ -415,5 +595,15 @@
         "date": null
       }
     }
-  ]
+  ],
+  "wordTimings": {
+    "status": "à fournir",
+    "source": "",
+    "reciter": "",
+    "licence": {
+      "name": "",
+      "status": "à valider"
+    },
+    "note": "Minutage de chaque mot dans l’audio du verset (words[].timing, en secondes : { start, end }). Vide tant qu’aucun audio de récitateur n’est choisi : la lecture pas à pas avance alors à un rythme réglable, sans son."
+  }
 }

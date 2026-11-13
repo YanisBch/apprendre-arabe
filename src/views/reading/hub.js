@@ -50,6 +50,13 @@ export function readingHubView(container) {
         label: 'Lecture libre',
         description: 'Un verset en grand, à lire à son rythme, puis à marquer comme lu.',
       },
+      // v7
+      {
+        href: '#/lecture/ecouter',
+        label: 'Écouter et répéter',
+        description:
+          'Lecture pas à pas, mot en surbrillance, répétition en boucle et enregistrement de sa voix.',
+      },
     ],
     extra: h(
       'section',

@@ -658,6 +658,42 @@ nouvelles. La mention « non vérifié » s'affiche sur chaque fiche, leçon et 
 - La migration v5 → v6 conserve tout et ajoute les deux collections vides. La liste de départ
   de la migration v4 → v5 reste calculée sur les lettres, signes et mots seulement.
 
+## Version 7 : lecture, écoute et révision
+
+### 62. Lecture pas à pas sans audio ☐ (`src/core/readAlong.js`)
+
+- Aucun audio de récitateur ni minutage n'est fourni : la surbrillance avance seule. Durée
+  d'un mot à 1× : 280 ms par lettre, 700 ms au moins (`STEP_MS_PER_LETTER`, `STEP_MIN_MS`),
+  divisée par la vitesse (0,5× double la durée). Ce rythme est arbitraire : ce n'est **pas**
+  une récitation, et il ne tient compte ni des voyelles longues ni des règles de tajwīd. Un
+  avertissement le dit à l'écran.
+- **Compteur de répétitions** : il compte chaque passage lu en entier (avec ou sans boucle).
+  Il n'est remis à zéro que par le bouton « Remettre à zéro », pas en changeant de passage.
+- Un passage se choisit en touchant son premier puis son dernier mot.
+
+### 63. Minutage des mots ☐ (`fatiha.json → words[].timing`, `wordTimings`)
+
+- Quand l'audio d'un verset existera, la surbrillance suivra le temps de lecture : il faudra
+  le minutage de chaque mot pour **ce récitateur et cet enregistrement**. Source, récitateur et
+  licence sont à choisir (`wordTimings`), comme pour l'audio lui-même.
+- Un mot touché est alors lu dans l'audio du verset, du début à la fin de son minutage. Les
+  chemins `words[].audio` (placeholders) sont réservés à des fichiers mot par mot, non utilisés
+  pour l'instant.
+
+### 64. Enregistrements personnels ☐ (`src/core/recordings.js`, `components/recorder.js`)
+
+- Rangés dans IndexedDB, sur l'appareil seulement ; jamais envoyés, jamais exportés dans le
+  fichier JSON (trop volumineux). Un par verset : un nouvel essai remplace l'ancien.
+- Durée maximale : 3 minutes. Suppression avec confirmation.
+- **Aucune évaluation** de la prononciation : l'écran le dit.
+
+### 65. Champ « vérifié » ☐
+
+Le cahier des charges demande un champ `verifie` (nom, date) sur les entrées coraniques et les
+règles. Le champ `validation` (`status`, `reviewedBy`, `date`) existe déjà sur toutes ces
+entrées et déclenche déjà la mention « non vérifié » : il est réutilisé tel quel (choix validé
+avant la phase 1).
+
 ## Textes coraniques
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**

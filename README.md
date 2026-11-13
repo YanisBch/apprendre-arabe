@@ -27,6 +27,12 @@ compte, y compris hors ligne.
 - **Pratique (v5)** : lecture libre des versets (marqués comme lus), « Revoir les erreurs »
   depuis l'accueil (lettres, signes et mots ratés, en priorité), notes personnelles sur les
   lettres et les mots, sauvegardées avec la progression.
+- **Écouter et répéter (v7)** (`#/lecture/ecouter`) : un verset en graphie ʿUthmānī lu pas à
+  pas, le mot en cours en surbrillance ; un mot touché est lu seul ; répétition en boucle d'un
+  mot ou d'un passage court, avec un compteur remis à zéro à la demande ; vitesse 0,5× à 1×
+  appliquée aux mots et aux versets ; enregistrement de sa propre lecture au micro, gardé sur
+  l'appareil, à réécouter à côté du récitateur, et à supprimer. Sans audio de récitateur
+  (cas actuel), la surbrillance avance seule au rythme choisi.
 - **Écoute (v5)** : vitesse 0,5×, 0,75× ou 1× (retenue), lecture en boucle des versets, bouton
   lecture / arrêt. Voir [docs/audio.md](docs/audio.md).
 - **Bases des lettres (v6)** : un exemple pour chaque lettre ; la hamza et ses 5 formes
@@ -55,6 +61,7 @@ npm run dev        # serveur de développement : http://localhost:5173
 | Commande                                           | Rôle                                                                                   |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `npm run dev`                                      | serveur de développement avec rechargement automatique                                 |
+| `npm run dev:https`                                | même serveur, en HTTPS sur le réseau local (micro sur téléphone, voir plus bas)        |
 | `npm test`                                         | tests unitaires (Vitest)                                                               |
 | `npm run test:watch`                               | tests relancés à chaque modification                                                   |
 | `npm run lint`                                     | vérification du code (ESLint)                                                          |
@@ -68,6 +75,19 @@ npm run dev        # serveur de développement : http://localhost:5173
 
 Le service worker n'est actif qu'avec la version compilée (`npm run build` puis
 `npm run preview`). C'est avec elle qu'il faut tester le mode hors ligne.
+
+## Tester sur un téléphone (micro)
+
+Le navigateur n'autorise le micro qu'en HTTPS, ou sur `localhost`. Pour essayer
+l'enregistrement sur un téléphone relié au même réseau Wi-Fi que l'ordinateur :
+
+1. `npm run dev:https` : le serveur affiche une adresse « Network » (`https://192.168…:5173`).
+2. L'ouvrir sur le téléphone. Le certificat est auto-signé : accepter l'avertissement
+   (« Paramètres avancés » → « Continuer »). Il ne sert qu'à ce test, sur votre réseau.
+3. Lecture → Écouter et répéter → « ● Enregistrer », autoriser le micro, lire, « ■ Arrêter »,
+   réécouter, puis « Supprimer l'enregistrement ».
+
+Sur ordinateur, `npm run dev` (http://localhost:5173) suffit.
 
 ## Mode hors ligne
 
@@ -144,6 +164,8 @@ src/
 │   ├── quranText.js         lecture d'un fichier Tanzil, découpage d'un verset en mots (v5)
 │   ├── irab.js              iʿrāb : désinences, validation, analyses à valider (v5)
 │   ├── playback.js          écoute : vitesse retenue, boucle, lecteur unique (v5)
+│   ├── readAlong.js         lecture pas à pas : surbrillance, mot seul, boucle, compteur (v7)
+│   ├── recordings.js        enregistrements personnels : IndexedDB, format, erreurs (v7)
 │   ├── review.js            « revoir les erreurs » : série prioritaire et questions (v5)
 │   ├── freeReading.js       lecture libre : versets marqués comme lus (v5)
 │   ├── notes.js             notes personnelles sur les lettres et les mots (v5)
@@ -151,7 +173,8 @@ src/
 ├── content/               accès au contenu pour les vues (alphabet, harakat, words, fatiha, parcours)
 ├── views/                 un fichier par écran ; harakat/, reading/ (v2), grammar/ (v3) et
 │                          basics/ (v6, avec la série d'exercices commune session.js)
-├── components/            éléments réutilisables (DOM, audio, question à choix, indicateur…)
+├── components/            éléments réutilisables (DOM, audio, question à choix, indicateur,
+│                          enregistreur recorder.js en v7…)
 ├── styles/main.css        styles « mobile first », variables de couleurs, thème sombre
 ├── store.js               progression courante + sauvegarde automatique
 ├── router.js              routeur par hash (#/decouverte/ba, #/lecture/guidee…)
@@ -197,6 +220,14 @@ public/                    icônes, futurs fichiers audio
   **Exception : le texte coranique** (`text` et `textUthmani` des versets, exemples tirés de
   versets) est copié tel quel depuis Tanzil, sans normalisation. Pour le texte ʿUthmānī, la
   normalisation NFC modifierait 5 782 versets sur 6 236.
+- **Minutage des mots (v7)** : pour activer la surbrillance synchronisée avec un récitateur,
+  placer l'audio du verset (`audio`) et renseigner, pour chaque mot de `fatiha.json`,
+  `"timing": { "start": 0.0, "end": 0.8 }` (en secondes dans l'audio du verset), ainsi que
+  la provenance du minutage (`wordTimings` en tête du fichier). Tant qu'un seul mot n'a pas de
+  minutage, l'écran reste en mode pas à pas. Les chemins `words[].audio` sont réservés à
+  d'éventuels fichiers mot par mot.
+- **Vérification (`verifie`)** : le champ `validation` (`status`, `reviewedBy`, `date`) joue ce
+  rôle sur toutes les entrées, coraniques comprises ; aucun champ en double n'est ajouté.
 - **Iʿrāb (v5)** : sur un mot de `fatiha.json` (`words[]`), ajouter
   `"irab": { "fonction": "…", "desinence": "damma", "statut": "a_valider" }` (et une `note`
   facultative). Valeurs de `desinence` : voir `DESINENCES` dans `src/core/irab.js`. L'analyse
@@ -222,6 +253,11 @@ public/                    icônes, futurs fichiers audio
      et une migration (voir ci-dessous).
 
 ## Données enregistrées
+
+**Enregistrements personnels (v7)** : ils sont rangés à part, dans la base IndexedDB
+`apprendre-arabe-enregistrements` du navigateur (un enregistrement par verset, remplacé à
+chaque nouvel essai). Ils ne quittent jamais l'appareil et ne font pas partie de l'export JSON
+de la progression. Effacer les données du site dans le navigateur les supprime.
 
 La progression est stockée dans le `localStorage` du navigateur, sous la clé
 `apprendre-arabe:progress`. Rien n'est envoyé sur Internet.

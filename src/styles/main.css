@@ -1359,3 +1359,61 @@ main {
   border-color: var(--error);
   background: var(--error-bg);
 }
+
+/* ---------- v7 : écouter et répéter ---------- */
+
+.read-along {
+  line-height: 2.2;
+}
+
+.word-button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0 0.15em;
+  min-height: var(--touch);
+  cursor: pointer;
+}
+
+.word-button:hover {
+  background: var(--surface-2);
+}
+
+.word-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.word-button.in-range {
+  background: var(--surface-2);
+}
+
+.word-button.is-selected {
+  outline: 2px dashed var(--primary);
+}
+
+.word-button.is-current {
+  color: var(--on-primary);
+  background: var(--primary);
+}
+
+.current-word {
+  min-height: 1.5em;
+}
+
+.repeat-count {
+  font-weight: 600;
+  margin: 0;
+  align-self: center;
+}
+
+.btn-record[aria-pressed='true'] {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.my-recording {
+  width: 100%;
+}

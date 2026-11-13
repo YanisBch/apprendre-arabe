@@ -40,6 +40,7 @@ import { dictationView } from './views/reading/dictation.js';
 import { fatihaView } from './views/reading/fatiha.js';
 import { guidedReadingView } from './views/reading/guided.js';
 import { freeReadingView } from './views/reading/free.js';
+import { listenView } from './views/reading/listen.js';
 import { readingHubView } from './views/reading/hub.js';
 import { recognitionView } from './views/recognition.js';
 import { reviewView } from './views/review.js';
@@ -146,6 +147,14 @@ const routes = [
     pattern: '/lecture/libre/:id',
     view: freeReadingView,
     title: 'Lecture libre',
+    nav: 'reading',
+  },
+  // Écouter et répéter (v7)
+  { pattern: '/lecture/ecouter', view: listenView, title: 'Écouter et répéter', nav: 'reading' },
+  {
+    pattern: '/lecture/ecouter/:id',
+    view: listenView,
+    title: 'Écouter et répéter',
     nav: 'reading',
   },
   // Module Grammaire (v3)

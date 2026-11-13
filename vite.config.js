@@ -1,18 +1,23 @@
 // Configuration de Vite (serveur de développement, compilation),
 // de la PWA (manifeste et service worker) et de Vitest (tests).
+import basicSsl from '@vitejs/plugin-basic-ssl';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { localAudio } from './tools/vite-plugin-local-audio.js';
 
 const THEME_COLOR = '#0d6b5b';
 
-export default defineConfig({
+// v7 : `npm run dev:https` (mode « https ») sert l'application en HTTPS sur le réseau local,
+// avec un certificat auto-signé, pour tester le micro sur un téléphone (le navigateur
+// n'autorise le micro qu'en HTTPS, ou sur localhost).
+export default defineConfig(({ mode }) => ({
   // Chemins relatifs : l'application peut être publiée dans un sous-dossier
   // (ex. GitHub Pages) sans modifier la configuration.
   base: './',
   plugins: [
     // Audio provisoire (usage local) : servi en développement seulement, jamais compilé.
     localAudio(),
+    mode === 'https' && basicSsl(),
     VitePWA({
       // Service worker écrit à la main (src/sw.js), dans lequel le plugin injecte
       // la liste des fichiers à mettre en cache.
@@ -56,4 +61,4 @@ export default defineConfig({
     include: ['src/**/*.test.js', 'tools/**/*.test.js'],
     environment: 'node',
   },
-});
+}));

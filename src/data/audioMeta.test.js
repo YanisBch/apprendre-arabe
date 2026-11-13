@@ -27,7 +27,8 @@ const files = {
   'alphabet.json': [alphabet, 28],
   'harakat.json': [harakat, 11],
   'words.json': [words, 35],
-  'fatiha.json': [fatiha, 6],
+  // v7 : 6 versets + 20 mots (lecture mot par mot, fichiers à fournir).
+  'fatiha.json': [fatiha, 26],
   'grammar/rules.json': [rules, 18],
   'grammar/nouns.json': [nouns, 38],
   'grammar/pronouns.json': [pronouns, 8],
