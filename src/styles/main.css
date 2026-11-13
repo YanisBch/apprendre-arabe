@@ -1781,3 +1781,24 @@ kbd {
 .word-button[data-mastery='mastered'] {
   box-shadow: inset 0 -3px 0 var(--success);
 }
+
+/* Légende des traits sous les mots (écouter et répéter). */
+.legend-underline {
+  justify-content: center;
+}
+
+.legend-underline li::before {
+  height: 0.2rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--border);
+  vertical-align: 0.2rem;
+}
+
+.legend-underline .learning::before {
+  background: var(--learning);
+}
+
+.legend-underline .mastered::before {
+  background: var(--success);
+}

@@ -5,6 +5,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import data from './fatiha.json';
+import wordsData from './words.json';
 
 const SOURCE_SHA256 = {
   1: '2e09e3328384d3102bb02102606527c612df771f3b86ffd244f6abe1c83de6a4',
@@ -56,5 +57,27 @@ describe('fatiha.json', () => {
         expect(v.validation.date).toBeTruthy();
       }
     });
+  });
+});
+
+// v9 : un mot du verset peut être relié à un mot du vocabulaire (`wordId`) pour partager son
+// état de maîtrise (décision 76). Le lien doit désigner un mot qui existe et qui s'écrit avec
+// les mêmes lettres (sans les signes ni l'article al-).
+describe('liens vers le vocabulaire (wordId)', () => {
+  const skeleton = (text) =>
+    text
+      .normalize('NFC')
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+      .replace(/^ال/, '');
+  const vocabulary = new Map(wordsData.words.map((w) => [w.id, w]));
+  const linked = verses.flatMap((v) => v.words.filter((w) => w.wordId));
+
+  it('5 mots reliés, chacun à un mot existant, écrit avec les mêmes lettres', () => {
+    expect(linked.map((w) => w.wordId)).toEqual(['rahim', 'rabbi', 'rahim', 'nabudu', 'sirat']);
+    for (const w of linked) {
+      const word = vocabulary.get(w.wordId);
+      expect(word, w.wordId).toBeTruthy();
+      expect(skeleton(w.text), w.wordId).toBe(skeleton(word.text));
+    }
   });
 });

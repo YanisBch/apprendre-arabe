@@ -141,6 +141,7 @@
         {
           "text": "الرَّحِيمِ",
           "transliteration": "r-raḥīm",
+          "wordId": "rahim",
           "note": "Même article assimilé (r-r). En fin de verset, on marque l’arrêt : la dernière voyelle ne se prononce pas (raḥīm).",
           "audio": "audio/fatiha/001-001-04.mp3",
           "audioMeta": {
@@ -223,6 +224,7 @@
         {
           "text": "رَبِّ",
           "transliteration": "rabbi",
+          "wordId": "rabbi",
           "note": "Mot déjà vu : rabbi, avec une shadda sur le bā’.",
           "audio": "audio/fatiha/001-002-03.mp3",
           "audioMeta": {
@@ -300,6 +302,7 @@
         {
           "text": "الرَّحِيمِ",
           "transliteration": "r-raḥīm",
+          "wordId": "rahim",
           "note": "Même article assimilé (r-r). Arrêt en fin de verset : raḥīm.",
           "audio": "audio/fatiha/001-003-02.mp3",
           "audioMeta": {
@@ -446,6 +449,7 @@
         {
           "text": "نَعْبُدُ",
           "transliteration": "naʿbudu",
+          "wordId": "nabudu",
           "note": "Mot déjà vu : naʿbudu (nous adorons).",
           "audio": "audio/fatiha/001-005-02.mp3",
           "audioMeta": {
@@ -537,6 +541,7 @@
         {
           "text": "الصِّرَاطَ",
           "transliteration": "ṣ-ṣirāṭa",
+          "wordId": "sirat",
           "note": "Article devant une lettre solaire (ṣ) : assimilé (ṣ-ṣ). Mot déjà vu : ṣirāṭ.",
           "irab": {
             "fonction": "Second complément d’objet (mafʿūl bihi ṯānin) du verbe « ihdi » (guide-nous), au cas direct (manṣūb).",

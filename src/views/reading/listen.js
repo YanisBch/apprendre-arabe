@@ -4,11 +4,16 @@
 // s'enregistrer et se réécouter à côté du récitateur.
 // Tant qu'aucun audio de récitateur (avec le minutage des mots) n'est fourni, la surbrillance
 // avance seule, au rythme choisi : c'est un guide pour lire, pas une récitation.
+// v9 : chaque mot porte un trait à la couleur de son état de maîtrise ; un mot touché s'affiche
+// dans l'encart « Ce mot », avec « Je le connais » / « Je ne le connais pas encore ». Un mot
+// relié au vocabulaire (`wordId`) partage l'état de la lecture guidée ; les autres sont suivis
+// à part, par leur position dans le verset (voir core/wordMastery.js, décision 76).
 
 import { audioUrl } from '../../content/alphabet.js';
 import { source, surah, verses } from '../../content/fatiha.js';
 import { audioButton, hasAudio, rateSelector, stopAudio } from '../../components/audioButton.js';
 import { arabic, h, replace } from '../../components/dom.js';
+import { masteryControl } from '../../components/masteryControl.js';
 import { recorderPanel } from '../../components/recorder.js';
 import { verificationBadge } from '../../components/verificationBadge.js';
 import { getPlaybackRate } from '../../core/playback.js';
@@ -25,6 +30,12 @@ import {
   stepArabicScale,
 } from '../../core/preferences.js';
 import { bindShortcuts } from '../../core/shortcuts.js';
+import {
+  MASTERY_LABELS,
+  quranWordKey,
+  vocabularyKey,
+  wordMasteryStatus,
+} from '../../core/wordMastery.js';
 import { getProgress, updateProgress } from '../../store.js';
 
 /** @type {import('../../router.js').View} */
@@ -70,6 +81,15 @@ export function listenView(container, { id } = {}) {
     render();
   });
 
+  /**
+   * v9 : clé d'historique du mot à la position i (mot du vocabulaire, ou mot du verset).
+   * @param {number} i
+   */
+  const masteryKey = (i) => {
+    const wordId = verse.words[i]?.wordId;
+    return wordId ? vocabularyKey(wordId) : quranWordKey(verse.id, i);
+  };
+
   function render() {
     const selection = { active: false, from: null };
 
@@ -77,16 +97,46 @@ export function listenView(container, { id } = {}) {
     const wordButtons = words.map((text, i) =>
       h(
         'button',
-        {
-          class: 'word-button',
-          type: 'button',
-          lang: 'ar',
-          'aria-label': `Mot ${i + 1} : ${verse.words[i]?.transliteration ?? ''}`,
-          onclick: () => onWordTap(i),
-        },
+        { class: 'word-button', type: 'button', lang: 'ar', onclick: () => onWordTap(i) },
         text,
       ),
     );
+    // v9 : état de maîtrise de chaque mot (trait de couleur et nom accessible).
+    function showMastery() {
+      wordButtons.forEach((button, i) => {
+        const status = wordMasteryStatus(getProgress(), masteryKey(i));
+        button.dataset.mastery = status;
+        button.setAttribute(
+          'aria-label',
+          `Mot ${i + 1} : ${verse.words[i]?.transliteration ?? ''}, ${MASTERY_LABELS[status].toLowerCase()}`,
+        );
+      });
+    }
+    showMastery();
+
+    // v9 : le dernier mot touché, avec son état et l'auto-évaluation.
+    const wordPanel = h(
+      'div',
+      { class: 'stack' },
+      h('p', { class: 'muted' }, 'Touchez un mot pour le lire seul et dire si vous le connaissez.'),
+    );
+    function showWordPanel(i) {
+      const word = verse.words[i];
+      const label = word?.transliteration ?? `mot ${i + 1}`;
+      wordPanel.replaceChildren(
+        h(
+          'p',
+          { class: 'center' },
+          arabic('span', words[i], { class: 'vocalized-inline' }),
+          ' — ',
+          h('span', { class: 'translit reading' }, label),
+        ),
+        word?.wordId
+          ? h('p', { class: 'muted small center' }, 'Même état que dans la lecture guidée.')
+          : null,
+        masteryControl(masteryKey(i), { label, onChange: showMastery }),
+      );
+    }
     const verseLine = arabic('p', '', { class: 'verse-text vocalized read-along' });
     wordButtons.forEach((button, i) => {
       if (i > 0) verseLine.append(' ');
@@ -129,6 +179,7 @@ export function listenView(container, { id } = {}) {
       }
       stopAudio();
       reader.playWord(i);
+      showWordPanel(i);
     }
 
     function setSelecting(active) {
@@ -290,13 +341,25 @@ export function listenView(container, { id } = {}) {
         { class: 'card stack center', 'aria-label': 'Verset' },
         verseLine,
         currentWord,
-        h('p', { class: 'muted' }, 'Touchez un mot pour le lire seul.'),
+        h(
+          'ul',
+          { class: 'legend legend-underline', 'aria-label': 'Légende : maîtrise des mots' },
+          h('li', { class: 'new' }, MASTERY_LABELS.new),
+          h('li', { class: 'learning' }, MASTERY_LABELS.learning),
+          h('li', { class: 'mastered' }, MASTERY_LABELS.mastered),
+        ),
         verificationBadge(verse),
         h(
           'p',
           { class: 'muted source-credit' },
           `Texte : ${source.name}, graphie ʿUthmānī, reproduit sans modification.`,
         ),
+      ),
+      h(
+        'section',
+        { class: 'card stack', 'aria-labelledby': 'word-title' },
+        h('h2', { id: 'word-title' }, 'Ce mot'),
+        wordPanel,
       ),
       h(
         'section',
