@@ -9,9 +9,12 @@ import './styles/main.css';
 import { stopAudio } from './components/audioButton.js';
 import { arabic, h } from './components/dom.js';
 import { mountStorageAlert } from './components/storageAlert.js';
+import { applyPreferences } from './core/preferences.js';
+import { getProgress } from './store.js';
 import { startRouter } from './router.js';
 import { alphabetHubView } from './views/alphabetHub.js';
 import { backupView } from './views/backup.js';
+import { settingsView } from './views/settings.js';
 import {
   classificationView,
   hamzaView,
@@ -68,6 +71,8 @@ const routes = [
   { pattern: '/revoir', view: reviewView, title: 'Revoir les erreurs', nav: 'home' },
   // Sauvegarde (v5)
   { pattern: '/sauvegarde', view: backupView, title: 'Sauvegarde', nav: 'home' },
+  // Réglages (v8)
+  { pattern: '/reglages', view: settingsView, title: 'Réglages', nav: 'home' },
   // Module Alphabet (v1)
   { pattern: '/alphabet', view: alphabetHubView, title: 'Alphabet', nav: 'alphabet' },
   { pattern: '/decouverte', view: discoveryStartView, title: 'Découverte', nav: 'alphabet' },
@@ -201,6 +206,9 @@ const NAV_ITEMS = [
   { id: 'grammar', href: '#/grammaire', icon: 'ال', label: 'Grammaire', arabicIcon: true },
 ];
 
+// v8 : thème et taille du texte arabe choisis, appliqués avant le premier affichage.
+applyPreferences(getProgress());
+
 const main = h('main', { id: 'main' });
 // v8 : emplacement du bandeau d'alerte du stockage, au-dessus de chaque écran.
 const storageAlertSlot = h('div', { class: 'storage-alert-slot' });
@@ -215,23 +223,31 @@ const navLinks = NAV_ITEMS.map((item) =>
   ),
 );
 
-document
-  .querySelector('#app')
-  .replaceChildren(
+document.querySelector('#app').replaceChildren(
+  h(
+    'header',
+    { class: 'app-header' },
     h(
-      'header',
-      { class: 'app-header' },
+      'div',
+      { class: 'app-header-inner' },
       h(
         'a',
         { class: 'brand', href: '#/' },
         arabic('span', 'ا ب ت', { 'aria-hidden': 'true' }),
         h('span', null, 'Apprendre l’arabe'),
       ),
+      // v8 : réglages (thème, taille du texte arabe, raccourcis)
+      h(
+        'a',
+        { class: 'settings-link', href: '#/reglages', 'aria-label': 'Réglages', title: 'Réglages' },
+        h('span', { 'aria-hidden': 'true' }, '⚙'),
+      ),
     ),
-    storageAlertSlot,
-    main,
-    h('nav', { class: 'bottom-nav', 'aria-label': 'Navigation principale' }, navLinks),
-  );
+  ),
+  storageAlertSlot,
+  main,
+  h('nav', { class: 'bottom-nav', 'aria-label': 'Navigation principale' }, navLinks),
+);
 
 const refreshStorageAlert = mountStorageAlert(storageAlertSlot);
 

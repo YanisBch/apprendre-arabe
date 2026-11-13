@@ -18,6 +18,13 @@ import { createReadAlong, isTimingComplete } from '../../core/readAlong.js';
 import { recordingKey } from '../../core/recordings.js';
 import { splitQuranWords } from '../../core/quranText.js';
 import { navigate } from '../../router.js';
+import {
+  formatScale,
+  getArabicScale,
+  applyPreferences,
+  stepArabicScale,
+} from '../../core/preferences.js';
+import { bindShortcuts } from '../../core/shortcuts.js';
 import { getProgress, updateProgress } from '../../store.js';
 
 /** @type {import('../../router.js').View} */
@@ -28,12 +35,15 @@ export function listenView(container, { id } = {}) {
     return undefined;
   }
   const verse = verses[index];
+  const previous = verses[index - 1];
+  const next = verses[index + 1];
   const words = splitQuranWords(verse.textUthmani ?? verse.text);
   let reader = null;
   let recorder = null;
   let unsubscribe = null;
   let destroyed = false;
   let stopTracking = null;
+  let unbindKeys = null;
   let playingSince = null;
 
   function flushListening() {
@@ -180,6 +190,51 @@ export function listenView(container, { id } = {}) {
     );
 
     unsubscribe = reader.subscribe(update);
+    // v8 : raccourcis clavier (ordinateur).
+    unbindKeys = bindShortcuts({
+      toggle: () => {
+        stopAudio();
+        reader.toggle();
+      },
+      next: () => next && navigate(`/lecture/ecouter/${next.id}`),
+      previous: () => previous && navigate(`/lecture/ecouter/${previous.id}`),
+      repeat: () => reader.setLoop(!reader.getState().loop),
+    });
+    // v8 : taille du texte arabe, sans quitter l'écran.
+    const scaleLabel = h('span', { class: 'muted', 'aria-live': 'polite' });
+    const showScale = () => (scaleLabel.textContent = formatScale(getArabicScale(getProgress())));
+    const scaleStep = (direction) => {
+      updateProgress((p) => stepArabicScale(p, direction));
+      applyPreferences(getProgress());
+      showScale();
+    };
+    showScale();
+    const sizeControls = h(
+      'div',
+      { class: 'row wrap', role: 'group', 'aria-label': 'Taille du texte arabe' },
+      h('span', { class: 'muted' }, 'Taille du texte :'),
+      h(
+        'button',
+        {
+          class: 'rate-option',
+          type: 'button',
+          'aria-label': 'Texte arabe plus petit',
+          onclick: () => scaleStep(-1),
+        },
+        'A−',
+      ),
+      scaleLabel,
+      h(
+        'button',
+        {
+          class: 'rate-option',
+          type: 'button',
+          'aria-label': 'Texte arabe plus grand',
+          onclick: () => scaleStep(1),
+        },
+        'A+',
+      ),
+    );
     // v8 : temps de lecture pas à pas (ou d'écoute), ajouté au journal d'activité.
     stopTracking = reader.subscribe((state) => {
       if (state.playing && playingSince === null) playingSince = Date.now();
@@ -214,8 +269,6 @@ export function listenView(container, { id } = {}) {
     );
     recorder = recorderPanel(recordingKey('verse', verse.id));
 
-    const previous = verses[index - 1];
-    const next = verses[index + 1];
     const stepsMode = reader.getState().mode === 'steps';
 
     replace(
@@ -251,6 +304,20 @@ export function listenView(container, { id } = {}) {
         h('div', { class: 'row wrap' }, playButton, loopButton),
         h('p', { class: 'muted' }, 'Vitesse :'),
         rateSelector((rate) => reader.setRate(rate)),
+        sizeControls,
+        h(
+          'p',
+          { class: 'muted shortcut-hint' },
+          'Clavier : ',
+          h('kbd', null, 'Espace'),
+          ' lecture ou pause · ',
+          h('kbd', null, '←'),
+          ' ',
+          h('kbd', null, '→'),
+          ' verset précédent ou suivant · ',
+          h('kbd', null, 'R'),
+          ' répétition.',
+        ),
       ),
       h(
         'section',
@@ -301,6 +368,7 @@ export function listenView(container, { id } = {}) {
     unsubscribe?.();
     flushListening();
     stopTracking?.();
+    unbindKeys?.();
     reader?.destroy();
     recorder?.destroy();
   };

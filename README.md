@@ -41,6 +41,9 @@ compte, y compris hors ligne.
   la lecture d'un verset ; notes de prononciation qui font revenir les mots concernés en
   premier ; statistiques par semaine (`#/statistiques`) ; mode mémorisation (un mot masqué
   de plus à chaque tour).
+- **Confort (v8)** : réglages (`#/reglages`, ⚙ en haut à droite) du thème (comme l'appareil,
+  clair, sombre) et de la taille du texte arabe (85 % à 175 %) ; raccourcis clavier sur
+  ordinateur : Espace (lecture ou pause), ← → (verset précédent ou suivant), R (répétition).
 - **Écoute (v5)** : vitesse 0,5×, 0,75× ou 1× (retenue), lecture en boucle des versets, bouton
   lecture / arrêt. Voir [docs/audio.md](docs/audio.md).
 - **Bases des lettres (v6)** : un exemple pour chaque lettre ; la hamza et ses 5 formes
@@ -188,6 +191,8 @@ src/
 │   ├── quranText.js         lecture d'un fichier Tanzil, découpage d'un verset en mots (v5)
 │   ├── irab.js              iʿrāb : désinences, validation, analyses à valider (v5)
 │   ├── playback.js          écoute : vitesse retenue, boucle, lecteur unique (v5)
+│   ├── preferences.js       thème et taille du texte arabe (v8)
+│   ├── shortcuts.js         raccourcis clavier des écrans de lecture (v8)
 │   ├── storageQuota.js      place occupée, alerte « stockage presque plein » (v8)
 │   ├── activity.js          journal d'activité et statistiques par semaine (v8)
 │   ├── notebook.js          carnet de révision, mots prioritaires (notes) (v8)
@@ -313,10 +318,13 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
   "mistakes": { "letters:ba": { "since": 1794222779633, "streak": 0 } },
   "notes": { "letters:ba": { "text": "Je confonds avec tā'.", "updatedAt": 1794222779633 } },
   "versesRead": { "1-1": 1794222779633 },
-  "preferences": { "playbackRate": 1 },
+  "preferences": { "playbackRate": 1, "theme": "dark", "arabicScale": 1.3 },
   "activity": { "2026-11-13": { "words": 12, "verses": ["1-2"], "listeningMs": 95000 } }
 }
 ```
+
+v8 : `preferences.theme` (« system », « light », « dark ») et `preferences.arabicScale`
+(taille du texte arabe), facultatifs.
 
 v8 : `verses` (versets du carnet de révision, en répétition espacée) et `activity` (pour
 chaque jour : mots lus, versets travaillés, temps d'écoute, en ms).

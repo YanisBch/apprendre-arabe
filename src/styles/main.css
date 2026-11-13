@@ -32,12 +32,15 @@
   --touch: 3rem; /* 48 px : taille minimale d'une zone tactile */
   --nav-height: 4rem;
   --max-width: 40rem;
+  --arabic-scale: 1; /* v8 : taille du texte arabe, réglable (core/preferences.js) */
 
   color-scheme: light dark;
 }
 
+/* Thème sombre : suit le réglage du système, sauf si l'apprenant a choisi un thème (v8,
+   attribut data-theme posé sur <html> par core/preferences.js). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #12161a;
     --surface: #1b2127;
     --surface-2: #242b33;
@@ -55,6 +58,30 @@
     --learning-bg: #3a2e12;
     --focus: #8ab4ff;
   }
+}
+
+:root[data-theme='dark'] {
+  --bg: #12161a;
+  --surface: #1b2127;
+  --surface-2: #242b33;
+  --text: #eef1f4;
+  --muted: #a9b4c0;
+  --border: #36404b;
+  --primary: #4cc9ae;
+  --primary-hover: #6fd8c1;
+  --on-primary: #08201b;
+  --success: #6ad48f;
+  --success-bg: #173322;
+  --error: #ff8a80;
+  --error-bg: #3a1a18;
+  --learning: #f2c260;
+  --learning-bg: #3a2e12;
+  --focus: #8ab4ff;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 /* ---------- Base ---------- */
@@ -1549,4 +1576,89 @@ main {
 
 .storage-alert p {
   margin: 0 0 0.5rem;
+}
+
+/* ---------- v8 : taille du texte arabe ---------- */
+
+/* Agrandit tout bloc de texte arabe de l'écran (pas ceux imbriqués, pour ne pas multiplier),
+   en gardant ses proportions ; l'en-tête et la barre de navigation ne changent pas. */
+main .ar:not(.ar .ar) {
+  zoom: var(--arabic-scale);
+}
+
+.settings-preview {
+  font-size: 2rem;
+  text-align: center;
+  margin: 0.5rem 0;
+}
+
+.app-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.app-header-inner .brand {
+  margin: 0;
+}
+
+.settings-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.4rem;
+}
+
+.settings-link:hover {
+  background: var(--surface-2);
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.75rem;
+  margin: 0;
+}
+
+.shortcuts dt {
+  font-weight: 600;
+}
+
+.shortcuts dd {
+  margin: 0;
+}
+
+kbd {
+  font-family: var(--font-ui);
+  font-size: 0.85em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 0.3rem;
+  padding: 0 0.35em;
+  background: var(--surface);
+}
+
+/* Aide des raccourcis : seulement sur un appareil avec souris (ordinateur). */
+.shortcut-hint {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shortcut-hint {
+    display: block;
+  }
+}
+
+/* Les 4 formes d'une lettre : 4 colonnes à la taille normale, moins quand le texte arabe est
+   agrandi (sinon une forme large, comme ـص, déborde de sa case). */
+.forms {
+  grid-template-columns: repeat(auto-fit, minmax(calc(4.25rem * var(--arabic-scale)), 1fr));
 }

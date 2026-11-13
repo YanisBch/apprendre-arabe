@@ -809,6 +809,23 @@ avant la phase 1).
   et avant le dernier import, avec leur taille, et permet de les supprimer (après
   confirmation) pour libérer de la place.
 
+### 75. Confort de lecture ☐ (`src/core/preferences.js`, `src/core/shortcuts.js`, `#/reglages`)
+
+- **Thème** : « Comme l'appareil » (par défaut), « Clair » ou « Sombre », choisi dans
+  Réglages (⚙ en haut à droite). Le thème sombre reprend les couleurs déjà prévues (contraste
+  AA visé).
+- **Taille du texte arabe** : de 85 % à 175 %, dans Réglages ou par A− / A+ sur l'écran
+  « Écouter et répéter ». Elle s'applique à tout le texte arabe des écrans (pas à l'en-tête ni
+  à la barre du bas). Les 4 formes d'une lettre passent sur 3 puis 2 colonnes quand le texte
+  est agrandi. Vérifié sans débordement à 175 % sur un écran de téléphone (375 px).
+- Thème et taille sont rangés dans les préférences de la progression (exportées avec elle),
+  sans changement de format : une progression qui ne les a pas utilise les valeurs par défaut.
+- **Raccourcis clavier** (ordinateur), dans « Écouter et répéter » : Espace (lecture ou
+  pause), → ou N (verset suivant), ← ou P (verset précédent), R (répétition en boucle) ; dans
+  « Lecture libre » : verset suivant et précédent. **À valider** : → mène au verset suivant,
+  comme les boutons de l'écran, bien que le texte arabe se lise de droite à gauche.
+  Ignorés pendant une saisie ; l'aide n'apparaît que sur un appareil avec souris.
+
 ## Textes coraniques
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**

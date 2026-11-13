@@ -14,6 +14,7 @@ import {
   verseReadAt,
 } from '../../core/freeReading.js';
 import { navigate } from '../../router.js';
+import { bindShortcuts } from '../../core/shortcuts.js';
 import { getProgress, updateProgress } from '../../store.js';
 
 const verseIds = verses.map((v) => v.id);
@@ -113,4 +114,9 @@ export function freeReadingView(container, { id } = {}) {
   }
 
   render();
+  // v8 : raccourcis clavier (ordinateur) : verset suivant et précédent.
+  return bindShortcuts({
+    next: () => next && navigate(`/lecture/libre/${next.id}`),
+    previous: () => previous && navigate(`/lecture/libre/${previous.id}`),
+  });
 }
