@@ -1662,3 +1662,122 @@ kbd {
 .forms {
   grid-template-columns: repeat(auto-fit, minmax(calc(4.25rem * var(--arabic-scale)), 1fr));
 }
+
+/* ---------- v9 : maîtrise d'un mot ---------- */
+
+.mastery-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.mastery-badge[data-status='learning'] {
+  border-color: var(--learning);
+  background: var(--learning-bg);
+  color: var(--learning);
+}
+
+.mastery-badge[data-status='mastered'] {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.mastery-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.mastery-control.compact {
+  align-items: flex-start;
+  margin: 0.35rem 0 0;
+}
+
+.mastery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.mastery-control.compact .mastery-actions {
+  justify-content: flex-start;
+}
+
+.mastery-button {
+  min-height: var(--touch);
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mastery-button:hover {
+  border-color: var(--primary);
+}
+
+.mastery-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.mastery-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.mastery-summary li {
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.mastery-summary li[data-status='learning'] {
+  border-color: var(--learning);
+  background: var(--learning-bg);
+}
+
+.mastery-summary li[data-status='mastered'] {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.mastery-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.mastery-list li + li {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+/* Écouter et répéter : un trait sous chaque mot, à la couleur de son état. */
+.word-button[data-mastery='learning'] {
+  box-shadow: inset 0 -3px 0 var(--learning);
+}
+
+.word-button[data-mastery='mastered'] {
+  box-shadow: inset 0 -3px 0 var(--success);
+}

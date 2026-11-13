@@ -3,6 +3,9 @@
 //     du mot entier ; le mot entre alors dans les révisions.
 //   - Mot déjà lu : « Comment se lit ce mot ? » parmi 4 propositions (réponse suivie
 //     par la répétition espacée), puis la décomposition est proposée.
+//   - v9 : l'état de maîtrise du mot (pas encore vu, en cours, maîtrisé) s'affiche après la
+//     découverte et après chaque réponse, avec « Je le connais » / « Je ne le connais pas
+//     encore » ; l'écran de résultat en fait le récapitulatif (voir core/wordMastery.js).
 
 import { getLetter } from '../../content/alphabet.js';
 import { getHaraka } from '../../content/harakat.js';
@@ -12,12 +15,19 @@ import { verificationBadge } from '../../components/verificationBadge.js';
 import { noteEditor } from '../../components/noteEditor.js';
 import { arabic, h, replace } from '../../components/dom.js';
 import { choiceQuestion } from '../../components/choiceQuestion.js';
+import { masteryControl, masterySummary } from '../../components/masteryControl.js';
 import { segmentedWord } from '../../components/segmentedWord.js';
 import { getStates, markItemSeen, recordItemAnswer } from '../../core/progress.js';
 import { notedWordIds } from '../../core/notebook.js';
 import { buildGuidedSteps, buildReadingChoices, describeSegment } from '../../core/reading.js';
 import { planSession } from '../../core/spacedRepetition.js';
 import { canReadWords } from '../../core/unlocks.js';
+import {
+  MASTERY_CORRECT_ANSWERS,
+  MASTERY_MIN_DAYS,
+  summarizeWordMastery,
+  vocabularyKey,
+} from '../../core/wordMastery.js';
 import { getProgress, updateProgress } from '../../store.js';
 import { renderLocked } from '../locked.js';
 
@@ -136,6 +146,7 @@ export function guidedReadingView(container) {
         h('p', { class: 'translation' }, `« ${word.translation} »`),
         verificationBadge(word),
         audioButton(word),
+        masteryControl(vocabularyKey(word.id), { label: word.transliteration }),
         noteEditor('words', word.id),
       ),
       h(
@@ -167,6 +178,7 @@ export function guidedReadingView(container) {
             h('p', { class: 'translation' }, `« ${word.translation} »`),
             verificationBadge(word),
             audioButton(word),
+            masteryControl(vocabularyKey(word.id), { label: word.transliteration }),
             noteEditor('words', word.id),
             h(
               'button',
@@ -202,6 +214,12 @@ export function guidedReadingView(container) {
     const reviews = results.filter((r) => !r.isNew);
     const discovered = results.filter((r) => r.isNew);
     const mistakes = reviews.filter((r) => !r.isCorrect);
+    // v9 : récapitulatif de la maîtrise sur tous les mots, mis à jour après une auto-évaluation.
+    const summarySlot = h('div');
+    const showSummary = () =>
+      summarySlot.replaceChildren(masterySummary(summarizeWordMastery(getProgress(), wordIds)));
+    showSummary();
+    const sessionWords = [...new Map(results.map((r) => [r.word.id, r.word])).values()];
     replace(
       container,
       h(
@@ -233,6 +251,37 @@ export function guidedReadingView(container) {
         ],
         h('button', { class: 'btn btn-primary', type: 'button', onclick: start }, 'Nouvelle série'),
         h('a', { class: 'btn', href: '#/lecture' }, 'Retour à la lecture'),
+      ),
+      h(
+        'section',
+        { class: 'card stack', 'aria-labelledby': 'mastery-title' },
+        h('h2', { id: 'mastery-title' }, 'Maîtrise des mots'),
+        h(
+          'p',
+          { class: 'muted small' },
+          `Sur les ${wordIds.length} mots. Un mot est maîtrisé après ${MASTERY_CORRECT_ANSWERS} bonnes réponses sans erreur, sur au moins ${MASTERY_MIN_DAYS} jours différents.`,
+        ),
+        summarySlot,
+        sessionWords.length > 0 && [
+          h('h3', null, 'Les mots de cette série'),
+          h(
+            'ul',
+            { class: 'mastery-list' },
+            sessionWords.map((word) =>
+              h(
+                'li',
+                null,
+                arabic('span', word.text, { class: 'vocalized-inline' }),
+                ` — ${word.transliteration} (« ${word.translation} »)`,
+                masteryControl(vocabularyKey(word.id), {
+                  label: word.transliteration,
+                  compact: true,
+                  onChange: showSummary,
+                }),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

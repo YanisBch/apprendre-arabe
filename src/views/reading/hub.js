@@ -1,19 +1,20 @@
 // Page du module Lecture : indicateur des mots, exercices et liste des mots.
+// v9 : la couleur de chaque mot de la liste suit son état de maîtrise (historique des réponses,
+// voir core/wordMastery.js) ; l'indicateur, lui, reste celui du parcours (niveau ≥ 4).
 
 import { words, wordIds } from '../../content/words.js';
 import { arabic, h } from '../../components/dom.js';
-import { computeCollectionStats, getStates, letterStatus } from '../../core/progress.js';
+import { computeCollectionStats } from '../../core/progress.js';
 import { MIN_WORDS_FOR_DICTATION, canDictate, canReadWords } from '../../core/unlocks.js';
+import { MASTERY_LABELS, vocabularyKey, wordMasteryStatus } from '../../core/wordMastery.js';
 import { getProgress } from '../../store.js';
 import { renderHub } from '../hub.js';
 
-const STATUS_LABELS = { new: 'pas encore lu', learning: 'en cours', mastered: 'maîtrisé' };
 const LEVEL_TITLES = { 1: 'Niveau 1 · 2 à 3 lettres', 2: 'Niveau 2 · 4 à 5 lettres' };
 
 /** @type {import('../../router.js').View} */
 export function readingHubView(container) {
   const progress = getProgress();
-  const states = getStates(progress, 'words');
   const readingLocked = canReadWords(progress)
     ? null
     : 'Découvrez d’abord la fatḥa, la ḍamma, la kasra et le sukūn (module Harakāt).';
@@ -70,13 +71,13 @@ export function readingHubView(container) {
           words
             .filter((w) => w.level === level)
             .map((word) => {
-              const status = letterStatus(states[word.id]);
+              const status = wordMasteryStatus(progress, vocabularyKey(word.id));
               return h(
                 'li',
                 {
                   class: 'word-chip',
                   dataset: { status },
-                  'aria-label': `${word.transliteration}, ${STATUS_LABELS[status]}`,
+                  'aria-label': `${word.transliteration}, ${MASTERY_LABELS[status].toLowerCase()}`,
                 },
                 arabic('span', word.text, { 'aria-hidden': 'true' }),
               );
@@ -86,9 +87,9 @@ export function readingHubView(container) {
       h(
         'ul',
         { class: 'legend' },
-        h('li', { class: 'new' }, 'Pas encore lu'),
-        h('li', { class: 'learning' }, 'En cours'),
-        h('li', { class: 'mastered' }, 'Maîtrisé'),
+        h('li', { class: 'new' }, MASTERY_LABELS.new),
+        h('li', { class: 'learning' }, MASTERY_LABELS.learning),
+        h('li', { class: 'mastered' }, MASTERY_LABELS.mastered),
       ),
     ),
   });
