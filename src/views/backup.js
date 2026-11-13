@@ -1,12 +1,24 @@
 // Écran « Sauvegarde » (v5) : exporter la progression dans un fichier JSON, ou la remplacer
 // par celle d'un fichier exporté. L'import demande toujours une confirmation, après avoir
 // montré ce que contient le fichier. Un fichier refusé ne change rien.
+// v8 : format de fichier 2, messages d'erreur qui nomment la partie abîmée, place occupée dans
+// le navigateur (avec suppression des copies de sécurité) et date du dernier enregistrement.
 
 import { h, replace } from '../components/dom.js';
-import { exportFileName, parseImport, serializeExport, summarizeProgress } from '../core/backup.js';
+import { recordingsTotalSize } from '../components/recorder.js';
+import {
+  EXPORT_CONTENTS,
+  exportFileName,
+  parseImportDetailed,
+  serializeExport,
+  summarizeAll,
+} from '../core/backup.js';
+import { formatSize } from '../core/recordings.js';
+import { describeCopy, formatChars, listAppEntries, safetyCopies } from '../core/storageQuota.js';
+import { computeStorageStatus } from '../components/storageAlert.js';
 import { IMPORT_BACKUP_KEY } from '../core/storage.js';
 import { navigate } from '../router.js';
-import { getProgress, replaceProgress } from '../store.js';
+import { getLastSavedAt, getProgress, replaceProgress } from '../store.js';
 
 /** Libellés des chiffres clés d'une progression. */
 const SUMMARY_LABELS = [
@@ -17,12 +29,16 @@ const SUMMARY_LABELS = [
   ['mistakes', 'éléments à revoir'],
   ['notes', 'notes personnelles'],
   ['versesRead', 'versets lus'],
+  // v8
+  ['verses', 'versets au carnet de révision'],
+  ['irab', 'exercices d’iʿrāb commencés'],
+  ['activityDays', 'jours au journal d’activité'],
 ];
 
 /**
  * Tableau comparant la progression actuelle et celle du fichier.
- * @param {ReturnType<typeof summarizeProgress>} current
- * @param {ReturnType<typeof summarizeProgress>} imported
+ * @param {ReturnType<typeof summarizeAll>} current
+ * @param {ReturnType<typeof summarizeAll>} imported
  */
 function comparisonTable(current, imported) {
   return h(
@@ -68,6 +84,77 @@ function downloadProgress() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** v8 : place occupée dans le navigateur, copies de sécurité et enregistrements. */
+function storageSection() {
+  const body = h('div', { class: 'stack' }, h('p', { class: 'muted' }, 'Calcul en cours…'));
+
+  async function render() {
+    const status = await computeStorageStatus();
+    let entries;
+    try {
+      entries = listAppEntries(window.localStorage);
+    } catch {
+      entries = [];
+    }
+    const copies = safetyCopies(entries);
+    const recordings = await recordingsTotalSize();
+    const used = entries.reduce((n, e) => n + e.chars, 0);
+    replace(
+      body,
+      h(
+        'div',
+        {
+          class: 'progress-bar',
+          role: 'img',
+          'aria-label': `Stockage utilisé : ${status.percent} %`,
+        },
+        h('span', { style: `width: ${Math.max(1, status.percent)}%` }),
+      ),
+      h(
+        'p',
+        null,
+        `${status.percent} % utilisés. Progression et copies : ${formatChars(used)}.`,
+        recordings !== null &&
+          (recordings === 0
+            ? ' Aucun enregistrement audio.'
+            : ` Enregistrements audio : ${formatSize(recordings)}.`),
+      ),
+      status.reason && h('p', { class: 'notice', role: 'status' }, status.reason),
+      copies.length > 0 && [
+        h('p', null, 'Copies de sécurité gardées dans le navigateur :'),
+        h(
+          'ul',
+          null,
+          copies.map((c) => h('li', null, `${describeCopy(c.key)} (${formatChars(c.chars)})`)),
+        ),
+        h(
+          'button',
+          {
+            class: 'btn btn-danger',
+            type: 'button',
+            onclick: () => {
+              const ok = window.confirm(
+                `Supprimer ${copies.length} copie(s) de sécurité ? Elles ne pourront pas être récupérées. Exportez d’abord votre progression si vous voulez la garder.`,
+              );
+              if (!ok) return;
+              copies.forEach((c) => window.localStorage.removeItem(c.key));
+              render();
+            },
+          },
+          'Supprimer les copies de sécurité',
+        ),
+      ],
+    );
+  }
+  render();
+  return h(
+    'section',
+    { class: 'card stack', 'aria-labelledby': 'storage-title' },
+    h('h2', { id: 'storage-title' }, 'Place occupée'),
+    body,
+  );
+}
+
 /** @type {import('../router.js').View} */
 export function backupView(container) {
   const importArea = h('div', { class: 'stack', 'aria-live': 'polite' });
@@ -87,14 +174,18 @@ export function backupView(container) {
       : '';
     replace(
       importArea,
-      h('p', null, `Fichier « ${fileName} »${exported}, format v${result.fromVersion}.`),
+      h(
+        'p',
+        null,
+        `Fichier « ${fileName} »${exported}, format de fichier ${result.formatVersion}, progression v${result.fromVersion}.`,
+      ),
       result.fromVersion < getProgress().version &&
         h(
           'p',
           { class: 'muted' },
           'Il vient d’une ancienne version : il sera mis au format actuel.',
         ),
-      comparisonTable(summarizeProgress(getProgress()), summarizeProgress(result.progress)),
+      comparisonTable(summarizeAll(getProgress()), summarizeAll(result.progress)),
       h(
         'p',
         { class: 'notice', role: 'note' },
@@ -144,7 +235,7 @@ export function backupView(container) {
       const file = event.target.files?.[0];
       event.target.value = ''; // permet de rechoisir le même fichier
       if (!file) return;
-      const result = parseImport(await file.text());
+      const result = parseImportDetailed(await file.text());
       if (result.ok) askConfirmation(result, file.name);
       else showError(result.error);
     },
@@ -166,7 +257,31 @@ export function backupView(container) {
         { class: 'btn btn-primary', type: 'button', onclick: downloadProgress },
         'Exporter ma progression',
       ),
+      // v8 : ce que contient le fichier, et la sauvegarde automatique.
+      h(
+        'details',
+        null,
+        h('summary', null, 'Que contient le fichier ?'),
+        h(
+          'ul',
+          null,
+          EXPORT_CONTENTS.map((c) => h('li', null, c)),
+        ),
+        h(
+          'p',
+          { class: 'muted' },
+          'Non inclus : vos enregistrements audio, qui restent sur cet appareil.',
+        ),
+      ),
+      h(
+        'p',
+        { class: 'muted' },
+        getLastSavedAt()
+          ? `Enregistrement automatique dans ce navigateur à chaque réponse. Dernier enregistrement : ${new Date(getLastSavedAt()).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}.`
+          : 'Attention : la progression ne peut pas être enregistrée dans ce navigateur.',
+      ),
     ),
+    storageSection(),
     h(
       'section',
       { class: 'card stack', 'aria-labelledby': 'import-title' },

@@ -8,6 +8,7 @@ import './styles/main.css';
 
 import { stopAudio } from './components/audioButton.js';
 import { arabic, h } from './components/dom.js';
+import { mountStorageAlert } from './components/storageAlert.js';
 import { startRouter } from './router.js';
 import { alphabetHubView } from './views/alphabetHub.js';
 import { backupView } from './views/backup.js';
@@ -201,6 +202,8 @@ const NAV_ITEMS = [
 ];
 
 const main = h('main', { id: 'main' });
+// v8 : emplacement du bandeau d'alerte du stockage, au-dessus de chaque écran.
+const storageAlertSlot = h('div', { class: 'storage-alert-slot' });
 const navLinks = NAV_ITEMS.map((item) =>
   h(
     'a',
@@ -225,15 +228,19 @@ document
         h('span', null, 'Apprendre l’arabe'),
       ),
     ),
+    storageAlertSlot,
     main,
     h('nav', { class: 'bottom-nav', 'aria-label': 'Navigation principale' }, navLinks),
   );
+
+const refreshStorageAlert = mountStorageAlert(storageAlertSlot);
 
 startRouter({
   routes,
   container: main,
   onChange: (route) => {
     stopAudio(); // v5 : un son (en boucle notamment) ne continue pas sur l'écran suivant
+    refreshStorageAlert(); // v8
     for (const link of navLinks) {
       if (link.dataset.nav === route.nav) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');

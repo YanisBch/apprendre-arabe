@@ -23,6 +23,19 @@ function getStore() {
   return store;
 }
 
+/**
+ * v8 : place occupée par tous les enregistrements (octets), ou null si IndexedDB est absent.
+ * @returns {Promise<number | null>}
+ */
+export async function recordingsTotalSize() {
+  if (!window.indexedDB) return null;
+  try {
+    return await getStore().totalSize();
+  } catch {
+    return null;
+  }
+}
+
 /** @param {number} at */
 const formatDate = (at) =>
   new Date(at).toLocaleString('fr-FR', {

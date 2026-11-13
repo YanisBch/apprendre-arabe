@@ -3,13 +3,40 @@
 // Le fichier exporté contient la progression telle qu'elle est enregistrée, avec un
 // en-tête qui permet de la reconnaître. À l'import, le fichier est vérifié (format,
 // version) et migré s'il vient d'une ancienne version. Un fichier refusé ne change rien.
+// v8 : le fichier porte un numéro de version de format (`formatVersion` : 2) et la liste de ce
+// qu'il contient. Les fichiers v1 (sans numéro) restent acceptés. Les messages d'erreur disent
+// quelle partie du fichier pose problème.
 // Toutes les fonctions sont pures : la date est passée en paramètre.
 
-import { canMigrate, isValidProgress, migrate } from './migrations.js';
+import { isValidActivity } from './activity.js';
+import {
+  COLLECTIONS_BY_VERSION,
+  canMigrate,
+  isValidPathway,
+  isValidProgress,
+  migrate,
+} from './migrations.js';
+import { isValidMistakes } from './mistakes.js';
 import { COLLECTIONS, PROGRESS_VERSION } from './progress.js';
 
 /** Identifiant du format de fichier, écrit dans l'en-tête. */
 export const EXPORT_FORMAT = 'apprendre-arabe/progression';
+
+/**
+ * Version du format de fichier (v8). 1 : fichiers de la v5 à la v7 (sans ce champ) ;
+ * 2 : avec `formatVersion` et `contents`.
+ */
+export const EXPORT_FORMAT_VERSION = 2;
+
+/** Ce que contient un fichier exporté (affiché dans le fichier, pour qui l'ouvre). */
+export const EXPORT_CONTENTS = [
+  'progression (lettres, harakāt, mots, grammaire, iʿrāb, parcours)',
+  'éléments à revoir',
+  'notes personnelles',
+  'carnet de révision (mots et versets)',
+  'journal d’activité (statistiques)',
+  'préférences',
+];
 
 /** Taille maximale d'un fichier importé (une progression complète pèse quelques dizaines de ko). */
 export const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
@@ -22,7 +49,54 @@ export const IMPORT_ERRORS = {
   tooRecent: (version) =>
     `Ce fichier vient d’une version plus récente de l’application (format v${version}). Mettez l’application à jour avant de l’importer.`,
   damaged: 'La progression contenue dans ce fichier est incomplète ou abîmée.',
+  formatTooRecent: (version) =>
+    `Ce fichier utilise un format de sauvegarde plus récent (format de fichier ${version}). Mettez l’application à jour avant de l’importer.`,
+  badFormatVersion: 'Le numéro de format de ce fichier est illisible.',
+  noProgress: 'Ce fichier de sauvegarde ne contient pas de progression.',
+  damagedPart: (part) =>
+    `La partie « ${part} » de ce fichier est incomplète ou abîmée. Le fichier a peut-être été modifié à la main.`,
 };
+
+/** Noms français des parties d'une progression, pour les messages d'erreur. */
+const PART_LABELS = {
+  letters: 'lettres',
+  harakat: 'harakāt',
+  words: 'mots',
+  grammar: 'grammaire',
+  sunMoon: 'lettres solaires et lunaires',
+  soundPairs: 'sons proches',
+  irab: 'iʿrāb',
+  verses: 'carnet de révision (versets)',
+  pathway: 'parcours',
+  mistakes: 'éléments à revoir',
+  notes: 'notes personnelles',
+  versesRead: 'versets lus',
+  preferences: 'préférences',
+  activity: 'journal d’activité',
+};
+
+/** @param {unknown} v */
+const isPlainObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/**
+ * Première partie abîmée d'une progression d'une version connue (nom français), ou null.
+ * @param {any} progress
+ * @returns {string | null}
+ */
+export function findDamagedPart(progress) {
+  const expected = COLLECTIONS_BY_VERSION[progress.version] ?? [];
+  const badCollection = expected.find((c) => !isPlainObject(progress[c]));
+  if (badCollection) return PART_LABELS[badCollection] ?? badCollection;
+  if (progress.version >= 4 && !isValidPathway(progress.pathway)) return PART_LABELS.pathway;
+  if (progress.version >= 5) {
+    if (!isValidMistakes(progress.mistakes)) return PART_LABELS.mistakes;
+    for (const part of ['notes', 'versesRead', 'preferences']) {
+      if (!isPlainObject(progress[part])) return PART_LABELS[part];
+    }
+  }
+  if (progress.version >= 8 && !isValidActivity(progress.activity)) return PART_LABELS.activity;
+  return isValidProgress(progress) ? null : 'progression';
+}
 
 /** @param {number} n */
 const pad = (n) => String(n).padStart(2, '0');
@@ -44,7 +118,14 @@ export function exportFileName(now) {
  */
 export function serializeExport(progress, now) {
   return `${JSON.stringify(
-    { format: EXPORT_FORMAT, exportedAt: new Date(now).toISOString(), progress },
+    {
+      format: EXPORT_FORMAT,
+      formatVersion: EXPORT_FORMAT_VERSION,
+      exportedAt: new Date(now).toISOString(),
+      contents: EXPORT_CONTENTS,
+      notIncluded: 'enregistrements audio personnels (gardés sur l’appareil)',
+      progress,
+    },
     null,
     2,
   )}\n`;
@@ -64,8 +145,21 @@ export function summarizeProgress(progress) {
 }
 
 /**
+ * v8 : chiffres clés complets (carnet, iʿrāb, journal), pour l'écran de sauvegarde.
+ * @param {import('./progress.js').Progress} progress
+ */
+export function summarizeAll(progress) {
+  return {
+    ...summarizeProgress(progress),
+    irab: Object.keys(progress.irab ?? {}).length,
+    verses: Object.keys(progress.verses ?? {}).length,
+    activityDays: Object.keys(progress.activity ?? {}).length,
+  };
+}
+
+/**
  * @typedef {{ ok: true, progress: import('./progress.js').Progress, fromVersion: number,
- *   exportedAt: string | null }} ImportSuccess
+ *   exportedAt: string | null, formatVersion?: number }} ImportSuccess
  * @typedef {{ ok: false, error: string }} ImportFailure
  */
 
@@ -90,6 +184,19 @@ export function parseImport(text) {
   if ('format' in data && data.format !== EXPORT_FORMAT) {
     return { ok: false, error: IMPORT_ERRORS.notProgress };
   }
+  // v8 : numéro de format du fichier (absent = 1).
+  if (data.format === EXPORT_FORMAT && 'formatVersion' in data) {
+    const { formatVersion } = data;
+    if (!Number.isInteger(formatVersion) || formatVersion < 1) {
+      return { ok: false, error: IMPORT_ERRORS.badFormatVersion };
+    }
+    if (formatVersion > EXPORT_FORMAT_VERSION) {
+      return { ok: false, error: IMPORT_ERRORS.formatTooRecent(formatVersion) };
+    }
+  }
+  if (data.format === EXPORT_FORMAT && !('progress' in data)) {
+    return { ok: false, error: IMPORT_ERRORS.noProgress };
+  }
   const progress = data.format === EXPORT_FORMAT ? data.progress : data;
   if (typeof progress !== 'object' || progress === null || !Number.isInteger(progress.version)) {
     return { ok: false, error: IMPORT_ERRORS.notProgress };
@@ -113,4 +220,27 @@ export function parseImport(text) {
     fromVersion: progress.version,
     exportedAt: typeof data.exportedAt === 'string' ? data.exportedAt : null,
   };
+}
+
+/**
+ * v8 : comme parseImport, avec deux précisions pour l'écran de sauvegarde : le numéro de
+ * format du fichier (1 s'il est absent) et, pour une progression abîmée, la partie en cause.
+ * @param {string} text
+ * @returns {(ImportSuccess & { formatVersion: number }) | ImportFailure}
+ */
+export function parseImportDetailed(text) {
+  const result = parseImport(text);
+  if (result.ok) {
+    const data = JSON.parse(text);
+    const formatVersion =
+      data.format === EXPORT_FORMAT && Number.isInteger(data.formatVersion)
+        ? data.formatVersion
+        : 1;
+    return { ...result, formatVersion };
+  }
+  if (result.error !== IMPORT_ERRORS.damaged) return result;
+  const data = JSON.parse(text);
+  const progress = data.format === EXPORT_FORMAT ? data.progress : data;
+  const part = COLLECTIONS_BY_VERSION[progress.version] ? findDamagedPart(progress) : null;
+  return part ? { ok: false, error: IMPORT_ERRORS.damagedPart(part) } : result;
 }

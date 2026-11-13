@@ -787,6 +787,28 @@ avant la phase 1).
 - Un mot masqué se dévoile si on le touche. Au dernier tour (tout masqué), l'apprenant dit
   s'il a récité sans aide ; un mot dévoilé compte comme une aide (« À revoir »).
 
+### 74. Sécurité des données ☐ (`src/core/backup.js`, `src/core/storageQuota.js`)
+
+- **Format de fichier 2** : `formatVersion: 2`, la liste de ce que contient le fichier
+  (`contents`) et ce qu'il ne contient pas (`notIncluded` : les enregistrements audio). Les
+  fichiers sans numéro (format 1, exportés de la v5 à la v7) restent acceptés et sont migrés.
+  Un format plus récent est refusé avec un message qui demande de mettre l'application à jour.
+- **Messages d'erreur** : une progression abîmée est refusée en nommant la partie en cause
+  (« notes personnelles », « carnet de révision », « journal d'activité »…).
+- **Sauvegarde automatique** : la progression est enregistrée dans le navigateur à chaque
+  changement (réponse, note, verset relu, préférence…), comme avant. Elle ne l'est plus quand
+  rien n'a changé. L'écran Sauvegarde affiche l'heure du dernier enregistrement.
+- **Alerte de stockage** : bandeau en haut de chaque écran à partir de 80 % (avertissement),
+  95 % ou après un enregistrement raté (critique), avec un bouton « Exporter maintenant ».
+  Limite comptée : 5 millions de caractères, valeur prudente (la vraie limite n'est pas
+  lisible : le navigateur intégré à l'application Claude en a accepté plus de 12 millions le
+  2026-11-13 ; Safari et Firefox sont autour de 5 Mo). L'estimation globale du navigateur
+  (enregistrements audio compris) est aussi prise en compte. Le bandeau peut être masqué
+  pour la session ; il revient si la situation s'aggrave.
+- **Copies de sécurité** : l'écran Sauvegarde liste les copies gardées avant chaque mise à jour
+  et avant le dernier import, avec leur taille, et permet de les supprimer (après
+  confirmation) pour libérer de la place.
+
 ## Textes coraniques
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**

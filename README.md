@@ -188,6 +188,7 @@ src/
 │   ├── quranText.js         lecture d'un fichier Tanzil, découpage d'un verset en mots (v5)
 │   ├── irab.js              iʿrāb : désinences, validation, analyses à valider (v5)
 │   ├── playback.js          écoute : vitesse retenue, boucle, lecteur unique (v5)
+│   ├── storageQuota.js      place occupée, alerte « stockage presque plein » (v8)
 │   ├── activity.js          journal d'activité et statistiques par semaine (v8)
 │   ├── notebook.js          carnet de révision, mots prioritaires (notes) (v8)
 │   ├── memorize.js          mode mémorisation : mots masqués tour après tour (v8)
@@ -282,6 +283,10 @@ public/                    icônes, futurs fichiers audio
 
 ## Données enregistrées
 
+**Stockage presque plein (v8)** : à partir de 80 % (limite comptée : 5 millions de caractères),
+un bandeau propose d'exporter la progression. L'écran Sauvegarde montre la place occupée et
+permet de supprimer les copies de sécurité (`…:backup-vN`, `…:backup-avant-import`).
+
 **Enregistrements personnels (v7)** : ils sont rangés à part, dans la base IndexedDB
 `apprendre-arabe-enregistrements` du navigateur (un enregistrement par verset, remplacé à
 chaque nouvel essai). Ils ne quittent jamais l'appareil et ne font pas partie de l'export JSON
@@ -353,6 +358,11 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
   `…:backup-unreadable`) avant d'être remplacées, avec un avertissement dans la console.
 
 **Exporter et importer**
+
+- v8 : le fichier porte `"formatVersion": 2` et la liste de ce qu'il contient (`contents`) :
+  progression, éléments à revoir, notes, carnet de révision, journal d'activité, préférences.
+  Les enregistrements audio n'y sont pas. Les fichiers plus anciens (sans `formatVersion`)
+  sont toujours acceptés. Une progression abîmée est refusée avec le nom de la partie en cause.
 
 - L'écran « Sauvegarde » (`#/sauvegarde`, lien en bas de l'accueil) télécharge
   `progression-AAAA-MM-JJ.json` : un en-tête (`format`, `exportedAt`) et la progression.
