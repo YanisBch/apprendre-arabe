@@ -34,8 +34,9 @@ beforeEach(() => {
 afterEach(() => warn.mockRestore());
 
 describe('migration v7 → v8', () => {
-  it('la version actuelle est la v8', () => {
-    expect(PROGRESS_VERSION).toBe(8);
+  it('la version actuelle est au moins la v8', () => {
+    // v9 : PROGRESS_VERSION est passé à 9 ; la migration v7 → v8 reste testée telle quelle.
+    expect(PROGRESS_VERSION).toBeGreaterThanOrEqual(8);
     expect(isValidProgress(createEmptyProgress())).toBe(true);
   });
 
@@ -82,7 +83,7 @@ describe('migration v7 → v8', () => {
       version: 1,
       letters: { ba: { level: 1, dueAt: 10, correct: 4, wrong: 2, lastReviewedAt: 5 } },
     };
-    expect(migrate(v1)).toMatchObject({
+    expect(migrate(v1, 8)).toMatchObject({
       version: 8,
       letters: v1.letters,
       verses: {},
@@ -94,7 +95,7 @@ describe('migration v7 → v8', () => {
   });
 });
 
-describe('chargement des anciennes sauvegardes en v8', () => {
+describe('chargement des anciennes sauvegardes (v8 et suivantes)', () => {
   it.each([
     ['v2 (copie réelle)', 2, fixtureV2.localStorage[STORAGE_KEY]],
     ['v7', 7, V7_RAW],
@@ -102,7 +103,7 @@ describe('chargement des anciennes sauvegardes en v8', () => {
     const storage = memoryStorage({ [STORAGE_KEY]: raw });
     const before = JSON.parse(raw);
     const progress = loadProgress(storage);
-    expect(progress.version).toBe(8);
+    expect(progress.version).toBe(PROGRESS_VERSION); // v9 : jusqu'à la version actuelle
     for (const c of ['letters', 'harakat', 'words', 'grammar'])
       expect(progress[c]).toEqual(before[c] ?? {});
     expect(isValidProgress(progress)).toBe(true);
@@ -110,10 +111,10 @@ describe('chargement des anciennes sauvegardes en v8', () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
-  it('v7 : réenregistrée en v8, elle est relue sans nouvelle migration', () => {
+  it('v7 : réenregistrée au format actuel, elle est relue sans nouvelle migration', () => {
     const storage = memoryStorage({ [STORAGE_KEY]: V7_RAW });
     saveProgress(loadProgress(storage), storage);
-    expect(loadProgress(storage).version).toBe(8);
+    expect(loadProgress(storage).version).toBe(PROGRESS_VERSION);
     expect(Object.keys(storage.data).sort()).toEqual([migrationBackupKey(7), STORAGE_KEY].sort());
   });
 });

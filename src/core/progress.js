@@ -13,19 +13,22 @@
 // v7 : s'y ajoute `irab` (accord de la désinence selon la fonction, modes du verbe).
 // v8 : s'y ajoutent `verses` (versets du carnet de révision, répétition espacée) et `activity`
 // (journal par jour pour les statistiques, voir activity.js).
+// v9 : s'y ajoute `wordHistory` (historique des réponses et auto-évaluations par mot, pour
+// l'état de maîtrise, voir wordMastery.js).
 // Chaque élément suivi a le même état de répétition espacée (voir spacedRepetition.js).
 // Toutes les fonctions sont pures : elles renvoient un nouvel objet
 // au lieu de modifier celui qu'on leur passe.
 
 import { applyMistakeAnswer } from './mistakes.js';
 import { MASTERY_LEVEL, applyAnswer, createLetterState, isDue } from './spacedRepetition.js';
+import { appendEvent, getWordHistory, vocabularyKey } from './wordMastery.js';
 
 /**
  * Version du format de progression enregistré.
  * À incrémenter à chaque changement de format, en ajoutant une migration
  * dans migrations.js.
  */
-export const PROGRESS_VERSION = 8;
+export const PROGRESS_VERSION = 9;
 
 /** Collections suivies dans la progression. */
 export const COLLECTIONS = ['letters', 'harakat', 'words', 'grammar'];
@@ -76,6 +79,7 @@ export const MIN_LETTERS_FOR_EXERCISES = 4;
  *   notes: Record<string, Note>,
  *   versesRead: Record<string, number>,
  *   preferences: Preferences,
+ *   wordHistory: import('./wordMastery.js').WordHistory,
  * }} Progress
  * @typedef {{ text: string, updatedAt: number }} Note
  *   note personnelle, sous une clé « collection:identifiant » (ex. « letters:ba »)
@@ -110,6 +114,7 @@ export function createEmptyProgress() {
     versesRead: {},
     preferences: { ...DEFAULT_PREFERENCES },
     activity: {},
+    wordHistory: {},
   };
 }
 
@@ -157,9 +162,35 @@ export function recordItemAnswer(progress, collection, id, isCorrect, now) {
     ...seen,
     [collection]: { ...states, [id]: applyAnswer(states[id], isCorrect, now) },
   };
+  // v9 : une réponse sur un mot entre dans son historique (état de maîtrise).
+  const withHistory =
+    collection === 'words'
+      ? {
+          ...updated,
+          wordHistory: appendEvent(getWordHistory(seen), vocabularyKey(id), {
+            at: now,
+            ok: isCorrect,
+          }),
+        }
+      : updated;
   const mistakes = seen.mistakes ?? {};
   const nextMistakes = applyMistakeAnswer(mistakes, collection, id, isCorrect, now);
-  return nextMistakes === mistakes ? updated : { ...updated, mistakes: nextMistakes };
+  return nextMistakes === mistakes ? withHistory : { ...withHistory, mistakes: nextMistakes };
+}
+
+/**
+ * v9 : auto-évaluation d'un mot (« Je le connais » / « Je ne le connais pas encore »),
+ * enregistrée dans son historique. Elle ne change ni la répétition espacée, ni les éléments à
+ * revoir, ni le journal d'activité : seulement l'état de maîtrise (voir wordMastery.js).
+ * @param {Progress} progress
+ * @param {string} key - clé d'historique (vocabularyKey ou quranWordKey)
+ * @param {boolean} known
+ * @param {number} now
+ * @returns {Progress}
+ */
+export function recordSelfAssessment(progress, key, known, now) {
+  const event = { at: now, self: known ? 'known' : 'unknown' };
+  return { ...progress, wordHistory: appendEvent(getWordHistory(progress), key, event) };
 }
 
 /**

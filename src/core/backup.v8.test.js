@@ -13,7 +13,7 @@ import {
 import { recordVerseReading } from './notebook.js';
 import { setNote } from './notes.js';
 import { addListening } from './activity.js';
-import { createEmptyProgress, recordItemAnswer } from './progress.js';
+import { PROGRESS_VERSION, createEmptyProgress, recordItemAnswer } from './progress.js';
 import fixtureV7 from '../test-utils/fixtures/localStorage-v7.json';
 
 const NOW = Date.UTC(2026, 10, 13, 9);
@@ -70,7 +70,7 @@ describe('import : formats et messages', () => {
       JSON.stringify({ format: EXPORT_FORMAT, exportedAt: 'x', progress: v7 }),
     );
     expect(result).toMatchObject({ ok: true, formatVersion: 1, fromVersion: 7 });
-    expect(result.progress.version).toBe(8);
+    expect(result.progress.version).toBe(PROGRESS_VERSION); // v9 : jusqu'à la version actuelle
     expect(result.progress.notes).toEqual(v7.notes);
   });
 

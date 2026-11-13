@@ -94,8 +94,9 @@ describe('fichiers refusés', () => {
     ['objet sans version', '{"letters":{}}', IMPORT_ERRORS.notProgress],
     [
       'version plus récente',
-      JSON.stringify({ format: EXPORT_FORMAT, progress: { version: 9 } }),
-      IMPORT_ERRORS.tooRecent(9),
+      // v9 : la version « trop récente » suit la version actuelle.
+      JSON.stringify({ format: EXPORT_FORMAT, progress: { version: 10 } }),
+      IMPORT_ERRORS.tooRecent(10),
     ],
     [
       'v5 abîmée',

@@ -17,9 +17,9 @@ describe('collections', () => {
     // v3 : ajout de la collection « grammar ». v4 : ajout du suivi du parcours.
     // v5 : éléments à revoir, notes, versets lus et préférences.
     // v6 : collections « sunMoon » et « soundPairs ». v7 : collection « irab ».
-    // v8 : collection « verses » et journal d'activité.
+    // v8 : collection « verses » et journal d'activité. v9 : historique des mots.
     expect(createEmptyProgress()).toEqual({
-      version: 8,
+      version: 9,
       letters: {},
       harakat: {},
       words: {},
@@ -34,6 +34,7 @@ describe('collections', () => {
       versesRead: {},
       preferences: { playbackRate: 1 },
       activity: {},
+      wordHistory: {},
     });
   });
 

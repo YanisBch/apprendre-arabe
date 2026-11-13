@@ -18,6 +18,7 @@ import {
 } from './migrations.js';
 import { isValidMistakes } from './mistakes.js';
 import { COLLECTIONS, PROGRESS_VERSION } from './progress.js';
+import { isValidWordHistory } from './wordMastery.js';
 
 /** Identifiant du format de fichier, écrit dans l'en-tête. */
 export const EXPORT_FORMAT = 'apprendre-arabe/progression';
@@ -35,6 +36,7 @@ export const EXPORT_CONTENTS = [
   'notes personnelles',
   'carnet de révision (mots et versets)',
   'journal d’activité (statistiques)',
+  'historique des réponses par mot (maîtrise)',
   'préférences',
 ];
 
@@ -73,6 +75,7 @@ const PART_LABELS = {
   versesRead: 'versets lus',
   preferences: 'préférences',
   activity: 'journal d’activité',
+  wordHistory: 'historique des mots (maîtrise)',
 };
 
 /** @param {unknown} v */
@@ -95,6 +98,9 @@ export function findDamagedPart(progress) {
     }
   }
   if (progress.version >= 8 && !isValidActivity(progress.activity)) return PART_LABELS.activity;
+  if (progress.version >= 9 && !isValidWordHistory(progress.wordHistory)) {
+    return PART_LABELS.wordHistory;
+  }
   return isValidProgress(progress) ? null : 'progression';
 }
 

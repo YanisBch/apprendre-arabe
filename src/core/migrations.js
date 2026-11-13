@@ -11,6 +11,7 @@
 import { initialActivity, isValidActivity } from './activity.js';
 import { initialMistakes, isValidMistakes } from './mistakes.js';
 import { REVIEW_INTERVALS_MS } from './spacedRepetition.js';
+import { isValidWordHistory } from './wordMastery.js';
 import { PLAYBACK_RATES, PROGRESS_VERSION } from './progress.js';
 
 /**
@@ -26,6 +27,7 @@ export const COLLECTIONS_BY_VERSION = {
   6: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs'],
   7: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab'],
   8: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab', 'verses'],
+  9: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab', 'verses'],
 };
 
 /**
@@ -133,6 +135,28 @@ export const MIGRATIONS = {
     preferences: data.preferences,
     activity: initialActivity(data),
   }),
+  // v8 → v9 : ajout de l'historique des réponses par mot (`wordHistory`, état de maîtrise).
+  // Tout le reste est conservé sans aucune modification. L'historique part vide : les
+  // versions précédentes ne gardaient pas les réponses une à une, et rien n'est inventé.
+  // Un mot déjà découvert apparaît donc « en cours » (voir wordMastery.js).
+  8: (data) => ({
+    version: 9,
+    letters: data.letters,
+    harakat: data.harakat,
+    words: data.words,
+    grammar: data.grammar,
+    sunMoon: data.sunMoon,
+    soundPairs: data.soundPairs,
+    irab: data.irab,
+    verses: data.verses,
+    pathway: data.pathway,
+    mistakes: data.mistakes,
+    notes: data.notes,
+    versesRead: data.versesRead,
+    preferences: data.preferences,
+    activity: data.activity,
+    wordHistory: {},
+  }),
 };
 
 /**
@@ -202,6 +226,7 @@ export function isValidProgress(data) {
   if (!expected || !expected.every((c) => isPlainObject(data[c]))) return false;
   if (data.version >= 4 && !isValidPathway(data.pathway)) return false;
   if (data.version >= 8 && !isValidActivity(data.activity)) return false;
+  if (data.version >= 9 && !isValidWordHistory(data.wordHistory)) return false;
   return data.version < 5 || isValidV5Fields(data);
 }
 
