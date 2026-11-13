@@ -17,6 +17,7 @@
     "icons": "pwa-assets-generator",
     "check:content": "node scripts/check-content.mjs",
     "import:uthmani": "node scripts/import-uthmani.mjs",
+    "import:verses": "node scripts/import-verses.mjs",
     "check:offline": "node scripts/check-offline.mjs"
   },
   "devDependencies": {

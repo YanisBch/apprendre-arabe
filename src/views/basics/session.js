@@ -23,6 +23,7 @@ import { arabic, h, replace } from '../../components/dom.js';
  * @typedef {object} Exercise
  * @property {{ text?: string | null, transliteration?: string, translation?: string } | null} [subject]
  * @property {{ audio: string } | null} [audio] - élément dont on fait écouter le son
+ * @property {HTMLElement | null} [subjectNode] - v7 : sujet déjà construit (verset surligné…)
  * @property {Step[]} steps
  * @property {string} explanation - correction affichée après la dernière étape
  */
@@ -64,10 +65,11 @@ function choiceContent(c) {
  * @param {(item: T) => string} options.describe - libellé d'un élément raté (résultat)
  * @param {{ href: string, label: string }} options.back
  * @param {string | null} [options.notice] - précision affichée sous le titre
+ * @param {HTMLElement | null} [options.intro] - v7 : élément affiché sous le titre à chaque question
  */
 export function runSession(
   container,
-  { title, plan, build, record, describe, back, notice = null },
+  { title, plan, build, record, describe, back, notice = null, intro = null },
 ) {
   let items = plan();
   const session = { index: 0, score: 0, missed: [] };
@@ -81,6 +83,7 @@ export function runSession(
         h('p', { class: 'muted' }, `${session.index + 1} / ${items.length}`),
       ),
       notice && h('p', { class: 'notice' }, notice),
+      intro,
     ];
   }
 
@@ -99,7 +102,7 @@ export function runSession(
         exercise.steps.length > 1 &&
           h('p', { class: 'muted' }, `Étape ${stepIndex + 1} sur ${exercise.steps.length}`),
         h('p', { class: 'instruction' }, step.instruction),
-        exercise.subject && subjectCard(exercise.subject),
+        exercise.subjectNode ?? (exercise.subject && subjectCard(exercise.subject)),
         exercise.audio && h('div', { class: 'center' }, audioButton(exercise.audio)),
         choiceQuestion({
           choices: step.choices.map((c) => ({ id: c.id, content: choiceContent(c) })),

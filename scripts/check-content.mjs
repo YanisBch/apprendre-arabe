@@ -30,6 +30,9 @@ const hamza = read('hamza.json');
 const sunMoon = read('sunMoon.json');
 const soundPairs = read('soundPairs.json');
 const vowelLessons = read('vowelLessons.json');
+const irabAccord = read('grammar/irabAccord.json');
+const verbMoods = read('grammar/verbMoods.json');
+const versesFile = read('verses.json');
 
 const datasets = [
   { file: 'src/data/alphabet.json', entries: entries(alphabet.letters) },
@@ -72,10 +75,44 @@ const datasets = [
       ...entries(vowelLessons.supportSigns),
     ],
   },
+  // v7 : iʿrāb et versets importés
+  {
+    file: 'src/data/grammar/irabAccord.json',
+    entries: [{ id: 'irab_accord', entry: irabAccord.rule }, ...entries(irabAccord.functions)],
+  },
+  {
+    file: 'src/data/grammar/verbMoods.json',
+    entries: [{ id: 'verb_moods', entry: verbMoods.rule }, ...entries(verbMoods.items)],
+  },
+  {
+    file: 'src/data/verses.json',
+    quranic: true,
+    entries: versesFile.verses.map((v) => ({ id: v.ref, entry: v })),
+  },
 ];
 
 const report = auditContent(datasets);
 console.log(formatReport(report));
+
+// v7 : versets pas encore importés depuis Tanzil, iʿrāb des exemples de grammaire.
+const notImported = versesFile.verses.filter((v) => typeof v.text !== 'string').map((v) => v.ref);
+console.log(
+  notImported.length
+    ? `\n⚠ versets à importer (npm run import:verses) : ${notImported.length} — ${notImported.join(', ')}`
+    : '\n✓ versets : tous importés depuis Tanzil',
+);
+const examplesIrab = rules.rules
+  .flatMap((r) => r.examples)
+  .flatMap((e) =>
+    (e.wordsIrab ?? [])
+      .filter((w) => w.irab.statut !== 'valide')
+      .map((w) => `${e.quran.references[0]}#${w.index + 1}`),
+  );
+console.log(
+  examplesIrab.length
+    ? `⚠ iʿrāb des exemples à valider (verset#mot) : ${examplesIrab.length} — ${examplesIrab.join(', ')}`
+    : '✓ iʿrāb des exemples : rien à valider',
+);
 
 // v6 : lettres incomplètes.
 const letterGaps = findLetterGaps(alphabet.letters);
@@ -108,6 +145,10 @@ console.log(
 
 if (
   process.argv.includes('--strict') &&
-  (!report.ok || irab.length > 0 || audioPending.length > 0 || letterGaps.length > 0)
+  (!report.ok ||
+    irab.length > 0 ||
+    audioPending.length > 0 ||
+    letterGaps.length > 0 ||
+    examplesIrab.length > 0)
 )
   process.exitCode = 1;

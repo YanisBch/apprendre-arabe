@@ -5,6 +5,9 @@
 // Fonctions pures : le contenu et le hasard sont passés en paramètres.
 
 import { buildClassificationQuestion, wordsForLetter } from './basics/sunMoon.js';
+import { buildAccordQuestion } from './grammar/accord.js';
+import { buildMoodQuestion } from './grammar/verbMoods.js';
+import { DESINENCES } from './irab.js';
 import { buildHarakaQuestion } from './harakat.js';
 import { listMistakes } from './mistakes.js';
 import { getStates } from './progress.js';
@@ -25,11 +28,13 @@ const MIN_KNOWN_CARRIERS = 4;
  * @property {any[]} words
  * @property {import('./basics/sunMoon.js').SunMoonWord[]} [sunMoonPool] - v6
  * @property {any[]} [soundPairs] - v6
+ * @property {{ functions: any[], cases: any, nouns: any[], moods: any[],
+ *   lookup: (ref: string) => any }} [irab] - v7 : accord et modes du verbe
  */
 
 /**
  * @typedef {object} ReviewQuestion
- * @property {'letters' | 'harakat' | 'words' | 'sunMoon' | 'soundPairs'} collection
+ * @property {'letters' | 'harakat' | 'words' | 'sunMoon' | 'soundPairs' | 'irab'} collection
  * @property {string} id
  * @property {string} prompt - consigne
  * @property {string} text - texte arabe affiché
@@ -49,6 +54,10 @@ export function contentExists(content) {
     words: new Set(content.words.map((x) => x.id)),
     sunMoon: new Set((content.sunMoonPool ?? []).map((w) => w.letterId)),
     soundPairs: new Set((content.soundPairs ?? []).map((p) => p.id)),
+    irab: new Set([
+      ...(content.irab?.functions ?? []).map((f) => `accord:${f.id}`),
+      ...(content.irab?.moods ?? []).map((m) => `mode:${m.id}`),
+    ]),
   };
   return (collection, id) => ids[collection]?.has(id) ?? false;
 }
@@ -154,6 +163,42 @@ export function buildReviewQuestion(item, progress, content, random = Math.rando
       ),
       correctId: target.transliteration,
       answer: `${target.transliteration} (« ${target.translation} »). ${pair.tip}`,
+    };
+  }
+
+  if (collection === 'irab' && id.startsWith('accord:')) {
+    const { functions, cases, nouns } = content.irab;
+    const fn = functions.find((f) => `accord:${f.id}` === id);
+    const q = buildAccordQuestion(fn, nouns, cases, random);
+    return {
+      collection,
+      id,
+      prompt: q.instruction,
+      text: q.subject.text,
+      choices: q.choices.map((c) => ({
+        id: c.id,
+        label: DESINENCES[c.id],
+        detail: c.detail.split(' · ')[1],
+      })),
+      correctId: q.correctId,
+      answer: q.explanation,
+    };
+  }
+
+  if (collection === 'irab' && id.startsWith('mode:')) {
+    const { moods, lookup } = content.irab;
+    const item = moods.find((m) => `mode:${m.id}` === id);
+    const q = buildMoodQuestion(item, lookup);
+    // Le verbe, précédé de sa particule s'il en a une (« lam yalid »).
+    const from = q.markerIndex ?? q.focus;
+    return {
+      collection,
+      id,
+      prompt: `À quel mode est ce verbe (Coran ${q.ref}) ?`,
+      text: q.words.slice(Math.min(from, q.focus), q.focus + 1).join(' '),
+      choices: q.choices.map((c) => ({ id: c.id, label: c.label, detail: c.detail })),
+      correctId: q.correctId,
+      answer: q.explanation,
     };
   }
 

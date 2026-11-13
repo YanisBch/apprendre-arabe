@@ -22,6 +22,7 @@ export const COLLECTIONS_BY_VERSION = {
   4: ['letters', 'harakat', 'words', 'grammar'],
   5: ['letters', 'harakat', 'words', 'grammar'],
   6: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs'],
+  7: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab'],
 };
 
 /**
@@ -85,6 +86,23 @@ export const MIGRATIONS = {
     grammar: data.grammar,
     sunMoon: {},
     soundPairs: {},
+    pathway: data.pathway,
+    mistakes: data.mistakes,
+    notes: data.notes,
+    versesRead: data.versesRead,
+    preferences: data.preferences,
+  }),
+  // v6 → v7 : ajout de la collection « irab » (accord selon la fonction, modes du verbe).
+  // Tout le reste est conservé sans aucune modification.
+  6: (data) => ({
+    version: 7,
+    letters: data.letters,
+    harakat: data.harakat,
+    words: data.words,
+    grammar: data.grammar,
+    sunMoon: data.sunMoon,
+    soundPairs: data.soundPairs,
+    irab: {},
     pathway: data.pathway,
     mistakes: data.mistakes,
     notes: data.notes,

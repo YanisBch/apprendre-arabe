@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "rule": {
+    "id": "verb_moods",
+    "title": "Les modes du verbe : indicatif, subjonctif, jussif",
+    "summary": "À l’inaccompli, la fin du verbe change selon la particule qui le précède.",
+    "explanation": [
+      "Indicatif (marfūʿ) : c’est le mode par défaut. Le verbe finit par une ḍamma (yaktubu), ou garde son nūn final (yaktubūna, « ils écrivent »).",
+      "Subjonctif (manṣūb) : après an (أَنْ, « que »), lan (لَنْ, négation du futur), kay (كَيْ, « afin que ») et ḥattā (حَتَّى, « jusqu’à ce que »). Le verbe finit par une fatḥa (yaktuba), ou perd son nūn final (yaktubū).",
+      "Jussif (majzūm) : après lam (لَمْ, négation du passé), lā de l’interdiction (لَا, « ne… pas ! »), li de l’ordre (لِـ) et dans une phrase conditionnelle (إِنْ). Le verbe finit par un sukūn (yaktub), perd son nūn final, ou raccourcit sa voyelle longue finale (yakūnu → yakun).",
+      "Attention : lā (لَا) de simple négation ne change pas le mode (lā abraḥu, indicatif) ; seul le lā de l’interdiction met au jussif."
+    ],
+    "source": "Rédaction du projet (choix du mot et de son analyse)",
+    "licence": {
+      "name": "Licence du projet (à définir)",
+      "status": "à valider"
+    },
+    "validation": {
+      "status": "à valider",
+      "reviewedBy": null,
+      "date": null
+    }
+  },
+  "items": [
+    {
+      "id": "1-5-a",
+      "ref": "1:5",
+      "wordIndex": 1,
+      "skeleton": "نعبد",
+      "mood": "indicatif",
+      "sign": "damma",
+      "marker": null,
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "1-5-b",
+      "ref": "1:5",
+      "wordIndex": 3,
+      "skeleton": "نستعين",
+      "mood": "indicatif",
+      "sign": "damma",
+      "marker": null,
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "2-3-a",
+      "ref": "2:3",
+      "wordIndex": 1,
+      "skeleton": "يؤمنون",
+      "mood": "indicatif",
+      "sign": "nun",
+      "marker": null,
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "2-24-a",
+      "ref": "2:24",
+      "wordIndex": 2,
+      "skeleton": "تفعلوا",
+      "mood": "jussif",
+      "sign": "nun_dropped",
+      "marker": {
+        "wordIndex": 1,
+        "skeleton": "لم",
+        "label": "lam (لَمْ, négation du passé)"
+      },
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "2-24-b",
+      "ref": "2:24",
+      "wordIndex": 4,
+      "skeleton": "تفعلوا",
+      "mood": "subjonctif",
+      "sign": "nun_dropped",
+      "marker": {
+        "wordIndex": 3,
+        "skeleton": "ولن",
+        "label": "wa-lan (وَلَنْ, « et … ne … jamais »)"
+      },
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "3-92-a",
+      "ref": "3:92",
+      "wordIndex": 1,
+      "skeleton": "تنالوا",
+      "mood": "subjonctif",
+      "sign": "nun_dropped",
+      "marker": {
+        "wordIndex": 0,
+        "skeleton": "لن",
+        "label": "lan (لَنْ, négation du futur)"
+      },
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "3-92-b",
+      "ref": "3:92",
+      "wordIndex": 4,
+      "skeleton": "تنفقوا",
+      "mood": "subjonctif",
+      "sign": "nun_dropped",
+      "marker": {
+        "wordIndex": 3,
+        "skeleton": "حتى",
+        "label": "ḥattā (حَتَّى, « jusqu’à ce que »)"
+      },
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "3-92-c",
+      "ref": "3:92",
+      "wordIndex": 6,
+      "skeleton": "تحبون",
+      "mood": "indicatif",
+      "sign": "nun",
+      "marker": null,
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "18-60-a",
+      "ref": "18:60",
+      "wordIndex": 5,
+      "skeleton": "أبرح",
+      "mood": "indicatif",
+      "sign": "damma",
+      "marker": {
+        "wordIndex": 4,
+        "skeleton": "لا",
+        "label": "lā (لَا, simple négation)"
+      },
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "18-60-b",
+      "ref": "18:60",
+      "wordIndex": 7,
+      "skeleton": "أبلغ",
+      "mood": "subjonctif",
+      "sign": "fatha",
+      "marker": {
+        "wordIndex": 6,
+        "skeleton": "حتى",
+        "label": "ḥattā (حَتَّى, « jusqu’à ce que »)"
+      },
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "20-91-a",
+      "ref": "20:91",
+      "wordIndex": 2,
+      "skeleton": "نبرح",
+      "mood": "subjonctif",
+      "sign": "fatha",
+      "marker": {
+        "wordIndex": 1,
+        "skeleton": "لن",
+        "label": "lan (لَنْ, négation du futur)"
+      },
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "20-91-b",
+      "ref": "20:91",
+      "wordIndex": 6,
+      "skeleton": "يرجع",
+      "mood": "subjonctif",
+      "sign": "fatha",
+      "marker": {
+        "wordIndex": 5,
+        "skeleton": "حتى",
+        "label": "ḥattā (حَتَّى, « jusqu’à ce que »)"
+      },
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "90-5-a",
+      "ref": "90:5",
+      "wordIndex": 0,
+      "skeleton": "أيحسب",
+      "mood": "indicatif",
+      "sign": "damma",
+      "marker": null,
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "90-5-b",
+      "ref": "90:5",
+      "wordIndex": 3,
+      "skeleton": "يقدر",
+      "mood": "subjonctif",
+      "sign": "fatha",
+      "marker": {
+        "wordIndex": 2,
+        "skeleton": "لن",
+        "label": "lan (لَنْ, négation du futur)"
+      },
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "96-14-a",
+      "ref": "96:14",
+      "wordIndex": 1,
+      "skeleton": "يعلم",
+      "mood": "jussif",
+      "sign": "sukun",
+      "marker": {
+        "wordIndex": 0,
+        "skeleton": "ألم",
+        "label": "a-lam (أَلَمْ, « ne sait-il pas… ? »)"
+      },
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "112-3-a",
+      "ref": "112:3",
+      "wordIndex": 1,
+      "skeleton": "يلد",
+      "mood": "jussif",
+      "sign": "sukun",
+      "marker": {
+        "wordIndex": 0,
+        "skeleton": "لم",
+        "label": "lam (لَمْ, négation du passé)"
+      },
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "112-3-b",
+      "ref": "112:3",
+      "wordIndex": 3,
+      "skeleton": "يولد",
+      "mood": "jussif",
+      "sign": "sukun",
+      "marker": {
+        "wordIndex": 2,
+        "skeleton": "ولم",
+        "label": "wa-lam (وَلَمْ, « et … ne pas »)"
+      },
+      "source": "Rédaction du projet (choix du mot et de son analyse)",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    }
+  ]
+}

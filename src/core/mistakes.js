@@ -14,8 +14,9 @@ export const V5_MISTAKE_COLLECTIONS = Object.freeze(['letters', 'harakat', 'word
 /**
  * Collections concernées par « revoir les erreurs ».
  * v6 : s'y ajoutent le classement solaire / lunaire et les sons proches.
+ * v7 : et l'iʿrāb (accord selon la fonction, modes du verbe).
  */
-export const MISTAKE_COLLECTIONS = [...V5_MISTAKE_COLLECTIONS, 'sunMoon', 'soundPairs'];
+export const MISTAKE_COLLECTIONS = [...V5_MISTAKE_COLLECTIONS, 'sunMoon', 'soundPairs', 'irab'];
 
 /** Nombre de bonnes réponses d'affilée pour sortir de la liste. */
 export const MISTAKE_EXIT_STREAK = 2;

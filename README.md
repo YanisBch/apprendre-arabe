@@ -33,6 +33,9 @@ compte, y compris hors ligne.
   appliquée aux mots et aux versets ; enregistrement de sa propre lecture au micro, gardé sur
   l'appareil, à réécouter à côté du récitateur, et à supprimer. Sans audio de récitateur
   (cas actuel), la surbrillance avance seule au rythme choisi.
+- **Iʿrāb (v7)** : fonction et désinence sous certains mots des exemples de grammaire ; exercice
+  d'accord (choisir la désinence d'un nom selon sa fonction) ; exercice des modes du verbe
+  (indicatif, subjonctif, jussif) sur des versets, ouvert après l'import des versets.
 - **Écoute (v5)** : vitesse 0,5×, 0,75× ou 1× (retenue), lecture en boucle des versets, bouton
   lecture / arrêt. Voir [docs/audio.md](docs/audio.md).
 - **Bases des lettres (v6)** : un exemple pour chaque lettre ; la hamza et ses 5 formes
@@ -58,20 +61,21 @@ npm install
 npm run dev        # serveur de développement : http://localhost:5173
 ```
 
-| Commande                                           | Rôle                                                                                   |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `npm run dev`                                      | serveur de développement avec rechargement automatique                                 |
-| `npm run dev:https`                                | même serveur, en HTTPS sur le réseau local (micro sur téléphone, voir plus bas)        |
-| `npm test`                                         | tests unitaires (Vitest)                                                               |
-| `npm run test:watch`                               | tests relancés à chaque modification                                                   |
-| `npm run lint`                                     | vérification du code (ESLint)                                                          |
-| `npm run format`                                   | mise en forme du code (Prettier)                                                       |
-| `npm run build`                                    | compilation dans `dist/`                                                               |
-| `npm run preview`                                  | aperçu de la version compilée, avec le service worker                                  |
-| `npm run icons`                                    | régénère les icônes à partir de `public/icon.svg`                                      |
-| `npm run check:content`                            | vérifie licences et textes coraniques à valider (`-- --strict` : échoue s'il en reste) |
-| `npm run check:offline`                            | compile, puis vérifie que tout ce qu'il faut est mis en cache pour le hors-ligne       |
-| `npm run import:uthmani -- <fichier> <AAAA-MM-JJ>` | ajoute le texte ʿUthmānī de Tanzil aux versets (voir ci-dessous)                       |
+| Commande                                             | Rôle                                                                                   |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `npm run dev`                                        | serveur de développement avec rechargement automatique                                 |
+| `npm run dev:https`                                  | même serveur, en HTTPS sur le réseau local (micro sur téléphone, voir plus bas)        |
+| `npm test`                                           | tests unitaires (Vitest)                                                               |
+| `npm run test:watch`                                 | tests relancés à chaque modification                                                   |
+| `npm run lint`                                       | vérification du code (ESLint)                                                          |
+| `npm run format`                                     | mise en forme du code (Prettier)                                                       |
+| `npm run build`                                      | compilation dans `dist/`                                                               |
+| `npm run preview`                                    | aperçu de la version compilée, avec le service worker                                  |
+| `npm run icons`                                      | régénère les icônes à partir de `public/icon.svg`                                      |
+| `npm run check:content`                              | vérifie licences et textes coraniques à valider (`-- --strict` : échoue s'il en reste) |
+| `npm run check:offline`                              | compile, puis vérifie que tout ce qu'il faut est mis en cache pour le hors-ligne       |
+| `npm run import:verses -- <simple> <uthmani> <date>` | importe depuis Tanzil les versets listés dans `src/data/verses.json` (voir ci-dessous) |
+| `npm run import:uthmani -- <fichier> <AAAA-MM-JJ>`   | ajoute le texte ʿUthmānī de Tanzil aux versets (voir ci-dessous)                       |
 
 Le service worker n'est actif qu'avec la version compilée (`npm run build` puis
 `npm run preview`). C'est avec elle qu'il faut tester le mode hors ligne.
@@ -88,6 +92,20 @@ l'enregistrement sur un téléphone relié au même réseau Wi-Fi que l'ordinate
    réécouter, puis « Supprimer l'enregistrement ».
 
 Sur ordinateur, `npm run dev` (http://localhost:5173) suffit.
+
+## Importer des versets (modes du verbe)
+
+L'exercice des modes du verbe utilise 8 versets (liste dans `src/data/verses.json`) dont le
+texte n'est jamais saisi à la main :
+
+1. Sur [tanzil.net/download](https://tanzil.net/download/), télécharger au format « Text (with
+   aya numbers) » :
+   - le texte « Simple », **sans** signes de pause, **avec** tatwīl sous l'alif suscrit ;
+   - le texte « Uthmani », **avec** signes de pause, sajda et rubʿ, **avec** tatwīl.
+2. `npm run import:verses -- quran-simple.txt quran-uthmani.txt AAAA-MM-JJ` (date du
+   téléchargement). Le script refuse un mauvais fichier et n'écrit rien en cas d'erreur.
+3. Il contrôle ensuite chaque verbe de l'exercice sur le texte importé, et signale ceux à
+   corriger. Lancer `npm test`.
 
 ## Mode hors ligne
 
@@ -156,7 +174,8 @@ src/
 │   ├── quiz.js              questions et distracteurs (alphabet)
 │   ├── harakat.js           application d'un signe à une lettre, questions sur les signes
 │   ├── reading.js           lecture guidée, variantes de lecture, dictée
-│   ├── grammar/             moteur de règles : article, tanwīn, pause, hamza, questions
+│   ├── grammar/             moteur de règles : article, tanwīn, pause, hamza, questions ;
+│   │                        v7 : accord.js (désinence selon la fonction), verbMoods.js
 │   ├── basics/              v6 : solaires / lunaires, sons proches, voyelles, vocalisation,
 │   │                        lettres incomplètes (letterAudit.js)
 │   ├── contentAudit.js      audit des licences et des textes coraniques à valider
@@ -164,6 +183,7 @@ src/
 │   ├── quranText.js         lecture d'un fichier Tanzil, découpage d'un verset en mots (v5)
 │   ├── irab.js              iʿrāb : désinences, validation, analyses à valider (v5)
 │   ├── playback.js          écoute : vitesse retenue, boucle, lecteur unique (v5)
+│   ├── verseImport.js       import de versets choisis depuis Tanzil (v7)
 │   ├── readAlong.js         lecture pas à pas : surbrillance, mot seul, boucle, compteur (v7)
 │   ├── recordings.js        enregistrements personnels : IndexedDB, format, erreurs (v7)
 │   ├── review.js            « revoir les erreurs » : série prioritaire et questions (v5)
@@ -264,13 +284,14 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
 
 ```json
 {
-  "version": 6,
+  "version": 7,
   "letters": { "ba": { "level": 1, "dueAt": 0, "correct": 5, "wrong": 1, "lastReviewedAt": 0 } },
   "harakat": {},
   "words": {},
   "grammar": {},
   "sunMoon": { "shin": { "level": 2, "dueAt": 0, "correct": 2, "wrong": 0, "lastReviewedAt": 0 } },
   "soundPairs": {},
+  "irab": {},
   "pathway": {
     "acquired": { "lettres": 1794222779633 },
     "placement": { "status": "done", "at": 1794222809772, "validated": ["lettres"] }
@@ -281,6 +302,9 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
   "preferences": { "playbackRate": 1 }
 }
 ```
+
+v7 : `irab` (accord selon la fonction, modes du verbe), suivi par répétition espacée et dans
+« Revoir les erreurs ».
 
 v6 : `sunMoon` (classement solaire / lunaire, une entrée par lettre) et `soundPairs` (une
 entrée par paire de sons proches), suivis par répétition espacée et dans « Revoir les
@@ -304,10 +328,11 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
 - Les anciennes données sont migrées automatiquement.
 - Une copie brute est d'abord conservée sous `apprendre-arabe:progress:backup-vN` (N = ancienne
   version).
-- Les migrations v1 → v2 → v3 → v4 → v5 → v6 sont testées, dont une sur une copie réelle du
+- Les migrations v1 → v2 → v3 → v4 → v5 → v6 → v7 sont testées, dont une sur une copie réelle du
   localStorage v2 (`src/test-utils/fixtures/localStorage-v2.json`) et sur des sauvegardes v3 et
   v4 construites à partir du format du code (`localStorage-v3.json`, `localStorage-v4.json`),
-  et sur une sauvegarde v5 (`localStorage-v5.json`, obtenue en migrant la v4 de test).
+  et sur des sauvegardes v5 et v6 (`localStorage-v5.json`, `localStorage-v6.json`, obtenues en
+  migrant celle de la version précédente).
 - Une copie réelle d'un navigateur en v4 peut être ajoutée sous
   `src/test-utils/fixtures/localStorage-v4-reel.json` (même forme que les autres fixtures) :
   le test correspondant de `migrations.v5.test.js` est sauté tant qu'elle n'existe pas.
@@ -336,7 +361,7 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
    location.reload();
    ```
 
-3. Vérifier que `localStorage.getItem('apprendre-arabe:progress')` est en `"version":6`, que la
+3. Vérifier que `localStorage.getItem('apprendre-arabe:progress')` est en `"version":7`, que la
    copie `apprendre-arabe:progress:backup-v3` existe, et que l'accueil affiche « Les lettres »
    acquise et « Les harakāt » en cours.
 

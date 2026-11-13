@@ -1,6 +1,8 @@
 // Explication d'une règle : le texte de la règle, puis deux exemples.
 // Afficher la fiche marque la règle comme découverte (elle entre dans les révisions).
 
+import { irabPanel } from '../../components/irabPanel.js';
+import { splitQuranWords } from '../../core/quranText.js';
 import { getRule, getRuleNeighbors, rules } from '../../content/grammar.js';
 import { audioButton } from '../../components/audioButton.js';
 import { verificationBadge } from '../../components/verificationBadge.js';
@@ -47,6 +49,22 @@ function exampleCard(example, index) {
     h('p', { class: 'reading center' }, example.transliteration),
     h('p', { class: 'translation center' }, `« ${example.translation} »`),
     h('p', null, richText(example.note)),
+    // v7 : iʿrāb de certains mots du verset, dans un encart discret sous chaque mot.
+    example.wordsIrab &&
+      h(
+        'div',
+        { class: 'words-irab' },
+        example.wordsIrab.map((w) =>
+          h(
+            'div',
+            { class: 'word-irab' },
+            arabic('p', splitQuranWords(example.textUthmani ?? example.text)[w.index], {
+              class: 'vocalized-inline word-irab-text',
+            }),
+            irabPanel({ irab: w.irab }),
+          ),
+        ),
+      ),
     audioButton(example, { loop: example.kind === 'verse' }),
     h(
       'p',

@@ -44,8 +44,9 @@ beforeEach(() => {
 afterEach(() => warn.mockRestore());
 
 describe('migration v5 → v6', () => {
-  it('la version actuelle est la v6', () => {
-    expect(PROGRESS_VERSION).toBe(6);
+  it('la version actuelle est la v6 ou une version ultérieure', () => {
+    // v7 : PROGRESS_VERSION est passé à 7 ; la migration v5 → v6 reste testée telle quelle.
+    expect(PROGRESS_VERSION).toBeGreaterThanOrEqual(6);
     expect(isValidProgress(createEmptyProgress())).toBe(true);
   });
 
@@ -67,6 +68,7 @@ describe('migration v5 → v6', () => {
   });
 
   it('le résultat est une v6 valide', () => {
+    // v7 : validé avec le format v6 (ses collections), pas avec celui de la version actuelle.
     expect(isValidProgress(MIGRATIONS[5](V5_DATA))).toBe(true);
   });
 
@@ -75,7 +77,7 @@ describe('migration v5 → v6', () => {
   });
 
   it('enchaîne v1 → v6 sans rien perdre', () => {
-    const migrated = migrate(JSON.parse(V1_RAW));
+    const migrated = migrate(JSON.parse(V1_RAW), 6); // v7 : arrêt à la v6
     expect(migrated.version).toBe(6);
     expect(migrated.letters).toEqual(JSON.parse(V1_RAW).letters);
     expect(migrated.mistakes).toEqual({ 'letters:ba': { since: 5, streak: 0 } });
@@ -102,7 +104,7 @@ describe('migration v5 → v6', () => {
   });
 
   it('les nouvelles collections entrent dans « revoir les erreurs »', () => {
-    let progress = migrate(V5_DATA);
+    let progress = migrate(V5_DATA, 6);
     progress = recordItemAnswer(progress, 'sunMoon', 'sad', false, NOW);
     progress = recordItemAnswer(progress, 'soundPairs', 'sad-sin', false, NOW);
     expect(progress.mistakes).toMatchObject({
@@ -125,7 +127,7 @@ describe('chargement des anciennes sauvegardes en v6', () => {
     const storage = memoryStorage({ [STORAGE_KEY]: raw });
     const before = JSON.parse(raw);
     const progress = loadProgress(storage);
-    expect(progress.version).toBe(6);
+    expect(progress.version).toBe(PROGRESS_VERSION); // v7 : jusqu'à la version actuelle
     for (const c of ['letters', 'harakat', 'words', 'grammar']) {
       expect(progress[c]).toEqual(before[c] ?? {});
     }
@@ -144,7 +146,7 @@ describe('chargement des anciennes sauvegardes en v6', () => {
   it('v5 : réenregistrée en v6, elle est relue sans nouvelle migration', () => {
     const storage = memoryStorage({ [STORAGE_KEY]: V5_RAW });
     saveProgress(loadProgress(storage), storage);
-    expect(loadProgress(storage).version).toBe(6);
+    expect(loadProgress(storage).version).toBe(PROGRESS_VERSION);
     expect(Object.keys(storage.data).sort()).toEqual([migrationBackupKey(5), STORAGE_KEY].sort());
   });
 

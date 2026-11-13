@@ -7,6 +7,13 @@ import { letters } from '../content/alphabet.js';
 import { harakat } from '../content/harakat.js';
 import { words } from '../content/words.js';
 import { soundPairs, sunMoonPool } from '../content/basics.js';
+import {
+  accordCases,
+  accordFunctions,
+  accordItemNouns,
+  availableMoods,
+  lookupVerse,
+} from '../content/irab.js';
 import { choiceQuestion } from '../components/choiceQuestion.js';
 import { arabic, h, replace } from '../components/dom.js';
 import { noteEditor } from '../components/noteEditor.js';
@@ -16,7 +23,21 @@ import { buildReviewQuestion, planReview } from '../core/review.js';
 import { getProgress, updateProgress } from '../store.js';
 
 // v6 : s'y ajoutent les mots du classement solaire / lunaire et les paires de sons proches.
-const CONTENT = { letters, harakat, words, sunMoonPool, soundPairs };
+// v7 : et l'iʿrāb (accord selon la fonction, modes du verbe).
+const CONTENT = {
+  letters,
+  harakat,
+  words,
+  sunMoonPool,
+  soundPairs,
+  irab: {
+    functions: accordFunctions,
+    cases: accordCases,
+    nouns: accordItemNouns,
+    moods: availableMoods,
+    lookup: lookupVerse,
+  },
+};
 
 /** Libellé de chaque type d'élément. */
 const KIND_LABELS = {
@@ -25,6 +46,7 @@ const KIND_LABELS = {
   words: 'Mot',
   sunMoon: 'Solaire ou lunaire',
   soundPairs: 'Sons proches',
+  irab: 'Iʿrāb',
 };
 
 /**

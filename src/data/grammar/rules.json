@@ -56,7 +56,17 @@
             "status": "à valider",
             "reviewedBy": null,
             "date": null
-          }
+          },
+          "wordsIrab": [
+            {
+              "index": 0,
+              "irab": {
+                "fonction": "Coordonné (maʿṭūf) à « aš-šamsi » du verset précédent, au cas indirect (majrūr).",
+                "desinence": "kasra",
+                "statut": "a_valider"
+              }
+            }
+          ]
         },
         {
           "kind": "word",
@@ -236,7 +246,25 @@
             "status": "à valider",
             "reviewedBy": null,
             "date": null
-          }
+          },
+          "wordsIrab": [
+            {
+              "index": 3,
+              "irab": {
+                "fonction": "Attribut (ḫabar) du verbe « kāna », placé avant son sujet, au cas direct (manṣūb).",
+                "desinence": "tanwin_fath",
+                "statut": "a_valider"
+              }
+            },
+            {
+              "index": 4,
+              "irab": {
+                "fonction": "Sujet (ism) du verbe « kāna », placé après son attribut, au cas sujet (marfūʿ).",
+                "desinence": "tanwin_damm",
+                "statut": "a_valider"
+              }
+            }
+          ]
         },
         {
           "kind": "word",
@@ -503,7 +531,25 @@
             "status": "à valider",
             "reviewedBy": null,
             "date": null
-          }
+          },
+          "wordsIrab": [
+            {
+              "index": 1,
+              "irab": {
+                "fonction": "Complément d’objet direct (mafʿūl bihi) du verbe « aqīmū », au cas direct (manṣūb).",
+                "desinence": "fatha",
+                "statut": "a_valider"
+              }
+            },
+            {
+              "index": 3,
+              "irab": {
+                "fonction": "Complément d’objet direct (mafʿūl bihi) du verbe « ātū », au cas direct (manṣūb).",
+                "desinence": "fatha",
+                "statut": "a_valider"
+              }
+            }
+          ]
         },
         {
           "kind": "word",
@@ -680,7 +726,17 @@
             "status": "à valider",
             "reviewedBy": null,
             "date": null
-          }
+          },
+          "wordsIrab": [
+            {
+              "index": 2,
+              "irab": {
+                "fonction": "Complément d’objet direct (mafʿūl bihi) du verbe « ḫāfa », au cas direct (manṣūb).",
+                "desinence": "fatha",
+                "statut": "a_valider"
+              }
+            }
+          ]
         },
         {
           "kind": "word",
@@ -770,7 +826,17 @@
             "status": "à valider",
             "reviewedBy": null,
             "date": null
-          }
+          },
+          "wordsIrab": [
+            {
+              "index": 0,
+              "irab": {
+                "fonction": "Sujet de la phrase nominale (mubtadaʾ), au cas sujet (marfūʿ).",
+                "desinence": "damma",
+                "statut": "a_valider"
+              }
+            }
+          ]
         },
         {
           "kind": "verse",
@@ -804,7 +870,17 @@
             "status": "à valider",
             "reviewedBy": null,
             "date": null
-          }
+          },
+          "wordsIrab": [
+            {
+              "index": 3,
+              "irab": {
+                "fonction": "Complément d’objet direct (mafʿūl bihi) du verbe « nazzalnā », au cas direct (manṣūb).",
+                "desinence": "fatha",
+                "statut": "a_valider"
+              }
+            }
+          ]
         }
       ]
     }

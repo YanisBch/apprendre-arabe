@@ -694,6 +694,59 @@ règles. Le champ `validation` (`status`, `reviewedBy`, `date`) existe déjà su
 entrées et déclenche déjà la mention « non vérifié » : il est réutilisé tel quel (choix validé
 avant la phase 1).
 
+### 66. Accord : désinence selon la fonction ☐ (`src/data/grammar/irabAccord.json`, `core/grammar/accord.js`)
+
+- Cinq fonctions : sujet d'une phrase nominale (mubtadaʾ) et sujet d'un verbe (fāʿil) →
+  marfūʿ, ḍamma ; complément d'objet direct (mafʿūl bihi) → manṣūb, fatḥa ; nom après une
+  préposition (majrūr bi-ḥarf) et complément du nom (muḍāf ilayhi) → majrūr, kasra.
+- **Simplification** : seulement les 29 noms singuliers à déclinaison complète de
+  `nouns.json`, à la forme définie. Ni duel, ni pluriel régulier, ni diptote, ni tanwīn.
+  Les formes ne sont pas saisies : elles sont calculées à partir de la forme définie.
+- Le mot est montré sans sa voyelle finale ; on choisit parmi ses trois formes.
+- La traduction affichée vient de `nouns.json` (« une âme ») alors que le mot est défini
+  (« l'âme ») : à reformuler ?
+- Termes français : « cas sujet », « cas direct », « cas indirect » (déjà signalés en
+  décision 50).
+
+### 67. Modes du verbe ☐ (`src/data/grammar/verbMoods.json`, `core/grammar/verbMoods.js`)
+
+- Règle présentée : indicatif (ḍamma, nūn conservé), subjonctif après an, lan, kay, ḥattā
+  (fatḥa, nūn supprimé), jussif après lam, lā de l'interdiction, li de l'ordre, in
+  conditionnel (sukūn, nūn supprimé, voyelle longue raccourcie). Le lā de simple négation ne
+  change pas le mode (18:60, lā abraḥu).
+- **17 verbes** choisis par le projet, dans 10 versets : 1:5 (×2), 2:3, 2:24 (×2), 3:92
+  (×3), 18:60 (×2), 20:91 (×2), 90:5 (×2), 96:14, 112:3 (×2). À relire un par un : mode,
+  particule, signe.
+- **Contrôle automatique** : pour chaque verbe, le projet donne sa position, ses lettres et le
+  signe de fin attendu ; ils sont comparés au texte importé de Tanzil. Un verbe qui ne
+  correspond pas reste fermé, et l'import le signale. Ce contrôle a déjà écarté 112:4
+  (يَكُن : Tanzil n'écrit pas de sukūn, le nūn s'assimile au lām suivant), et 90:8 pour
+  la même raison (نَجْعَل لَّهُ).
+- **L'exercice reste fermé** tant que les trois modes ne sont pas représentés, c'est-à-dire
+  jusqu'à l'import des versets (`npm run import:verses`, voir README). Seuls les deux verbes de
+  1:5 (indicatif) sont déjà disponibles.
+
+### 68. Iʿrāb des mots des exemples ☐ (`rules.json → examples[].wordsIrab`)
+
+- 8 analyses ajoutées, toutes « a_valider », rédigées sans source :
+  - 112:4 : كُفُوًا, attribut de kāna placé avant son sujet, manṣūb (tanwīn fatḥ) ;
+    أَحَدٌ, sujet de kāna placé après, marfūʿ (tanwīn ḍamm) ;
+  - 2:43 : الصَّلَاةَ et الزَّكَاةَ, compléments d'objet, manṣūb (fatḥa) ;
+  - 15:9 : الذِّكْرَ, complément d'objet, manṣūb ;
+  - 91:2 : الْقَمَرِ, coordonné à aš-šamsi du verset 1, majrūr (kasra) ;
+  - 3:2 : اللَّهُ, sujet de la phrase nominale, marfūʿ ;
+  - 55:46 : مَقَامَ, complément d'objet de ḫāfa, manṣūb.
+- Un test vérifie que la désinence annoncée se lit bien à la fin du mot dans le texte Tanzil.
+- Affichage : sous l'exemple, chaque mot annoté avec son encart replié (comme pour al-Fātiḥa).
+
+### 69. Versets importés pour les exercices ☐ (`src/data/verses.json`)
+
+- 8 versets à importer : 2:3, 2:24, 3:92, 18:60, 20:91, 90:5, 96:14, 112:3. Aucun premier
+  verset de sourate (Tanzil y ajoute la basmala).
+- Même source et mêmes options que pour al-Fātiḥa (textes « Simple » et « Uthmani » 1.1). Le
+  texte n'est jamais saisi : `npm run import:verses` le copie tel quel, avec son empreinte, la
+  source et la date. Un test vérifie ensuite qu'il n'a pas été retouché.
+
 ## Textes coraniques
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**
@@ -746,3 +799,5 @@ avant la phase 1).
 - **Exemples de la v6** (`sunMoon.json`, 28 noms ; `vowelLessons.json`, الشَّمْسُ) : formes de
   dictionnaire, citées hors contexte, `verbatim: false`, avec une référence indicative à
   vérifier (décision 53). Statut : « à valider ».
+- **Versets de la v7** (`verses.json`) : 8 versets pour les modes du verbe, à importer depuis
+  Tanzil, puis « à valider » comme les autres (décision 69).

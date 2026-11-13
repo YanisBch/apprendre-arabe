@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "note": "Versets importés depuis Tanzil par « npm run import:verses » : ne jamais saisir ni retoucher « text » et « textUthmani ». Tant qu’un verset n’est pas importé, ses champs de texte restent à null et les exercices qui en dépendent restent fermés.",
+  "source": null,
+  "sourceUthmani": null,
+  "verses": [
+    {
+      "ref": "2:3",
+      "surah": 2,
+      "ayah": 3,
+      "usedFor": "modes du verbe",
+      "text": null,
+      "textUthmani": null,
+      "quran": {
+        "references": ["2:3"],
+        "verbatim": true,
+        "sha256": null,
+        "sha256Uthmani": null
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 3.0",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "ref": "2:24",
+      "surah": 2,
+      "ayah": 24,
+      "usedFor": "modes du verbe",
+      "text": null,
+      "textUthmani": null,
+      "quran": {
+        "references": ["2:24"],
+        "verbatim": true,
+        "sha256": null,
+        "sha256Uthmani": null
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 3.0",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "ref": "3:92",
+      "surah": 3,
+      "ayah": 92,
+      "usedFor": "modes du verbe",
+      "text": null,
+      "textUthmani": null,
+      "quran": {
+        "references": ["3:92"],
+        "verbatim": true,
+        "sha256": null,
+        "sha256Uthmani": null
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 3.0",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "ref": "18:60",
+      "surah": 18,
+      "ayah": 60,
+      "usedFor": "modes du verbe",
+      "text": null,
+      "textUthmani": null,
+      "quran": {
+        "references": ["18:60"],
+        "verbatim": true,
+        "sha256": null,
+        "sha256Uthmani": null
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 3.0",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "ref": "20:91",
+      "surah": 20,
+      "ayah": 91,
+      "usedFor": "modes du verbe",
+      "text": null,
+      "textUthmani": null,
+      "quran": {
+        "references": ["20:91"],
+        "verbatim": true,
+        "sha256": null,
+        "sha256Uthmani": null
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 3.0",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "ref": "90:5",
+      "surah": 90,
+      "ayah": 5,
+      "usedFor": "modes du verbe",
+      "text": null,
+      "textUthmani": null,
+      "quran": {
+        "references": ["90:5"],
+        "verbatim": true,
+        "sha256": null,
+        "sha256Uthmani": null
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 3.0",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "ref": "96:14",
+      "surah": 96,
+      "ayah": 14,
+      "usedFor": "modes du verbe",
+      "text": null,
+      "textUthmani": null,
+      "quran": {
+        "references": ["96:14"],
+        "verbatim": true,
+        "sha256": null,
+        "sha256Uthmani": null
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 3.0",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "ref": "112:3",
+      "surah": 112,
+      "ayah": 3,
+      "usedFor": "modes du verbe",
+      "text": null,
+      "textUthmani": null,
+      "quran": {
+        "references": ["112:3"],
+        "verbatim": true,
+        "sha256": null,
+        "sha256Uthmani": null
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 3.0",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    }
+  ]
+}

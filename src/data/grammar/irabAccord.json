@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "rule": {
+    "id": "irab_accord",
+    "title": "La désinence selon la fonction",
+    "summary": "La dernière voyelle d’un nom change selon sa fonction dans la phrase : ḍamma au cas sujet, fatḥa au cas direct, kasra au cas indirect.",
+    "explanation": [
+      "En arabe, la fin d’un nom indique sa fonction : c’est l’iʿrāb. Pour un nom singulier défini (avec ال), la dernière lettre porte une voyelle brève.",
+      "Cas sujet (marfūʿ) : ḍamma. C’est le cas du sujet d’une phrase nominale (mubtadaʾ) et du sujet d’un verbe (fāʿil) : الْكِتَابُ.",
+      "Cas direct (manṣūb) : fatḥa. C’est le cas du complément d’objet direct (mafʿūl bihi) : الْكِتَابَ.",
+      "Cas indirect (majrūr) : kasra. C’est le cas d’un nom après une préposition (majrūr bi-ḥarf) et du complément du nom (muḍāf ilayhi) : الْكِتَابِ.",
+      "Simplification : cet exercice n’utilise que des noms singuliers qui suivent cette règle. Le duel, les pluriels réguliers et certains noms (diptotes) s’accordent autrement."
+    ],
+    "source": "Rédaction du projet",
+    "licence": {
+      "name": "Licence du projet (à définir)",
+      "status": "à valider"
+    },
+    "validation": {
+      "status": "à valider",
+      "reviewedBy": null,
+      "date": null
+    }
+  },
+  "functions": [
+    {
+      "id": "mubtada",
+      "label": "Sujet d’une phrase nominale",
+      "term": "mubtadaʾ",
+      "case": "marfu",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "fail",
+      "label": "Sujet d’un verbe",
+      "term": "fāʿil",
+      "case": "marfu",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "mafoul",
+      "label": "Complément d’objet direct",
+      "term": "mafʿūl bihi",
+      "case": "mansub",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "majrur_harf",
+      "label": "Nom après une préposition",
+      "term": "majrūr bi-ḥarf",
+      "case": "majrur",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "mudaf_ilayhi",
+      "label": "Complément du nom",
+      "term": "muḍāf ilayhi",
+      "case": "majrur",
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    }
+  ],
+  "cases": {
+    "marfu": {
+      "label": "cas sujet",
+      "term": "marfūʿ",
+      "desinence": "damma"
+    },
+    "mansub": {
+      "label": "cas direct",
+      "term": "manṣūb",
+      "desinence": "fatha"
+    },
+    "majrur": {
+      "label": "cas indirect",
+      "term": "majrūr",
+      "desinence": "kasra"
+    }
+  }
+}

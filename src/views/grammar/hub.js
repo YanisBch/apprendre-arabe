@@ -54,6 +54,19 @@ export function grammarHubView(container) {
         description: 'Lire un mot en liaison, puis en s’arrêtant à la fin.',
         lockedReason: modeLock('pause', 'pause ou tā’ marbūṭa'),
       },
+      // v7 : iʿrāb
+      {
+        href: '#/grammaire/accord',
+        label: 'Accord : désinence et fonction',
+        description: 'Choisir la voyelle finale d’un nom selon sa fonction (sujet, complément…).',
+        lockedReason: open ? null : READING_REQUIRED,
+      },
+      {
+        href: '#/grammaire/modes',
+        label: 'Modes du verbe',
+        description: 'Indicatif, subjonctif, jussif : les reconnaître dans des versets.',
+        lockedReason: open ? null : READING_REQUIRED,
+      },
     ],
     extra: h(
       'section',

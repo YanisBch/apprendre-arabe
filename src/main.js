@@ -28,6 +28,7 @@ import {
 import { dashboardView } from './views/dashboard.js';
 import { discoveryStartView, discoveryView } from './views/discovery.js';
 import { grammarHubView } from './views/grammar/hub.js';
+import { accordView, verbMoodsView } from './views/grammar/irab.js';
 import { pauseView } from './views/grammar/pause.js';
 import { practiceView } from './views/grammar/practice.js';
 import { ruleStartView, ruleView } from './views/grammar/rule.js';
@@ -174,6 +175,9 @@ const routes = [
     nav: 'grammar',
   },
   { pattern: '/grammaire/pause', view: pauseView, title: 'Lecture en pause', nav: 'grammar' },
+  // Iʿrāb (v7)
+  { pattern: '/grammaire/accord', view: accordView, title: 'Accord', nav: 'grammar' },
+  { pattern: '/grammaire/modes', view: verbMoodsView, title: 'Modes du verbe', nav: 'grammar' },
 ];
 
 const NAV_ITEMS = [
