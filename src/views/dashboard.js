@@ -217,6 +217,9 @@ export function dashboardView(container) {
       { class: 'card stack', 'aria-label': 'Autres actions' },
       !offerPlacement &&
         h('a', { class: 'btn', href: '#/positionnement' }, 'Refaire le test de positionnement'),
+      // v8
+      h('a', { class: 'btn', href: '#/carnet' }, 'Carnet de révision'),
+      h('a', { class: 'btn', href: '#/statistiques' }, 'Mes statistiques'),
       h('a', { class: 'btn', href: '#/sauvegarde' }, 'Exporter ou importer ma progression'),
       h(
         'button',

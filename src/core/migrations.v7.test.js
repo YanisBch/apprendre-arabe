@@ -32,8 +32,9 @@ beforeEach(() => {
 afterEach(() => warn.mockRestore());
 
 describe('migration v6 → v7', () => {
-  it('la version actuelle est la v7', () => {
-    expect(PROGRESS_VERSION).toBe(7);
+  it('la version actuelle est la v7 ou une version ultérieure', () => {
+    // v8 : PROGRESS_VERSION est passé à 8 ; la migration v6 → v7 reste testée telle quelle.
+    expect(PROGRESS_VERSION).toBeGreaterThanOrEqual(7);
     expect(isValidProgress(createEmptyProgress())).toBe(true);
   });
 
@@ -63,9 +64,9 @@ describe('migration v6 → v7', () => {
       version: 1,
       letters: { ba: { level: 1, dueAt: 10, correct: 4, wrong: 2, lastReviewedAt: 5 } },
     };
-    expect(migrate(v1)).toMatchObject({ version: 7, letters: v1.letters, irab: {} });
+    expect(migrate(v1, 7)).toMatchObject({ version: 7, letters: v1.letters, irab: {} });
     const v5 = JSON.parse(fixtureV5.localStorage[STORAGE_KEY]);
-    const migrated = migrate(v5);
+    const migrated = migrate(v5, 7); // v8 : arrêt à la v7
     expect(migrated.version).toBe(7);
     expect(migrated.notes).toEqual(v5.notes);
     expect(isValidProgress(migrated)).toBe(true);
@@ -93,7 +94,7 @@ describe('chargement des anciennes sauvegardes en v7', () => {
     const storage = memoryStorage({ [STORAGE_KEY]: raw });
     const before = JSON.parse(raw);
     const progress = loadProgress(storage);
-    expect(progress.version).toBe(7);
+    expect(progress.version).toBe(PROGRESS_VERSION); // v8 : jusqu'à la version actuelle
     for (const c of ['letters', 'harakat', 'words', 'grammar'])
       expect(progress[c]).toEqual(before[c] ?? {});
     expect(progress.irab).toEqual({});
@@ -104,7 +105,10 @@ describe('chargement des anciennes sauvegardes en v7', () => {
   it('v6 : réenregistrée en v7, elle est relue sans nouvelle migration', () => {
     const storage = memoryStorage({ [STORAGE_KEY]: V6_RAW });
     saveProgress(loadProgress(storage), storage);
-    expect(loadProgress(storage)).toMatchObject({ version: 7, sunMoon: V6_DATA.sunMoon });
+    expect(loadProgress(storage)).toMatchObject({
+      version: PROGRESS_VERSION,
+      sunMoon: V6_DATA.sunMoon,
+    });
     expect(Object.keys(storage.data).sort()).toEqual([migrationBackupKey(6), STORAGE_KEY].sort());
   });
 });

@@ -17,8 +17,9 @@ describe('collections', () => {
     // v3 : ajout de la collection « grammar ». v4 : ajout du suivi du parcours.
     // v5 : éléments à revoir, notes, versets lus et préférences.
     // v6 : collections « sunMoon » et « soundPairs ». v7 : collection « irab ».
+    // v8 : collection « verses » et journal d'activité.
     expect(createEmptyProgress()).toEqual({
-      version: 7,
+      version: 8,
       letters: {},
       harakat: {},
       words: {},
@@ -26,11 +27,13 @@ describe('collections', () => {
       sunMoon: {},
       soundPairs: {},
       irab: {},
+      verses: {},
       pathway: { acquired: {}, placement: null },
       mistakes: {},
       notes: {},
       versesRead: {},
       preferences: { playbackRate: 1 },
+      activity: {},
     });
   });
 

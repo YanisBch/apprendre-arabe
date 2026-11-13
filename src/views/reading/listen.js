@@ -12,11 +12,13 @@ import { arabic, h, replace } from '../../components/dom.js';
 import { recorderPanel } from '../../components/recorder.js';
 import { verificationBadge } from '../../components/verificationBadge.js';
 import { getPlaybackRate } from '../../core/playback.js';
+import { addListening } from '../../core/activity.js';
+import { recordVerseReading } from '../../core/notebook.js';
 import { createReadAlong, isTimingComplete } from '../../core/readAlong.js';
 import { recordingKey } from '../../core/recordings.js';
 import { splitQuranWords } from '../../core/quranText.js';
 import { navigate } from '../../router.js';
-import { getProgress } from '../../store.js';
+import { getProgress, updateProgress } from '../../store.js';
 
 /** @type {import('../../router.js').View} */
 export function listenView(container, { id } = {}) {
@@ -31,6 +33,16 @@ export function listenView(container, { id } = {}) {
   let recorder = null;
   let unsubscribe = null;
   let destroyed = false;
+  let stopTracking = null;
+  let playingSince = null;
+
+  function flushListening() {
+    if (playingSince === null) return;
+    const now = Date.now();
+    const elapsed = now - playingSince;
+    playingSince = null;
+    updateProgress((p) => addListening(p, elapsed, now));
+  }
 
   const loading = h('p', { class: 'muted' }, 'Préparation du verset…');
   replace(container, loading);
@@ -168,6 +180,38 @@ export function listenView(container, { id } = {}) {
     );
 
     unsubscribe = reader.subscribe(update);
+    // v8 : temps de lecture pas à pas (ou d'écoute), ajouté au journal d'activité.
+    stopTracking = reader.subscribe((state) => {
+      if (state.playing && playingSince === null) playingSince = Date.now();
+      if (!state.playing) flushListening();
+    });
+
+    // v8 : relecture notée pour le carnet de révision.
+    const readingStatus = h('p', { class: 'muted', role: 'status', 'aria-live': 'polite' });
+    const rate = (ok) => {
+      updateProgress((p) => recordVerseReading(p, verse.id, ok, Date.now()));
+      readingStatus.textContent = ok
+        ? 'Noté : ce verset reviendra dans le carnet plus tard.'
+        : 'Noté : ce verset reste à revoir dans le carnet.';
+    };
+    const selfCheck = h(
+      'section',
+      { class: 'card stack', 'aria-labelledby': 'selfcheck-title' },
+      h('h2', { id: 'selfcheck-title' }, 'Comment s’est passée votre lecture ?'),
+      h(
+        'div',
+        { class: 'row wrap' },
+        h(
+          'button',
+          { class: 'btn btn-primary', type: 'button', onclick: () => rate(true) },
+          'Bien lu',
+        ),
+        h('button', { class: 'btn', type: 'button', onclick: () => rate(false) }, 'À revoir'),
+        h('a', { class: 'btn', href: `#/lecture/memoriser/${verse.id}` }, 'Mémoriser ce verset'),
+      ),
+      readingStatus,
+      h('a', { href: '#/carnet' }, 'Ouvrir le carnet de révision'),
+    );
     recorder = recorderPanel(recordingKey('verse', verse.id));
 
     const previous = verses[index - 1];
@@ -228,6 +272,7 @@ export function listenView(container, { id } = {}) {
         audioButton(verse, { loop: true }),
       ),
       recorder.element,
+      selfCheck,
       h(
         'nav',
         { class: 'pager', 'aria-label': 'Versets voisins' },
@@ -254,6 +299,8 @@ export function listenView(container, { id } = {}) {
   return () => {
     destroyed = true;
     unsubscribe?.();
+    flushListening();
+    stopTracking?.();
     reader?.destroy();
     recorder?.destroy();
   };

@@ -8,7 +8,9 @@
 // Ne jamais modifier une migration déjà publiée : des utilisateurs ont peut-être
 // encore des données dans ce format.
 
+import { initialActivity, isValidActivity } from './activity.js';
 import { initialMistakes, isValidMistakes } from './mistakes.js';
+import { REVIEW_INTERVALS_MS } from './spacedRepetition.js';
 import { PLAYBACK_RATES, PROGRESS_VERSION } from './progress.js';
 
 /**
@@ -23,6 +25,7 @@ export const COLLECTIONS_BY_VERSION = {
   5: ['letters', 'harakat', 'words', 'grammar'],
   6: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs'],
   7: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab'],
+  8: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab', 'verses'],
 };
 
 /**
@@ -109,7 +112,41 @@ export const MIGRATIONS = {
     versesRead: data.versesRead,
     preferences: data.preferences,
   }),
+  // v7 → v8 : ajout de la collection « verses » (carnet de révision) et du journal d'activité.
+  // Tout le reste est conservé sans aucune modification, y compris `versesRead`.
+  // Un verset déjà marqué comme lu entre dans le carnet comme lu une fois, à cette date ;
+  // le journal est reconstitué à partir des dates enregistrées (voir activity.js).
+  7: (data) => ({
+    version: 8,
+    letters: data.letters,
+    harakat: data.harakat,
+    words: data.words,
+    grammar: data.grammar,
+    sunMoon: data.sunMoon,
+    soundPairs: data.soundPairs,
+    irab: data.irab,
+    verses: initialVerses(data.versesRead),
+    pathway: data.pathway,
+    mistakes: data.mistakes,
+    notes: data.notes,
+    versesRead: data.versesRead,
+    preferences: data.preferences,
+    activity: initialActivity(data),
+  }),
 };
+
+/**
+ * Versets déjà lus (v5) → états de répétition espacée (v8) : lus une fois, à cette date.
+ * @param {Record<string, number>} versesRead
+ */
+export function initialVerses(versesRead = {}) {
+  return Object.fromEntries(
+    Object.entries(versesRead).map(([id, at]) => [
+      id,
+      { level: 1, dueAt: at + REVIEW_INTERVALS_MS[1], correct: 1, wrong: 0, lastReviewedAt: at },
+    ]),
+  );
+}
 
 /**
  * Indique si le suivi du parcours (v4) a la forme attendue.
@@ -164,6 +201,7 @@ export function isValidProgress(data) {
   const expected = COLLECTIONS_BY_VERSION[data.version];
   if (!expected || !expected.every((c) => isPlainObject(data[c]))) return false;
   if (data.version >= 4 && !isValidPathway(data.pathway)) return false;
+  if (data.version >= 8 && !isValidActivity(data.activity)) return false;
   return data.version < 5 || isValidV5Fields(data);
 }
 

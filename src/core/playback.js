@@ -123,6 +123,10 @@ export function createPlayer(createAudio) {
     isPlaying(owner) {
       return current !== null && current.owner === owner;
     },
+    /** v8 : indique si un son est en cours (quel qu'il soit), pour le temps d'écoute. */
+    isActive() {
+      return current !== null;
+    },
     /** @param {() => void} listener @returns {() => void} pour se désabonner */
     subscribe(listener) {
       listeners.add(listener);

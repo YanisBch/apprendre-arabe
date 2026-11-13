@@ -45,6 +45,13 @@ export function noteEditor(collection, id) {
       'Ma note personnelle (sauvegardée avec ma progression)',
     ),
     textarea,
+    // v8 : une note (son confondu…) fait revenir ce mot, ou les mots qui contiennent cette
+    // lettre, en priorité dans les exercices de lecture.
+    h(
+      'p',
+      { class: 'muted small' },
+      'Notez un son que vous confondez : les mots concernés reviendront en priorité dans les exercices de lecture.',
+    ),
     h('button', { class: 'btn', type: 'button', onclick: save }, 'Enregistrer la note'),
     status,
   );

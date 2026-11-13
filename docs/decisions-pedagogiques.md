@@ -747,6 +747,46 @@ avant la phase 1).
   texte n'est jamais saisi : `npm run import:verses` le copie tel quel, avec son empreinte, la
   source et la date. Un test vérifie ensuite qu'il n'a pas été retouché.
 
+### 70. Journal d'activité et statistiques ☐ (`src/core/activity.js`, `#/statistiques`)
+
+- Calculés sur l'appareil, sans aucun envoi. Pour chaque jour : mots lus, versets travaillés,
+  temps d'écoute.
+- **Mot lu** : chaque réponse à un exercice sur un mot (lecture guidée, dictées, erreurs
+  fréquentes…). Un même mot lu deux fois compte deux fois.
+- **Verset travaillé** : verset relu (« Bien lu » / « À revoir »), mémorisé ou marqué comme lu
+  en lecture libre. Compté une fois par jour et une fois par semaine.
+- **Temps d'écoute** : lecture d'un audio, ou lecture pas à pas d'un verset (même sans son,
+  tant qu'aucun récitateur n'est fourni). Moins d'une seconde : ignoré.
+- **Avant la v8**, seule la dernière lecture de chaque mot était gardée : le journal est
+  reconstitué à partir de ces dates. Les semaines anciennes sont une estimation basse. 400
+  jours sont gardés.
+
+### 71. Carnet de révision ☐ (`src/core/notebook.js`, `#/carnet`)
+
+- Mots (collection `words`, déjà en répétition espacée) et versets (nouvelle collection
+  `verses`), avec la date de dernière lecture et la prochaine échéance.
+- Après une lecture (écran « Écouter et répéter »), l'apprenant indique « Bien lu » ou « À
+  revoir » : même règle de répétition espacée que pour les lettres et les mots.
+- Un verset marqué comme lu en lecture libre, mais jamais évalué, est à relire tout de suite.
+  À la migration, un verset déjà lu entre au carnet comme lu une fois, à sa date.
+- Ordre des éléments dus : d'abord ceux qui ont une note, puis les plus faibles, puis les
+  plus anciens.
+
+### 72. Notes de prononciation prioritaires ☐ (`notedWordIds`)
+
+- Les notes existantes (sur une lettre ou un mot, depuis la v5) servent de notes de
+  prononciation ; aucun nouveau champ.
+- Un mot noté, ou un mot qui contient une lettre notée, **ouvre la série** dans la lecture
+  guidée, la dictée visuelle, la dictée des voyelles et les erreurs fréquentes, s'il a déjà été
+  vu. Une note n'introduit pas de mot nouveau.
+
+### 73. Mode mémorisation ☐ (`src/core/memorize.js`, `#/lecture/memoriser/…`)
+
+- Un mot de plus masqué à chaque tour, **de la fin vers le début** (le début du verset sert
+  d'appui). L'autre ordre existe dans le code mais n'est pas proposé à l'écran.
+- Un mot masqué se dévoile si on le touche. Au dernier tour (tout masqué), l'apprenant dit
+  s'il a récité sans aide ; un mot dévoilé compte comme une aide (« À revoir »).
+
 ## Textes coraniques
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**

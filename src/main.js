@@ -42,6 +42,9 @@ import { fatihaView } from './views/reading/fatiha.js';
 import { guidedReadingView } from './views/reading/guided.js';
 import { freeReadingView } from './views/reading/free.js';
 import { listenView } from './views/reading/listen.js';
+import { memorizeView } from './views/tracking/memorize.js';
+import { notebookView } from './views/tracking/notebook.js';
+import { statsView } from './views/tracking/stats.js';
 import { readingHubView } from './views/reading/hub.js';
 import { recognitionView } from './views/recognition.js';
 import { reviewView } from './views/review.js';
@@ -156,6 +159,15 @@ const routes = [
     pattern: '/lecture/ecouter/:id',
     view: listenView,
     title: 'Écouter et répéter',
+    nav: 'reading',
+  },
+  // Révision et suivi (v8)
+  { pattern: '/carnet', view: notebookView, title: 'Carnet de révision', nav: 'home' },
+  { pattern: '/statistiques', view: statsView, title: 'Mes statistiques', nav: 'home' },
+  {
+    pattern: '/lecture/memoriser/:id',
+    view: memorizeView,
+    title: 'Mémoriser',
     nav: 'reading',
   },
   // Module Grammaire (v3)

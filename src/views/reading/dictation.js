@@ -4,14 +4,15 @@
 // reconstitué sans erreur compte comme une bonne réponse.
 
 import { getLetter } from '../../content/alphabet.js';
-import { getWord, wordIds } from '../../content/words.js';
+import { getWord, wordIds, words } from '../../content/words.js';
 import { audioButton } from '../../components/audioButton.js';
 import { verificationBadge } from '../../components/verificationBadge.js';
 import { noteEditor } from '../../components/noteEditor.js';
 import { append, arabic, h, replace } from '../../components/dom.js';
 import { getStates, recordItemAnswer } from '../../core/progress.js';
 import { buildDictationTiles, isExpectedTile } from '../../core/reading.js';
-import { pickLetters } from '../../core/spacedRepetition.js';
+import { notedWordIds } from '../../core/notebook.js';
+import { pickWithPriority } from '../../core/spacedRepetition.js';
 import { MIN_WORDS_FOR_DICTATION, canDictate } from '../../core/unlocks.js';
 import { getProgress, updateProgress } from '../../store.js';
 import { renderLocked } from '../locked.js';
@@ -42,7 +43,13 @@ export function dictationView(container) {
     const known = Object.fromEntries(
       Object.entries(getStates(getProgress(), 'words')).filter(([id]) => wordIds.includes(id)),
     );
-    queue = pickLetters(known, DICTATION_WORDS_PER_SESSION, Date.now());
+    // v8 : les mots qui portent une note de prononciation (ou une lettre notée) d'abord.
+    queue = pickWithPriority(
+      known,
+      DICTATION_WORDS_PER_SESSION,
+      Date.now(),
+      notedWordIds(getProgress(), words),
+    );
     position = 0;
     firstTry = 0;
     showWord();

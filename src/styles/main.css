@@ -1453,3 +1453,75 @@ main {
   cursor: pointer;
   font-weight: 600;
 }
+
+/* ---------- v8 : carnet, statistiques, mémorisation ---------- */
+
+.notebook-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.notebook-row {
+  border-top: 1px solid var(--border);
+  padding-top: 0.5rem;
+}
+
+.notebook-row p {
+  margin: 0.2rem 0 0;
+}
+
+.notebook-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  color: inherit;
+}
+
+.notebook-text {
+  font-size: 1.5rem;
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stats-table th,
+.stats-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.4rem 0.25rem;
+  text-align: start;
+}
+
+.stat-bar {
+  display: block;
+  height: 0.35rem;
+  width: calc(var(--ratio) * 100%);
+  min-width: 2px;
+  margin-bottom: 0.2rem;
+  border-radius: 0.2rem;
+  background: var(--primary);
+}
+
+.masked-word {
+  font: inherit;
+  border: 0;
+  border-bottom: 3px dotted var(--muted);
+  background: var(--surface-2);
+  border-radius: 0.4rem;
+  min-height: var(--touch);
+  cursor: pointer;
+  padding: 0 0.15em;
+}
+
+.masked-word span {
+  visibility: hidden;
+}
+
+.memorize-verse .segment.is-revealed {
+  color: var(--learning);
+}

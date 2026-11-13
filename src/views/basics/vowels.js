@@ -5,7 +5,8 @@
 import { getLetter, letters } from '../../content/alphabet.js';
 import { vowelLessons } from '../../content/basics.js';
 import { getHaraka, harakat } from '../../content/harakat.js';
-import { getWord, wordIds } from '../../content/words.js';
+import { getWord, wordIds, words } from '../../content/words.js';
+import { notedWordIds } from '../../core/notebook.js';
 import { audioButton } from '../../components/audioButton.js';
 import { append, arabic, h, replace } from '../../components/dom.js';
 import { verificationBadge } from '../../components/verificationBadge.js';
@@ -294,7 +295,11 @@ export function vowelReadingView(container) {
 
 /** Mots de la prochaine série, choisis par répétition espacée. */
 function planWords(size) {
-  return planSession(getStates(getProgress(), 'words'), wordIds, size, Date.now()).map((x) => x.id);
+  // v8 : les mots qui portent une note de prononciation (ou une lettre notée) d'abord.
+  const progress = getProgress();
+  return planSession(getStates(progress, 'words'), wordIds, size, Date.now(), {
+    priorityIds: notedWordIds(progress, words),
+  }).map((x) => x.id);
 }
 
 /** @param {string} id @param {boolean} success */

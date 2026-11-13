@@ -14,6 +14,7 @@ import { arabic, h, replace } from '../../components/dom.js';
 import { choiceQuestion } from '../../components/choiceQuestion.js';
 import { segmentedWord } from '../../components/segmentedWord.js';
 import { getStates, markItemSeen, recordItemAnswer } from '../../core/progress.js';
+import { notedWordIds } from '../../core/notebook.js';
 import { buildGuidedSteps, buildReadingChoices, describeSegment } from '../../core/reading.js';
 import { planSession } from '../../core/spacedRepetition.js';
 import { canReadWords } from '../../core/unlocks.js';
@@ -40,7 +41,11 @@ export function guidedReadingView(container) {
   let results = [];
 
   function start() {
-    plan = planSession(getStates(getProgress(), 'words'), wordIds, WORDS_PER_SESSION, Date.now());
+    // v8 : les mots qui portent une note de prononciation (ou une lettre notée) d'abord.
+    const progress = getProgress();
+    plan = planSession(getStates(progress, 'words'), wordIds, WORDS_PER_SESSION, Date.now(), {
+      priorityIds: notedWordIds(progress, words),
+    });
     position = 0;
     results = [];
     showWord();

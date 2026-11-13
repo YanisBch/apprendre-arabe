@@ -36,6 +36,11 @@ compte, y compris hors ligne.
 - **Iʿrāb (v7)** : fonction et désinence sous certains mots des exemples de grammaire ; exercice
   d'accord (choisir la désinence d'un nom selon sa fonction) ; exercice des modes du verbe
   (indicatif, subjonctif, jussif) sur des versets, ouvert après l'import des versets.
+- **Révision et suivi (v8)** : carnet de révision (`#/carnet`) des mots et versets à relire,
+  avec la date de dernière lecture et la répétition espacée ; « Bien lu » / « À revoir » après
+  la lecture d'un verset ; notes de prononciation qui font revenir les mots concernés en
+  premier ; statistiques par semaine (`#/statistiques`) ; mode mémorisation (un mot masqué
+  de plus à chaque tour).
 - **Écoute (v5)** : vitesse 0,5×, 0,75× ou 1× (retenue), lecture en boucle des versets, bouton
   lecture / arrêt. Voir [docs/audio.md](docs/audio.md).
 - **Bases des lettres (v6)** : un exemple pour chaque lettre ; la hamza et ses 5 formes
@@ -183,6 +188,9 @@ src/
 │   ├── quranText.js         lecture d'un fichier Tanzil, découpage d'un verset en mots (v5)
 │   ├── irab.js              iʿrāb : désinences, validation, analyses à valider (v5)
 │   ├── playback.js          écoute : vitesse retenue, boucle, lecteur unique (v5)
+│   ├── activity.js          journal d'activité et statistiques par semaine (v8)
+│   ├── notebook.js          carnet de révision, mots prioritaires (notes) (v8)
+│   ├── memorize.js          mode mémorisation : mots masqués tour après tour (v8)
 │   ├── verseImport.js       import de versets choisis depuis Tanzil (v7)
 │   ├── readAlong.js         lecture pas à pas : surbrillance, mot seul, boucle, compteur (v7)
 │   ├── recordings.js        enregistrements personnels : IndexedDB, format, erreurs (v7)
@@ -284,7 +292,7 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
 
 ```json
 {
-  "version": 7,
+  "version": 8,
   "letters": { "ba": { "level": 1, "dueAt": 0, "correct": 5, "wrong": 1, "lastReviewedAt": 0 } },
   "harakat": {},
   "words": {},
@@ -292,6 +300,7 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
   "sunMoon": { "shin": { "level": 2, "dueAt": 0, "correct": 2, "wrong": 0, "lastReviewedAt": 0 } },
   "soundPairs": {},
   "irab": {},
+  "verses": { "1-2": { "level": 2, "dueAt": 0, "correct": 2, "wrong": 0, "lastReviewedAt": 0 } },
   "pathway": {
     "acquired": { "lettres": 1794222779633 },
     "placement": { "status": "done", "at": 1794222809772, "validated": ["lettres"] }
@@ -299,9 +308,13 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
   "mistakes": { "letters:ba": { "since": 1794222779633, "streak": 0 } },
   "notes": { "letters:ba": { "text": "Je confonds avec tā'.", "updatedAt": 1794222779633 } },
   "versesRead": { "1-1": 1794222779633 },
-  "preferences": { "playbackRate": 1 }
+  "preferences": { "playbackRate": 1 },
+  "activity": { "2026-11-13": { "words": 12, "verses": ["1-2"], "listeningMs": 95000 } }
 }
 ```
+
+v8 : `verses` (versets du carnet de révision, en répétition espacée) et `activity` (pour
+chaque jour : mots lus, versets travaillés, temps d'écoute, en ms).
 
 v7 : `irab` (accord selon la fonction, modes du verbe), suivi par répétition espacée et dans
 « Revoir les erreurs ».
@@ -328,11 +341,11 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
 - Les anciennes données sont migrées automatiquement.
 - Une copie brute est d'abord conservée sous `apprendre-arabe:progress:backup-vN` (N = ancienne
   version).
-- Les migrations v1 → v2 → v3 → v4 → v5 → v6 → v7 sont testées, dont une sur une copie réelle du
+- Les migrations v1 → v2 → v3 → v4 → v5 → v6 → v7 → v8 sont testées, dont une sur une copie réelle du
   localStorage v2 (`src/test-utils/fixtures/localStorage-v2.json`) et sur des sauvegardes v3 et
   v4 construites à partir du format du code (`localStorage-v3.json`, `localStorage-v4.json`),
-  et sur des sauvegardes v5 et v6 (`localStorage-v5.json`, `localStorage-v6.json`, obtenues en
-  migrant celle de la version précédente).
+  et sur des sauvegardes v5, v6 et v7 (`localStorage-v5.json`, `localStorage-v6.json`,
+  `localStorage-v7.json`, obtenues en migrant celle de la version précédente).
 - Une copie réelle d'un navigateur en v4 peut être ajoutée sous
   `src/test-utils/fixtures/localStorage-v4-reel.json` (même forme que les autres fixtures) :
   le test correspondant de `migrations.v5.test.js` est sauté tant qu'elle n'existe pas.
@@ -361,7 +374,7 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
    location.reload();
    ```
 
-3. Vérifier que `localStorage.getItem('apprendre-arabe:progress')` est en `"version":7`, que la
+3. Vérifier que `localStorage.getItem('apprendre-arabe:progress')` est en `"version":8`, que la
    copie `apprendre-arabe:progress:backup-v3` existe, et que l'accueil affiche « Les lettres »
    acquise et « Les harakāt » en cours.
 

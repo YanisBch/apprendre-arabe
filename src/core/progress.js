@@ -11,6 +11,8 @@
 // v6 : s'y ajoutent deux collections de répétition espacée, `sunMoon` (classement solaire /
 // lunaire, une entrée par lettre ou hamza) et `soundPairs` (paires de sons proches).
 // v7 : s'y ajoute `irab` (accord de la désinence selon la fonction, modes du verbe).
+// v8 : s'y ajoutent `verses` (versets du carnet de révision, répétition espacée) et `activity`
+// (journal par jour pour les statistiques, voir activity.js).
 // Chaque élément suivi a le même état de répétition espacée (voir spacedRepetition.js).
 // Toutes les fonctions sont pures : elles renvoient un nouvel objet
 // au lieu de modifier celui qu'on leur passe.
@@ -23,7 +25,7 @@ import { MASTERY_LEVEL, applyAnswer, createLetterState, isDue } from './spacedRe
  * À incrémenter à chaque changement de format, en ajoutant une migration
  * dans migrations.js.
  */
-export const PROGRESS_VERSION = 7;
+export const PROGRESS_VERSION = 8;
 
 /** Collections suivies dans la progression. */
 export const COLLECTIONS = ['letters', 'harakat', 'words', 'grammar'];
@@ -35,7 +37,15 @@ export const BASICS_COLLECTIONS = ['sunMoon', 'soundPairs'];
 export const IRAB_COLLECTION = 'irab';
 
 /** Toutes les collections suivies par répétition espacée. */
-export const ALL_COLLECTIONS = [...COLLECTIONS, ...BASICS_COLLECTIONS, IRAB_COLLECTION];
+/** Collection ajoutée en v8 : versets (carnet de révision, répétition espacée). */
+export const VERSES_COLLECTION = 'verses';
+
+export const ALL_COLLECTIONS = [
+  ...COLLECTIONS,
+  ...BASICS_COLLECTIONS,
+  IRAB_COLLECTION,
+  VERSES_COLLECTION,
+];
 
 /** Vitesses de lecture proposées pour l'audio (v5). */
 export const PLAYBACK_RATES = [0.5, 0.75, 1];
@@ -49,7 +59,7 @@ export const MIN_LETTERS_FOR_EXERCISES = 4;
 /**
  * @typedef {import('./spacedRepetition.js').LetterState} ItemState
  * @typedef {ItemState} LetterState
- * @typedef {'letters' | 'harakat' | 'words' | 'grammar' | 'sunMoon' | 'soundPairs' | 'irab'} Collection
+ * @typedef {'letters' | 'harakat' | 'words' | 'grammar' | 'sunMoon' | 'soundPairs' | 'irab' | 'verses'} Collection
  * @typedef {{
  *   version: number,
  *   letters: Record<string, ItemState>,
@@ -59,6 +69,8 @@ export const MIN_LETTERS_FOR_EXERCISES = 4;
  *   sunMoon: Record<string, ItemState>,
  *   soundPairs: Record<string, ItemState>,
  *   irab: Record<string, ItemState>,
+ *   verses: Record<string, ItemState>,
+ *   activity: import('./activity.js').Activity,
  *   pathway: Pathway,
  *   mistakes: import('./mistakes.js').Mistakes,
  *   notes: Record<string, Note>,
@@ -91,11 +103,13 @@ export function createEmptyProgress() {
     sunMoon: {},
     soundPairs: {},
     irab: {},
+    verses: {},
     pathway: createEmptyPathway(),
     mistakes: {},
     notes: {},
     versesRead: {},
     preferences: { ...DEFAULT_PREFERENCES },
+    activity: {},
   };
 }
 

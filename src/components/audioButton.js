@@ -6,12 +6,25 @@
 // d'écran (stopAudio, appelé par main.js).
 
 import { audioUrl } from '../content/alphabet.js';
+import { addListening } from '../core/activity.js';
 import { createPlayer, formatRate, getPlaybackRate, setPlaybackRate } from '../core/playback.js';
 import { PLAYBACK_RATES } from '../core/progress.js';
 import { getProgress, updateProgress } from '../store.js';
 import { h } from './dom.js';
 
 const player = createPlayer((url) => new Audio(url));
+
+// v8 : temps d'écoute, ajouté au journal d'activité quand un son s'arrête.
+let listeningSince = null;
+player.subscribe(() => {
+  if (player.isActive() && listeningSince === null) listeningSince = Date.now();
+  if (!player.isActive() && listeningSince !== null) {
+    const now = Date.now();
+    const elapsed = now - listeningSince;
+    listeningSince = null;
+    updateProgress((p) => addListening(p, elapsed, now));
+  }
+});
 
 /** Arrête le son en cours (changement d'écran). */
 export function stopAudio() {

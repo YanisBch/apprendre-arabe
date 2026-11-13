@@ -105,6 +105,23 @@ export function pickLetters(states, count, now, { exclude = [], random = Math.ra
   return weightedSample(ids, weights, count, random);
 }
 
+/**
+ * v8 : comme pickLetters, mais les éléments prioritaires (par exemple ceux qui ont une note de
+ * prononciation) passent d'abord, dans l'ordre donné ; le reste est tiré comme d'habitude.
+ * @param {Record<string, LetterState>} states
+ * @param {number} count
+ * @param {number} now
+ * @param {string[]} priorityIds
+ * @param {object} [options]
+ * @param {() => number} [options.random]
+ * @returns {string[]}
+ */
+export function pickWithPriority(states, count, now, priorityIds, { random = Math.random } = {}) {
+  const first = [...new Set(priorityIds)].filter((id) => states[id]).slice(0, count);
+  const rest = Object.fromEntries(Object.entries(states).filter(([id]) => !first.includes(id)));
+  return [...first, ...pickLetters(rest, count - first.length, now, { random })];
+}
+
 /** Nombre maximal d'éléments nouveaux introduits par série, une fois les débuts passés. */
 export const NEW_ITEMS_PER_SESSION = 2;
 
@@ -120,6 +137,7 @@ export const NEW_ITEMS_PER_SESSION = 2;
  * @param {object} [options]
  * @param {number} [options.maxNew]
  * @param {() => number} [options.random]
+ * @param {string[]} [options.priorityIds] - v8 : éléments déjà vus à revoir en premier
  * @returns {{ id: string, isNew: boolean }[]}
  */
 export function planSession(
@@ -127,7 +145,7 @@ export function planSession(
   orderedIds,
   count,
   now,
-  { maxNew = NEW_ITEMS_PER_SESSION, random = Math.random } = {},
+  { maxNew = NEW_ITEMS_PER_SESSION, random = Math.random, priorityIds = [] } = {},
 ) {
   const unseen = orderedIds.filter((id) => !states[id]);
   const known = Object.fromEntries(
@@ -135,9 +153,12 @@ export function planSession(
   );
   const knownCount = Object.keys(known).length;
   const newCount = Math.min(unseen.length, count, Math.max(maxNew, count - knownCount));
-  const reviews = pickLetters(known, count - newCount, now, { random });
+  const reviews = pickWithPriority(known, count - newCount, now, priorityIds, { random });
+  // v8 : les éléments prioritaires (notes de prononciation) ouvrent la série.
+  const first = reviews.filter((id) => priorityIds.includes(id));
   return [
+    ...first.map((id) => ({ id, isNew: false })),
     ...unseen.slice(0, newCount).map((id) => ({ id, isNew: true })),
-    ...reviews.map((id) => ({ id, isNew: false })),
+    ...reviews.filter((id) => !first.includes(id)).map((id) => ({ id, isNew: false })),
   ];
 }

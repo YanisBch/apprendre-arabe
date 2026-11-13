@@ -2,6 +2,7 @@
 // et sauvegardée automatiquement à chaque modification.
 
 import { steps } from './content/parcours.js';
+import { applyActivityDiff } from './core/activity.js';
 import { recordAcquisitions } from './core/pathway.js';
 import { createEmptyProgress } from './core/progress.js';
 import { backupBeforeImport, clearProgress, loadProgress, saveProgress } from './core/storage.js';
@@ -23,7 +24,9 @@ export function getProgress() {
  * @param {(p: import('./core/progress.js').Progress) => import('./core/progress.js').Progress} updater
  */
 export function updateProgress(updater) {
-  progress = recordAcquisitions(updater(progress), steps, Date.now());
+  const now = Date.now();
+  // v8 : le journal d'activité est déduit de ce qui a changé (mots lus, versets travaillés).
+  progress = recordAcquisitions(applyActivityDiff(progress, updater(progress), now), steps, now);
   persistent = saveProgress(progress);
 }
 
