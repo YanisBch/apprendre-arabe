@@ -826,6 +826,45 @@ avant la phase 1).
   comme les boutons de l'écran, bien que le texte arabe se lise de droite à gauche.
   Ignorés pendant une saisie ; l'aide n'apparaît que sur un appareil avec souris.
 
+## Version 9 : maîtrise des mots
+
+### 76. Maîtrise d'un mot ☐ (`src/core/wordMastery.js`)
+
+- **Trois états**, distincts de « vu » et de « réussi une fois » : « Pas encore vu », « En
+  cours », « Maîtrisé ». Ils sont calculés à partir de l'**historique réel** des réponses
+  (juste / faux, avec leur date), pas d'un compteur.
+- **Maîtrisé** : au moins **3 bonnes réponses depuis la dernière erreur**
+  (`MASTERY_CORRECT_ANSWERS`), réparties sur **au moins 2 jours différents**
+  (`MASTERY_MIN_DAYS`, date locale). Trois bonnes réponses le même jour ne suffisent pas, quel
+  que soit leur nombre.
+- **Une erreur** (dans n'importe quel exercice sur le mot : lecture guidée, dictée, dictée des
+  voyelles) remet le compte à zéro : le mot redescend « en cours ».
+- **Auto-évaluation** : « Je le connais » rend le mot maîtrisé tout de suite, jusqu'à la
+  prochaine erreur ; « Je ne le connais pas encore » remet le compte à zéro, comme une erreur.
+  Elle est enregistrée dans l'historique, mais **ne change pas la répétition espacée** (niveau,
+  échéance), ni « Revoir les erreurs », ni le journal d'activité. Un mot jamais vu déclaré
+  connu est maîtrisé sans entrer dans les révisions.
+- **Indépendant du niveau** de répétition espacée (décision 8). Le pourcentage du parcours et
+  l'indicateur des pages de module restent calculés sur le niveau ≥ 4 (décision 40) : un mot
+  peut donc compter comme « maîtrisé » dans l'indicateur et apparaître « en cours » dans la
+  liste. **À valider** : garder deux mesures, ou faire suivre l'indicateur au nouvel état
+  (ce qui changerait le parcours).
+- **Migration v8 → v9** : l'historique part vide, rien n'est inventé (même principe que la
+  décision 48). Les mots déjà découverts apparaissent « en cours » jusqu'à ce que de nouvelles
+  réponses (ou une auto-évaluation) les fassent avancer.
+- **Affichage** : dans la lecture guidée (après la découverte d'un mot et après chaque réponse,
+  puis sur l'écran de résultat avec un récapitulatif sur les 35 mots), dans « Écouter et
+  répéter » (un trait de couleur sous chaque mot ; le mot touché s'affiche avec
+  l'auto-évaluation) et sur la page Lecture (couleur des mots).
+- **Mots d'al-Fātiḥa** : 5 mots sont reliés à un mot du vocabulaire (`fatiha.json →
+words[].wordId`) et partagent son état : الرَّحِيمِ (1:1 et 1:3) → raḥīmun, رَبِّ → rabbi,
+  نَعْبُدُ → naʿbudu, الصِّرَاطَ → ṣirāṭun. الدِّينِ n'est **pas** relié à dīnun : le
+  vocabulaire le traduit par « une religion », le sens n'est pas celui du verset. Les autres
+  mots sont suivis à part, par leur position dans le verset ; comme il n'y a pas encore
+  d'exercice sur eux, seule l'auto-évaluation les fait avancer. **À valider** : les liens
+  (même mot, même sens ?).
+- 50 événements gardés par mot (les plus récents).
+
 ## Textes coraniques
 
 **Tout texte coranique de l'application doit être vérifié avant publication.**

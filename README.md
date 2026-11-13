@@ -44,6 +44,11 @@ compte, y compris hors ligne.
 - **Confort (v8)** : réglages (`#/reglages`, ⚙ en haut à droite) du thème (comme l'appareil,
   clair, sombre) et de la taille du texte arabe (85 % à 175 %) ; raccourcis clavier sur
   ordinateur : Espace (lecture ou pause), ← → (verset précédent ou suivant), R (répétition).
+- **Maîtrise des mots (v9)** : chaque mot est « Pas encore vu », « En cours » ou « Maîtrisé »,
+  calculé sur l'historique des réponses (3 bonnes réponses sans erreur, sur au moins 2 jours
+  différents) ; « Je le connais » / « Je ne le connais pas encore » pour le déclarer soi-même.
+  Visible dans la lecture guidée (après chaque mot et sur l'écran de résultat, avec un
+  récapitulatif), dans « Écouter et répéter » (un trait sous chaque mot) et sur la page Lecture.
 - **Écoute (v5)** : vitesse 0,5×, 0,75× ou 1× (retenue), lecture en boucle des versets, bouton
   lecture / arrêt. Voir [docs/audio.md](docs/audio.md).
 - **Bases des lettres (v6)** : un exemple pour chaque lettre ; la hamza et ses 5 formes
@@ -197,6 +202,7 @@ src/
 │   ├── activity.js          journal d'activité et statistiques par semaine (v8)
 │   ├── notebook.js          carnet de révision, mots prioritaires (notes) (v8)
 │   ├── memorize.js          mode mémorisation : mots masqués tour après tour (v8)
+│   ├── wordMastery.js       maîtrise d'un mot : critères calculés sur l'historique (v9)
 │   ├── verseImport.js       import de versets choisis depuis Tanzil (v7)
 │   ├── readAlong.js         lecture pas à pas : surbrillance, mot seul, boucle, compteur (v7)
 │   ├── recordings.js        enregistrements personnels : IndexedDB, format, erreurs (v7)
@@ -302,7 +308,7 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
 
 ```json
 {
-  "version": 8,
+  "version": 9,
   "letters": { "ba": { "level": 1, "dueAt": 0, "correct": 5, "wrong": 1, "lastReviewedAt": 0 } },
   "harakat": {},
   "words": {},
@@ -319,9 +325,21 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
   "notes": { "letters:ba": { "text": "Je confonds avec tā'.", "updatedAt": 1794222779633 } },
   "versesRead": { "1-1": 1794222779633 },
   "preferences": { "playbackRate": 1, "theme": "dark", "arabicScale": 1.3 },
-  "activity": { "2026-11-13": { "words": 12, "verses": ["1-2"], "listeningMs": 95000 } }
+  "activity": { "2026-11-13": { "words": 12, "verses": ["1-2"], "listeningMs": 95000 } },
+  "wordHistory": {
+    "words:min": [
+      { "at": 1794222779633, "ok": true },
+      { "at": 1794309179633, "ok": false }
+    ],
+    "quran:1-4:2": [{ "at": 1794309179633, "self": "known" }]
+  }
 }
 ```
+
+v9 : `wordHistory` (historique des réponses et auto-évaluations par mot, pour l'état de
+maîtrise) : sous une clé `words:<id>` (mot du vocabulaire) ou `quran:<verset>:<position>`
+(mot d'un verset sans équivalent dans le vocabulaire), une liste de `{ "at", "ok" }` (réponse)
+ou `{ "at", "self": "known" | "unknown" }` (auto-évaluation), les 50 plus récents.
 
 v8 : `preferences.theme` (« system », « light », « dark ») et `preferences.arabicScale`
 (taille du texte arabe), facultatifs.
@@ -354,11 +372,11 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
 - Les anciennes données sont migrées automatiquement.
 - Une copie brute est d'abord conservée sous `apprendre-arabe:progress:backup-vN` (N = ancienne
   version).
-- Les migrations v1 → v2 → v3 → v4 → v5 → v6 → v7 → v8 sont testées, dont une sur une copie réelle du
+- Les migrations v1 → v2 → v3 → v4 → v5 → v6 → v7 → v8 → v9 sont testées, dont une sur une copie réelle du
   localStorage v2 (`src/test-utils/fixtures/localStorage-v2.json`) et sur des sauvegardes v3 et
   v4 construites à partir du format du code (`localStorage-v3.json`, `localStorage-v4.json`),
-  et sur des sauvegardes v5, v6 et v7 (`localStorage-v5.json`, `localStorage-v6.json`,
-  `localStorage-v7.json`, obtenues en migrant celle de la version précédente).
+  et sur des sauvegardes v5, v6, v7 et v8 (`localStorage-v5.json` … `localStorage-v8.json`,
+  obtenues en migrant celle de la version précédente).
 - Une copie réelle d'un navigateur en v4 peut être ajoutée sous
   `src/test-utils/fixtures/localStorage-v4-reel.json` (même forme que les autres fixtures) :
   le test correspondant de `migrations.v5.test.js` est sauté tant qu'elle n'existe pas.
@@ -368,7 +386,8 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
 **Exporter et importer**
 
 - v8 : le fichier porte `"formatVersion": 2` et la liste de ce qu'il contient (`contents`) :
-  progression, éléments à revoir, notes, carnet de révision, journal d'activité, préférences.
+  progression, éléments à revoir, notes, carnet de révision, journal d'activité, préférences
+  (v9 : et l'historique des réponses par mot, sans changer de format de fichier).
   Les enregistrements audio n'y sont pas. Les fichiers plus anciens (sans `formatVersion`)
   sont toujours acceptés. Une progression abîmée est refusée avec le nom de la partie en cause.
 
