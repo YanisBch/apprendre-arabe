@@ -8,7 +8,7 @@
 // Ne jamais modifier une migration déjà publiée : des utilisateurs ont peut-être
 // encore des données dans ce format.
 
-import { initialActivity, isValidActivity } from './activity.js';
+import { hasLessonCounts, initialActivity, isValidActivity, withLessonCounts } from './activity.js';
 import { initialMistakes, isValidMistakes } from './mistakes.js';
 import { REVIEW_INTERVALS_MS } from './spacedRepetition.js';
 import { isValidWordHistory } from './wordMastery.js';
@@ -28,6 +28,7 @@ export const COLLECTIONS_BY_VERSION = {
   7: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab'],
   8: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab', 'verses'],
   9: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab', 'verses'],
+  10: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab', 'verses'],
 };
 
 /**
@@ -157,6 +158,28 @@ export const MIGRATIONS = {
     activity: data.activity,
     wordHistory: {},
   }),
+  // v9 → v10 : chaque jour du journal d'activité compte les leçons terminées (`lessons`), pour
+  // la série de jours d'affilée. Tout le reste est conservé sans aucune modification.
+  // Les jours passés en comptent 0 : les versions précédentes n'avaient pas de leçons, et rien
+  // n'est inventé. La série repart donc de zéro.
+  9: (data) => ({
+    version: 10,
+    letters: data.letters,
+    harakat: data.harakat,
+    words: data.words,
+    grammar: data.grammar,
+    sunMoon: data.sunMoon,
+    soundPairs: data.soundPairs,
+    irab: data.irab,
+    verses: data.verses,
+    pathway: data.pathway,
+    mistakes: data.mistakes,
+    notes: data.notes,
+    versesRead: data.versesRead,
+    preferences: data.preferences,
+    activity: withLessonCounts(data.activity),
+    wordHistory: data.wordHistory,
+  }),
 };
 
 /**
@@ -227,6 +250,7 @@ export function isValidProgress(data) {
   if (data.version >= 4 && !isValidPathway(data.pathway)) return false;
   if (data.version >= 8 && !isValidActivity(data.activity)) return false;
   if (data.version >= 9 && !isValidWordHistory(data.wordHistory)) return false;
+  if (data.version >= 10 && !hasLessonCounts(data.activity)) return false;
   return data.version < 5 || isValidV5Fields(data);
 }
 

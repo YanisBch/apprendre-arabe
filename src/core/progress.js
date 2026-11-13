@@ -15,6 +15,8 @@
 // (journal par jour pour les statistiques, voir activity.js).
 // v9 : s'y ajoute `wordHistory` (historique des réponses et auto-évaluations par mot, pour
 // l'état de maîtrise, voir wordMastery.js).
+// v10 : le journal d'activité compte les leçons terminées par jour (série de jours d'affilée,
+// voir streak.js) ; aucun nouveau champ à la racine.
 // Chaque élément suivi a le même état de répétition espacée (voir spacedRepetition.js).
 // Toutes les fonctions sont pures : elles renvoient un nouvel objet
 // au lieu de modifier celui qu'on leur passe.
@@ -28,7 +30,7 @@ import { appendEvent, getWordHistory, vocabularyKey } from './wordMastery.js';
  * À incrémenter à chaque changement de format, en ajoutant une migration
  * dans migrations.js.
  */
-export const PROGRESS_VERSION = 9;
+export const PROGRESS_VERSION = 10;
 
 /** Collections suivies dans la progression. */
 export const COLLECTIONS = ['letters', 'harakat', 'words', 'grammar'];

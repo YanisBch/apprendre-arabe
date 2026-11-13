@@ -110,10 +110,10 @@ describe('chargement et sauvegarde en v9', () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
-  it('v8 : réenregistrée en v9, elle est relue sans nouvelle migration', () => {
+  it('v8 : réenregistrée au format actuel, elle est relue sans nouvelle migration', () => {
     const storage = memoryStorage({ [STORAGE_KEY]: V8_RAW });
     saveProgress(loadProgress(storage), storage);
-    expect(loadProgress(storage).version).toBe(9);
+    expect(loadProgress(storage).version).toBe(PROGRESS_VERSION); // v10 : version actuelle
     expect(Object.keys(storage.data).sort()).toEqual([migrationBackupKey(8), STORAGE_KEY].sort());
   });
 

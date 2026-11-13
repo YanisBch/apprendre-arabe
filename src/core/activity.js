@@ -7,6 +7,8 @@
 // Les jours d'avant la v8 sont reconstitués à partir des dates déjà enregistrées
 // (`initialActivity`) : c'est une estimation, car seule la dernière lecture de chaque mot
 // était gardée (décision 70).
+// v10 : chaque jour compte aussi les leçons terminées (`lessons`), pour la série de jours
+// d'affilée (voir streak.js). Les jours d'avant la v10 en comptent 0.
 // Fonctions pures : l'heure est passée en paramètre.
 
 /** Nombre de jours gardés dans le journal. */
@@ -15,12 +17,12 @@ export const ACTIVITY_KEEP_DAYS = 400;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
- * @typedef {{ words: number, verses: string[], listeningMs: number }} DayActivity
+ * @typedef {{ words: number, verses: string[], listeningMs: number, lessons: number }} DayActivity
  * @typedef {Record<string, DayActivity>} Activity
  */
 
 /** @returns {DayActivity} */
-const emptyDay = () => ({ words: 0, verses: [], listeningMs: 0 });
+const emptyDay = () => ({ words: 0, verses: [], listeningMs: 0, lessons: 0 });
 
 /**
  * Date locale d'un instant, « AAAA-MM-JJ ».
@@ -46,10 +48,10 @@ export function weekStartKey(ms) {
  * Ajoute de l'activité à un jour.
  * @param {Activity} activity
  * @param {string} day
- * @param {{ words?: number, verses?: string[], listeningMs?: number }} add
+ * @param {{ words?: number, verses?: string[], listeningMs?: number, lessons?: number }} add
  * @returns {Activity}
  */
-function addToDay(activity, day, { words = 0, verses = [], listeningMs = 0 }) {
+function addToDay(activity, day, { words = 0, verses = [], listeningMs = 0, lessons = 0 }) {
   const current = activity[day] ?? emptyDay();
   return {
     ...activity,
@@ -57,6 +59,7 @@ function addToDay(activity, day, { words = 0, verses = [], listeningMs = 0 }) {
       words: current.words + words,
       verses: [...new Set([...current.verses, ...verses])],
       listeningMs: current.listeningMs + Math.max(0, Math.round(listeningMs)),
+      lessons: (current.lessons ?? 0) + lessons,
     },
   };
 }
@@ -119,6 +122,40 @@ export function addListening(progress, ms, now) {
 }
 
 /**
+ * v10 : ajoute une leçon terminée au jour en cours.
+ * @param {any} progress
+ * @param {number} now - fin de la leçon
+ */
+export function addLesson(progress, now) {
+  const activity = addToDay(progress.activity ?? {}, dayKey(now), { lessons: 1 });
+  return { ...progress, activity: pruneActivity(activity, now) };
+}
+
+/**
+ * v10 : journal d'avant la v10, complété par le nombre de leçons de chaque jour (0).
+ * @param {Activity} activity
+ * @returns {Activity}
+ */
+export function withLessonCounts(activity = {}) {
+  return Object.fromEntries(
+    Object.entries(activity).map(([day, d]) => [day, { ...d, lessons: d.lessons ?? 0 }]),
+  );
+}
+
+/**
+ * v10 : indique si chaque jour du journal porte son nombre de leçons terminées.
+ * @param {unknown} activity
+ */
+export function hasLessonCounts(activity) {
+  return (
+    isValidActivity(activity) &&
+    Object.values(/** @type {Activity} */ (activity)).every(
+      (d) => Number.isInteger(d.lessons) && d.lessons >= 0,
+    )
+  );
+}
+
+/**
  * Journal de départ, reconstitué à partir des dates d'une progression d'avant la v8 :
  * dernière réponse de chaque mot, versets marqués comme lus.
  * @param {any} data
@@ -135,7 +172,14 @@ export function initialActivity(data) {
   for (const [id, at] of Object.entries(data.versesRead ?? {})) {
     activity = addToDay(activity, dayKey(at), { verses: [id] });
   }
-  return activity;
+  // v10 : ce journal sert à la migration v7 → v8, dont le résultat ne doit pas changer ; le
+  // nombre de leçons est ajouté ensuite, par la migration v9 → v10.
+  return Object.fromEntries(
+    Object.entries(activity).map(([day, { words, verses, listeningMs }]) => [
+      day,
+      { words, verses, listeningMs },
+    ]),
+  );
 }
 
 /**

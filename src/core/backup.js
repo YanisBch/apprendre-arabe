@@ -8,7 +8,7 @@
 // quelle partie du fichier pose problème.
 // Toutes les fonctions sont pures : la date est passée en paramètre.
 
-import { isValidActivity } from './activity.js';
+import { hasLessonCounts, isValidActivity } from './activity.js';
 import {
   COLLECTIONS_BY_VERSION,
   canMigrate,
@@ -35,7 +35,7 @@ export const EXPORT_CONTENTS = [
   'éléments à revoir',
   'notes personnelles',
   'carnet de révision (mots et versets)',
-  'journal d’activité (statistiques)',
+  'journal d’activité (statistiques, leçons terminées par jour)',
   'historique des réponses par mot (maîtrise)',
   'préférences',
 ];
@@ -101,6 +101,7 @@ export function findDamagedPart(progress) {
   if (progress.version >= 9 && !isValidWordHistory(progress.wordHistory)) {
     return PART_LABELS.wordHistory;
   }
+  if (progress.version >= 10 && !hasLessonCounts(progress.activity)) return PART_LABELS.activity;
   return isValidProgress(progress) ? null : 'progression';
 }
 

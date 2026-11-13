@@ -18,8 +18,9 @@ describe('collections', () => {
     // v5 : éléments à revoir, notes, versets lus et préférences.
     // v6 : collections « sunMoon » et « soundPairs ». v7 : collection « irab ».
     // v8 : collection « verses » et journal d'activité. v9 : historique des mots.
+    // v10 : leçons terminées par jour, dans le journal (aucun nouveau champ).
     expect(createEmptyProgress()).toEqual({
-      version: 9,
+      version: 10,
       letters: {},
       harakat: {},
       words: {},

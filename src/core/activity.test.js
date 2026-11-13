@@ -35,7 +35,10 @@ describe('journal déduit des changements de la progression', () => {
     const p1 = recordItemAnswer(p0, 'words', 'kitab', true, THU);
     const p2 = recordItemAnswer(p1, 'words', 'qalam', false, THU + 1);
     const withLog = applyActivityDiff(p0, p2, THU + 1);
-    expect(withLog.activity).toEqual({ '2026-11-12': { words: 2, verses: [], listeningMs: 0 } });
+    // v10 : un jour créé porte aussi son nombre de leçons terminées (0).
+    expect(withLog.activity).toEqual({
+      '2026-11-12': { words: 2, verses: [], listeningMs: 0, lessons: 0 },
+    });
   });
 
   it('un verset relu ou marqué comme lu compte une seule fois par jour', () => {
