@@ -1909,3 +1909,62 @@ kbd {
   font-size: 2.6rem;
   line-height: 2;
 }
+
+/* Fin de leçon : série de jours et bilan (acquis, en cours, ratés). */
+.streak-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  padding: 0.25rem 0.75rem;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-weight: 700;
+}
+
+.lesson-group {
+  border-left: 6px solid var(--border);
+  padding-left: 0.75rem;
+}
+
+.lesson-group[data-status='mastered'] {
+  border-left-color: var(--success);
+}
+
+.lesson-group[data-status='learning'] {
+  border-left-color: var(--learning);
+}
+
+.lesson-group[data-status='missed'] {
+  border-left-color: var(--error);
+}
+
+.lesson-group h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.lesson-group-count {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.lesson-group p {
+  margin: 0;
+}
+
+.lesson-items {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.lesson-items li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+}
