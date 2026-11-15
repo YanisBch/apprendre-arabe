@@ -32,7 +32,7 @@ export function practiceView(container) {
               ? h('button', { class: 'btn', type: 'button', disabled: true }, entry.label)
               : h('a', { class: 'btn', href: entry.href }, entry.label),
             h('p', { class: 'muted' }, entry.description),
-            entry.lockedReason && h('p', { class: 'step-detail' }, `🔒 ${entry.lockedReason}`),
+            entry.lockedReason && h('p', { class: 'map-detail' }, `🔒 ${entry.lockedReason}`),
           ),
         ),
       ),
