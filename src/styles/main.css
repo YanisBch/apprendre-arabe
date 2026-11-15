@@ -1802,3 +1802,110 @@ kbd {
 .legend-underline .mastered::before {
   background: var(--success);
 }
+
+/* ---------- v10 : leçon courte ---------- */
+
+/* Pendant une leçon, la barre du bas est masquée : un seul fil, du début à la fin. */
+.is-immersive .bottom-nav {
+  display: none;
+}
+
+.is-immersive main {
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+.lesson-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.lesson-quit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch);
+  height: var(--touch);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.lesson-quit:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.lesson-quit:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.lesson-progress {
+  margin: 0;
+}
+
+.lesson-count {
+  margin: 0;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-title {
+  font-size: 1rem;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+.lesson-segments {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.lesson-segments li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.15rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.lesson-segments li:last-child {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+/* Correction : juste (vert) ou faux (rouge), avec la bonne réponse en arabe vocalisé. */
+.lesson-correction {
+  border-width: 2px;
+}
+
+.lesson-correction[data-result='correct'] {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.lesson-correction[data-result='wrong'] {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.lesson-correction p {
+  margin: 0.25rem 0;
+}
+
+.lesson-answer {
+  font-size: 2.6rem;
+  line-height: 2;
+}

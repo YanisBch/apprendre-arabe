@@ -6,7 +6,7 @@
  * Une vue reçoit le conteneur à remplir et les paramètres de l'URL.
  * Elle peut renvoyer une fonction de nettoyage, appelée en quittant l'écran.
  * @typedef {(container: HTMLElement, params: Record<string, string>) => (void | (() => void))} View
- * @typedef {{ pattern: string, view: View, title: string, nav?: string }} Route
+ * @typedef {{ pattern: string, view: View, title: string, nav?: string, immersive?: boolean }} Route
  */
 
 /**

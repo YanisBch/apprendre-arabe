@@ -39,6 +39,7 @@ import { ruleStartView, ruleView } from './views/grammar/rule.js';
 import { harakaDiscoveryStartView, harakaDiscoveryView } from './views/harakat/discovery.js';
 import { harakatHubView } from './views/harakat/hub.js';
 import { harakaRecognitionView } from './views/harakat/recognition.js';
+import { lessonView } from './views/lesson.js';
 import { matchingView } from './views/matching.js';
 import { placementView } from './views/placement.js';
 import { dictationView } from './views/reading/dictation.js';
@@ -56,6 +57,7 @@ import { reviewView } from './views/review.js';
 /**
  * Routes de l'application. `nav` indique l'onglet de la barre du bas à mettre en évidence.
  * Les routes de la v1 (alphabet) sont inchangées.
+ * v10 : `immersive` masque la barre du bas (leçon courte : un seul fil, sans écran de choix).
  * @type {import('./router.js').Route[]}
  */
 const routes = [
@@ -67,6 +69,9 @@ const routes = [
     title: 'Test de positionnement',
     nav: 'home',
   },
+  // Leçon courte (v10) : « Continuer », ou une étape ouverte de la carte
+  { pattern: '/lecon', view: lessonView, title: 'Leçon', nav: 'home', immersive: true },
+  { pattern: '/lecon/:stepId', view: lessonView, title: 'Leçon', nav: 'home', immersive: true },
   // Revoir les erreurs (v5)
   { pattern: '/revoir', view: reviewView, title: 'Revoir les erreurs', nav: 'home' },
   // Sauvegarde (v5)
@@ -257,6 +262,7 @@ startRouter({
   onChange: (route) => {
     stopAudio(); // v5 : un son (en boucle notamment) ne continue pas sur l'écran suivant
     refreshStorageAlert(); // v8
+    document.body.classList.toggle('is-immersive', Boolean(route.immersive)); // v10
     for (const link of navLinks) {
       if (link.dataset.nav === route.nav) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
