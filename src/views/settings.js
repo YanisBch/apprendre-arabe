@@ -1,5 +1,7 @@
 // Réglages (v8) : thème (comme l'appareil, clair, sombre), taille du texte arabe, et rappel des
 // raccourcis clavier. Les réglages sont enregistrés avec la progression.
+// v10 : s'y ajoute « Ma progression » (statistiques, sauvegarde, test de positionnement,
+// réinitialisation), qui n'est plus sur l'accueil.
 
 import { verses } from '../content/fatiha.js';
 import { arabic, h, replace } from '../components/dom.js';
@@ -14,7 +16,8 @@ import {
   stepArabicScale,
 } from '../core/preferences.js';
 import { SHORTCUTS } from '../core/shortcuts.js';
-import { getProgress, updateProgress } from '../store.js';
+import { navigate } from '../router.js';
+import { getProgress, resetProgress, updateProgress } from '../store.js';
 
 /** @type {import('../router.js').View} */
 export function settingsView(container) {
@@ -113,7 +116,32 @@ export function settingsView(container) {
           ]),
         ),
       ),
-      h('a', { class: 'btn', href: '#/sauvegarde' }, 'Sauvegarde de la progression'),
+      // v10 : ce qui touche aux données quitte l'accueil pour les réglages.
+      h(
+        'section',
+        { class: 'card stack', 'aria-labelledby': 'data-title' },
+        h('h2', { id: 'data-title' }, 'Ma progression'),
+        h('a', { class: 'btn', href: '#/statistiques' }, 'Mes statistiques'),
+        h('a', { class: 'btn', href: '#/sauvegarde' }, 'Exporter ou importer ma progression'),
+        h('a', { class: 'btn', href: '#/positionnement' }, 'Test de positionnement'),
+        h(
+          'button',
+          {
+            class: 'btn btn-danger',
+            type: 'button',
+            onclick: () => {
+              if (
+                window.confirm('Effacer toute votre progression ? Cette action est définitive.')
+              ) {
+                resetProgress();
+                applyPreferences(getProgress());
+                navigate('/');
+              }
+            },
+          },
+          'Réinitialiser ma progression',
+        ),
+      ),
     );
   }
   render();

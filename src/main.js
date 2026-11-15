@@ -42,6 +42,7 @@ import { harakaRecognitionView } from './views/harakat/recognition.js';
 import { lessonView } from './views/lesson.js';
 import { matchingView } from './views/matching.js';
 import { placementView } from './views/placement.js';
+import { practiceView as practiceHubView } from './views/practice.js';
 import { dictationView } from './views/reading/dictation.js';
 import { fatihaView } from './views/reading/fatiha.js';
 import { guidedReadingView } from './views/reading/guided.js';
@@ -72,6 +73,8 @@ const routes = [
   // Leçon courte (v10) : « Continuer », ou une étape ouverte de la carte
   { pattern: '/lecon', view: lessonView, title: 'Leçon', nav: 'home', immersive: true },
   { pattern: '/lecon/:stepId', view: lessonView, title: 'Leçon', nav: 'home', immersive: true },
+  // Pratiquer (v10) : les modes secondaires et l'accès à tous les exercices
+  { pattern: '/pratiquer', view: practiceHubView, title: 'Pratiquer', nav: 'home' },
   // Revoir les erreurs (v5)
   { pattern: '/revoir', view: reviewView, title: 'Revoir les erreurs', nav: 'home' },
   // Sauvegarde (v5)
