@@ -257,7 +257,7 @@ export function lessonView(container, { stepId } = {}) {
         h(
           'p',
           { class: 'streak-chip', role: 'status' },
-          h('span', { 'aria-hidden': 'true' }, '🔥 '),
+          h('span', { 'aria-hidden': 'true' }, '🔥'),
           `Série : ${formatStreak(streak.days)}`,
         ),
       ),

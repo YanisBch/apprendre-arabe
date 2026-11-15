@@ -1914,6 +1914,7 @@ kbd {
 .streak-chip {
   display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
   justify-self: start;
   padding: 0.25rem 0.75rem;
   margin: 0;
@@ -1967,4 +1968,151 @@ kbd {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.25rem 0.6rem;
+}
+
+/* ---------- v10 : carte du parcours (accueil) ---------- */
+/* Une étape par nœud, reliés par un trait vertical. Chaque état a une couleur, mais aussi une
+   icône et un libellé : il se lit sans la couleur. */
+.map-summary h1 {
+  margin: 0;
+}
+
+.map-summary p {
+  margin: 0;
+}
+
+.map {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  margin: 0 0 var(--gap);
+  list-style: none;
+}
+
+.map-node {
+  --node-color: var(--primary);
+  --node-bg: var(--surface);
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+}
+
+.map-node[data-status='in_progress'] {
+  --node-color: var(--learning);
+  --node-bg: var(--learning-bg);
+}
+
+.map-node[data-status='acquired'] {
+  --node-color: var(--success);
+  --node-bg: var(--success-bg);
+}
+
+.map-node[data-status='locked'],
+.map-node[data-status='soon'] {
+  --node-color: var(--muted);
+  --node-bg: var(--surface-2);
+}
+
+/* Le trait qui relie une étape à la suivante. */
+.map-node:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 3rem;
+  bottom: 0;
+  left: calc(1.5rem - 2px);
+  width: 4px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.map-node[data-status='acquired']:not(:last-child)::before {
+  background: var(--success);
+}
+
+.map-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 3px solid var(--node-color);
+  border-radius: 50%;
+  background: var(--node-bg);
+  color: var(--node-color);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.map-body {
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--node-color);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.map-node[data-status='locked'] .map-body,
+.map-node[data-status='soon'] .map-body {
+  background: var(--surface-2);
+  border-left-style: dashed;
+}
+
+.map-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.map-status {
+  display: inline-block;
+  margin: 0.35rem 0 0;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--node-color);
+  border-radius: 999px;
+  background: var(--node-bg);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.map-objective {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+}
+
+.map-body .progress-bar {
+  margin: 0.6rem 0 0.25rem;
+}
+
+.map-body .progress-bar > span {
+  background: var(--node-color);
+}
+
+.map-figures {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.map-body .mastery-summary {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.map-detail {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Action d'une étape ouverte : zone tactile d'au moins 48 px. */
+.map-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: var(--touch);
+  margin-top: 0.25rem;
+  font-weight: 700;
+  color: var(--primary);
 }
