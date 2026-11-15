@@ -53,10 +53,10 @@ export function recordLessonDone(progress, now) {
 }
 
 /**
- * Libellé de la série : « 1 jour », « 3 jours d'affilée ».
+ * Libellé de la série, après « Série : » : « 1 jour », « 3 jours d'affilée ».
  * @param {number} days
  */
 export function formatStreak(days) {
-  if (days <= 0) return 'Pas encore de série';
+  if (days <= 0) return 'pas encore commencée';
   return days === 1 ? '1 jour' : `${days} jours d’affilée`;
 }

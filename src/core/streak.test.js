@@ -133,7 +133,7 @@ describe('previousDay, formatStreak', () => {
   });
 
   it('libellés', () => {
-    expect(formatStreak(0)).toBe('Pas encore de série');
+    expect(formatStreak(0)).toBe('pas encore commencée');
     expect(formatStreak(1)).toBe('1 jour');
     expect(formatStreak(4)).toBe('4 jours d’affilée');
   });
