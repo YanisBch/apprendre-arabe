@@ -23,9 +23,9 @@ compte, y compris hors ligne.
 - Une progression par répétition espacée, séparée pour chaque module et enregistrée dans le
   navigateur.
 - **Sauvegarde (v5)** : export de la progression dans un fichier JSON et import, depuis
-  l'accueil (`#/sauvegarde`).
+  les réglages (`#/sauvegarde`).
 - **Pratique (v5)** : lecture libre des versets (marqués comme lus), « Revoir les erreurs »
-  depuis l'accueil (lettres, signes et mots ratés, en priorité), notes personnelles sur les
+  depuis « Pratiquer » (lettres, signes et mots ratés, en priorité), notes personnelles sur les
   lettres et les mots, sauvegardées avec la progression.
 - **Écouter et répéter (v7)** (`#/lecture/ecouter`) : un verset en graphie ʿUthmānī lu pas à
   pas, le mot en cours en surbrillance ; un mot touché est lu seul ; répétition en boucle d'un
@@ -41,9 +41,16 @@ compte, y compris hors ligne.
   la lecture d'un verset ; notes de prononciation qui font revenir les mots concernés en
   premier ; statistiques par semaine (`#/statistiques`) ; mode mémorisation (un mot masqué
   de plus à chaque tour).
-- **Confort (v8)** : réglages (`#/reglages`, ⚙ en haut à droite) du thème (comme l'appareil,
+- **Confort (v8)** : réglages (`#/reglages`, dans la barre du bas) du thème (comme l'appareil,
   clair, sombre) et de la taille du texte arabe (85 % à 175 %) ; raccourcis clavier sur
   ordinateur : Espace (lecture ou pause), ← → (verset précédent ou suivant), R (répétition).
+- **Parcours et leçons courtes (v10)** : l'accueil est une carte verticale des étapes
+  (acquise, en cours, à faire, verrouillée, avec ce qu'il faut faire pour ouvrir une étape) ;
+  « Continuer » lance une leçon de 5 à 8 éléments, nouveautés et révisions mêlées, avec la
+  correction juste après chaque réponse ; l'écran de fin liste les éléments acquis, en cours
+  et ratés, et propose de réviser les ratés ; une série de jours d'affilée (une leçon terminée
+  par jour), sans points ni classement. Les autres modes sont dans « Pratiquer »
+  (`#/pratiquer`) ; la barre du bas a trois entrées : Parcours, Pratiquer, Réglages.
 - **Maîtrise des mots (v9)** : chaque mot est « Pas encore vu », « En cours » ou « Maîtrisé »,
   calculé sur l'historique des réponses (3 bonnes réponses sans erreur, sur au moins 2 jours
   différents) ; « Je le connais » / « Je ne le connais pas encore » pour le déclarer soi-même.
@@ -203,6 +210,11 @@ src/
 │   ├── notebook.js          carnet de révision, mots prioritaires (notes) (v8)
 │   ├── memorize.js          mode mémorisation : mots masqués tour après tour (v8)
 │   ├── wordMastery.js       maîtrise d'un mot : critères calculés sur l'historique (v9)
+│   ├── lesson.js            leçon courte : étape, 5 à 8 éléments, ratés, bilan (v10)
+│   ├── lessonQuestions.js   une question et sa correction par élément (v10)
+│   ├── streak.js            série de jours d'affilée, lue dans le journal (v10)
+│   ├── pathwayMap.js        carte du parcours : verrous expliqués, action par étape (v10)
+│   ├── practice.js          écran Pratiquer : modes secondaires et déblocages (v10)
 │   ├── verseImport.js       import de versets choisis depuis Tanzil (v7)
 │   ├── readAlong.js         lecture pas à pas : surbrillance, mot seul, boucle, compteur (v7)
 │   ├── recordings.js        enregistrements personnels : IndexedDB, format, erreurs (v7)
@@ -308,7 +320,7 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
 
 ```json
 {
-  "version": 9,
+  "version": 10,
   "letters": { "ba": { "level": 1, "dueAt": 0, "correct": 5, "wrong": 1, "lastReviewedAt": 0 } },
   "harakat": {},
   "words": {},
@@ -325,7 +337,9 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
   "notes": { "letters:ba": { "text": "Je confonds avec tā'.", "updatedAt": 1794222779633 } },
   "versesRead": { "1-1": 1794222779633 },
   "preferences": { "playbackRate": 1, "theme": "dark", "arabicScale": 1.3 },
-  "activity": { "2026-11-13": { "words": 12, "verses": ["1-2"], "listeningMs": 95000 } },
+  "activity": {
+    "2026-11-13": { "words": 12, "verses": ["1-2"], "listeningMs": 95000, "lessons": 1 }
+  },
   "wordHistory": {
     "words:min": [
       { "at": 1794222779633, "ok": true },
@@ -335,6 +349,9 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
   }
 }
 ```
+
+v10 : chaque jour du journal `activity` compte aussi les leçons terminées (`lessons`), pour la
+série de jours d'affilée. Aucun autre champ ne change.
 
 v9 : `wordHistory` (historique des réponses et auto-évaluations par mot, pour l'état de
 maîtrise) : sous une clé `words:<id>` (mot du vocabulaire) ou `quran:<verset>:<position>`
@@ -372,10 +389,10 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
 - Les anciennes données sont migrées automatiquement.
 - Une copie brute est d'abord conservée sous `apprendre-arabe:progress:backup-vN` (N = ancienne
   version).
-- Les migrations v1 → v2 → v3 → v4 → v5 → v6 → v7 → v8 → v9 sont testées, dont une sur une copie réelle du
+- Les migrations v1 → v2 → v3 → v4 → v5 → v6 → v7 → v8 → v9 → v10 sont testées, dont une sur une copie réelle du
   localStorage v2 (`src/test-utils/fixtures/localStorage-v2.json`) et sur des sauvegardes v3 et
   v4 construites à partir du format du code (`localStorage-v3.json`, `localStorage-v4.json`),
-  et sur des sauvegardes v5, v6, v7 et v8 (`localStorage-v5.json` … `localStorage-v8.json`,
+  et sur des sauvegardes v5 à v9 (`localStorage-v5.json` … `localStorage-v9.json`,
   obtenues en migrant celle de la version précédente).
 - Une copie réelle d'un navigateur en v4 peut être ajoutée sous
   `src/test-utils/fixtures/localStorage-v4-reel.json` (même forme que les autres fixtures) :
@@ -391,7 +408,7 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
   Les enregistrements audio n'y sont pas. Les fichiers plus anciens (sans `formatVersion`)
   sont toujours acceptés. Une progression abîmée est refusée avec le nom de la partie en cause.
 
-- L'écran « Sauvegarde » (`#/sauvegarde`, lien en bas de l'accueil) télécharge
+- L'écran « Sauvegarde » (`#/sauvegarde`, dans Réglages → Ma progression) télécharge
   `progression-AAAA-MM-JJ.json` : un en-tête (`format`, `exportedAt`) et la progression.
 - À l'import, le fichier est vérifié puis migré s'il vient d'une ancienne version. Une
   progression seule, copiée du localStorage, est aussi acceptée. L'écran montre ce que

@@ -400,6 +400,9 @@ et « Continuer » ne l'ouvre pas, mais les modules restent accessibles par la b
 selon les règles de déblocage de la v2 et de la v3 (décisions 23 et 36). Un utilisateur qui
 avait déjà accès à la grammaire le garde.
 
+**v10** : les modules ne sont plus dans la barre du bas mais dans « Pratiquer → Tous les
+exercices » (décision 80). Les règles de déblocage ne changent pas.
+
 ### 43. Test de positionnement ☐ (`src/core/placement.js`)
 
 - Proposé sur l'accueil quand la progression est entièrement vide et que le test n'a jamais
@@ -432,6 +435,10 @@ Exercice ouvert pour chaque étape :
 - **Mots** : lecture guidée.
 - **Règles, grammaire** : explication de la prochaine règle jamais vue, puis le premier mode
   de la règle la plus fragile.
+
+**v10** : le choix de l'étape (points 1 à 4) ne change pas, mais « Continuer » lance désormais
+une leçon courte sur cette étape (décision 77) au lieu d'ouvrir l'exercice ci-dessus. Les
+exercices eux-mêmes restent accessibles depuis « Pratiquer ».
 
 ### 45. Positionnement et ouverture de la lecture ☐ (`src/core/unlocks.js`)
 
@@ -864,6 +871,88 @@ words[].wordId`) et partagent son état : الرَّحِيمِ (1:1 et 1:3) → 
   d'exercice sur eux, seule l'auto-évaluation les fait avancer. **À valider** : les liens
   (même mot, même sens ?).
 - 50 événements gardés par mot (les plus récents).
+
+## Version 10 : parcours et leçons courtes
+
+Refonte de la présentation et de la navigation. La répétition espacée, les états des étapes,
+les déblocages et le contenu ne changent pas.
+
+### 77. Leçon courte ☐ (`src/core/lesson.js`, `src/core/lessonQuestions.js`, `#/lecon`)
+
+- « Continuer » lance une leçon sur l'étape choisie par la décision 44. Toucher une étape
+  ouverte de la carte lance une leçon sur cette étape (`#/lecon/<étape>`).
+- **Taille : de 5 à 8 éléments** (`LESSON_MIN_ITEMS`, `LESSON_MAX_ITEMS`) : les nouveautés
+  prévues plus les révisions dues, ramenées entre 5 et 8. Les éléments sont tirés par
+  `planSession` (décision 24) : 2 nouveautés au plus, sauf au début où la leçon est surtout
+  faite de nouveautés.
+- **Une nouveauté est présentée (fiche), puis interrogée une fois en fin de leçon**, et cette
+  réponse est notée normalement. C'est un **changement par rapport à la décision 24**, où un
+  mot nouveau entrait dans les révisions sans être noté : sans cela, les premières leçons
+  n'auraient aucune question. La lecture guidée (`#/lecture/guidee`) garde l'ancienne règle.
+- **Questions** : celles des exercices existants, à choix multiple : reconnaître une lettre,
+  reconnaître un signe, lire un mot, question de grammaire dans un des modes de la règle
+  (tiré au hasard, comme au test de positionnement). La lecture en pause est posée en une
+  seule étape (lecture en pause seulement), et non en deux comme dans son exercice.
+- **Fiches** : une version courte, sur un seul écran, des fiches de découverte (pour un mot :
+  sa lecture qui s'allonge lettre par lettre, puis le mot entier).
+- **Retour immédiat** : juste ou faux, la bonne réponse et le texte arabe vocalisé ; pour un
+  mot, sa lecture, son sens et son état de maîtrise.
+- **Étape de moins de 5 éléments** (« Grammaire », 3 règles) : les mêmes éléments reviennent,
+  avec d'autres questions, pour atteindre 5.
+- **Lecture pas encore ouverte** (décisions 23 et 45) : une leçon sur les mots ou la grammaire
+  porte d'abord sur les signes qui manquent (fatḥa, ḍamma, kasra, sukūn).
+- **Fin de leçon** : trois groupes, chaque élément dans un seul. « Ratés » : au moins une
+  erreur dans la leçon. « Acquis » : pour un mot, « maîtrisé » d'après son historique
+  (décision 76) ; pour une lettre, un signe ou une règle, niveau 4 ou plus (décision 8).
+  « En cours » : le reste.
+- **« Réviser les … ratés »** : une mini-session sur ces seuls éléments, sans fiche. Ses
+  réponses sont enregistrées comme les autres et remplacent celles de la leçon dans le bilan.
+- Pendant la leçon, la barre du bas est masquée ; un bouton permet de quitter (après
+  confirmation). Les réponses déjà données restent enregistrées.
+
+### 78. Série de jours d'affilée ☐ (`src/core/streak.js`)
+
+- Nombre de jours consécutifs avec **au moins une leçon terminée**. Une leçon quittée en
+  route et la mini-session des ratés ne comptent pas ; plusieurs leçons le même jour comptent
+  pour un seul jour.
+- Tant que la leçon du jour n'est pas faite, la série d'hier reste affichée : elle n'est
+  perdue qu'après une journée entière sans leçon.
+- Jours de calendrier, à l'heure locale : le changement d'heure ne casse pas la série.
+- **Donnée** : le journal d'activité compte les leçons terminées de chaque jour
+  (`activity[jour].lessons`, migration v9 → v10). Les jours passés en comptent 0 : la série
+  repart de zéro, rien n'est inventé. La série elle-même n'est pas enregistrée, elle est
+  recalculée. Le journal garde 400 jours (décision 70) : la série ne peut pas dépasser 400.
+- **Pas de points, pas de classement, pas d'objectif chiffré.** La série n'ouvre rien et ne
+  change aucun calcul : la mesure principale reste la maîtrise.
+
+### 79. Carte du parcours ☐ (`src/core/pathwayMap.js`, `src/views/dashboard.js`)
+
+- L'accueil est une carte verticale des 6 étapes (décision 39), avec les états de la
+  décision 42 et le pourcentage global de la décision 46, inchangés.
+- **Étape verrouillée** : la carte dit ce qu'il faut faire pour l'ouvrir, avec le seuil de
+  l'étape à acquérir et le pourcentage actuel (« atteignez 80 % de maîtrise dans « Les
+  harakāt » (vous en êtes à 45 %) »).
+- **« Lire des versets »** reste non notée (décision 39). Sur la carte, elle est verrouillée
+  tant que « Règles de lecture » n'est pas acquise, puis « Ouverte, non notée », avec un lien
+  vers la lecture d'al-Fātiḥa. Elle ne compte toujours pas dans le pourcentage global. Ce
+  verrou n'est qu'un guide : al-Fātiḥa reste accessible à tout moment depuis « Pratiquer ».
+  **À valider** : la noter un jour avec le carnet de révision (« Bien lu ») ferait baisser le
+  pourcentage global des progressions existantes.
+- **Deux mesures pour les mots** : la barre de l'étape suit le niveau (décision 40) ; en
+  dessous, le compte maîtrisés / en cours / pas encore vus suit l'historique (décision 76).
+- L'accueil ne propose plus « Revoir les erreurs », le carnet, les statistiques, la
+  sauvegarde ni la réinitialisation : voir la décision 80.
+
+### 80. Pratiquer et navigation ☐ (`src/core/practice.js`, `src/main.js`)
+
+- **Barre du bas : Parcours, Pratiquer, Réglages.**
+- **Pratiquer** : Réviser (revoir les erreurs, carnet de révision), Lire et écouter
+  (al-Fātiḥa, lecture libre, écouter et répéter), S'entraîner (dictée visuelle, lecture
+  guidée), Tous les exercices (les pages Alphabet, Harakāt, Lecture, Grammaire, inchangées).
+  Chaque entrée a une phrase qui dit à quoi elle sert ; ces phrases sont à relire.
+- **Réglages** : thème, taille du texte, raccourcis, et « Ma progression » (statistiques,
+  sauvegarde, test de positionnement, réinitialisation).
+- Aucun écran n'est retiré et aucune adresse ne change : les anciens liens fonctionnent.
 
 ## Textes coraniques
 
