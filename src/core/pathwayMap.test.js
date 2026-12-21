@@ -35,6 +35,7 @@ describe('carte du parcours', () => {
       NODE_STATUS.LOCKED,
       NODE_STATUS.LOCKED,
       NODE_STATUS.LOCKED,
+      NODE_STATUS.LOCKED,
     ]);
     expect(all[0]).toMatchObject({
       lockReason: null,

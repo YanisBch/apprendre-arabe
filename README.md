@@ -6,20 +6,25 @@ compte, y compris hors ligne.
 
 **Contenu actuel**
 
+- **Comprendre (v12)** (`#/comprendre`, dans la barre du bas) : le **sens**, et non plus
+  seulement la lecture. Les 145 mots les plus utiles pour couvrir environ 62 % du texte du
+  Coran, du plus fréquent au moins fréquent ; 21 morceaux collés aux mots (« et », « pour »,
+  « ton », « nous »…) ; 8 sourates mot à mot (1, 103, 108, 109, 110, 112, 113, 114), avec un
+  exercice de compréhension. Un pourcentage indique la part des mots du Coran déjà compris.
 - **Alphabet (v1)** : les 28 lettres, avec leurs 4 formes, leur translittération et leur
   prononciation approchée. Trois modes : Découverte, Reconnaissance et Association.
 - **Harakāt (v2)** : 11 signes (voyelles brèves, sukūn, shadda, tanwīn, voyelles longues).
   Deux modes : Découverte et Reconnaissance.
-- **Lecture (v2)** : 35 mots vocalisés en deux niveaux. Deux modes : Lecture guidée lettre par
+- **Lecture (v2)** : 92 mots vocalisés en trois niveaux (57 ajoutés en v11). Deux modes : Lecture guidée lettre par
   lettre et Dictée visuelle. Lecture mot par mot des versets 1 à 6 d'al-Fātiḥa (texte en
   cours de validation).
 - **Grammaire (v3)** : 9 règles utiles à la lecture du Coran (article et lettres solaires /
   lunaires, tanwīn, pause, hamza, tā' marbūṭa, genre, nombre, pronoms), 38 noms et 8 pronoms
   annotés. Quatre modes : Explication, Application, Identification, Lecture en pause.
 - **Parcours (v4)** : l'accueil montre les étapes dans l'ordre (lettres, harakāt, mots, règles
-  de lecture, grammaire, puis versets « bientôt disponible »), leur état et leur pourcentage,
+  de lecture, grammaire, mots du Coran, puis versets « bientôt disponible »), leur état et leur pourcentage,
   un pourcentage global et un bouton « Continuer » qui ouvre l'exercice le plus utile. Un test
-  de positionnement de 10 questions au plus permet de valider les étapes déjà connues.
+  de positionnement de 12 questions au plus permet de valider les étapes déjà connues.
 - Une progression par répétition espacée, séparée pour chaque module et enregistrée dans le
   navigateur.
 - **Sauvegarde (v5)** : export de la progression dans un fichier JSON et import, depuis
@@ -50,7 +55,7 @@ compte, y compris hors ligne.
   correction juste après chaque réponse ; l'écran de fin liste les éléments acquis, en cours
   et ratés, et propose de réviser les ratés ; une série de jours d'affilée (une leçon terminée
   par jour), sans points ni classement. Les autres modes sont dans « Pratiquer »
-  (`#/pratiquer`) ; la barre du bas a trois entrées : Parcours, Pratiquer, Réglages.
+  (`#/pratiquer`) ; la barre du bas a trois entrées : Parcours, Pratiquer, Réglages (v12 : et Comprendre).
 - **Maîtrise des mots (v9)** : chaque mot est « Pas encore vu », « En cours » ou « Maîtrisé »,
   calculé sur l'historique des réponses (3 bonnes réponses sans erreur, sur au moins 2 jours
   différents) ; « Je le connais » / « Je ne le connais pas encore » pour le déclarer soi-même.
@@ -179,6 +184,8 @@ src/
 │   ├── sunMoon.json         lettres solaires et lunaires : règle et un exemple par lettre (v6)
 │   ├── soundPairs.json      les 8 paires de sons proches (v6)
 │   ├── vowelLessons.json    voyelles longues, brève / longue, signes d'appui (v6)
+│   ├── comprehension/       v12 : lexicon.json (mots fréquents et leur sens), affixes.json
+│   │                        (morceaux collés), surahs.json (8 sourates mot à mot)
 │   └── parcours.json        étapes du parcours : prérequis, seuil, durée, contenu (v4)
 ├── core/                  logique pure, sans DOM, entièrement testée
 │   ├── spacedRepetition.js  niveaux, échéances, tirage pondéré, séries révisions + nouveautés
@@ -215,6 +222,7 @@ src/
 │   ├── streak.js            série de jours d'affilée, lue dans le journal (v10)
 │   ├── pathwayMap.js        carte du parcours : verrous expliqués, action par étape (v10)
 │   ├── practice.js          écran Pratiquer : modes secondaires et déblocages (v10)
+│   ├── comprehension.js     sens des mots et des versets : pourcentage, questions (v12)
 │   ├── verseImport.js       import de versets choisis depuis Tanzil (v7)
 │   ├── readAlong.js         lecture pas à pas : surbrillance, mot seul, boucle, compteur (v7)
 │   ├── recordings.js        enregistrements personnels : IndexedDB, format, erreurs (v7)
@@ -320,7 +328,7 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
 
 ```json
 {
-  "version": 10,
+  "version": 11,
   "letters": { "ba": { "level": 1, "dueAt": 0, "correct": 5, "wrong": 1, "lastReviewedAt": 0 } },
   "harakat": {},
   "words": {},
@@ -349,6 +357,9 @@ La progression est stockée dans le `localStorage` du navigateur, sous la clé
   }
 }
 ```
+
+v11 (module Comprendre) : `meaning`, suivi par répétition espacée sous des clés `mot:<id>`,
+`morceau:<id>` et `verset:<sourate>-<verset>`. Elle part vide.
 
 v10 : chaque jour du journal `activity` compte aussi les leçons terminées (`lessons`), pour la
 série de jours d'affilée. Aucun autre champ ne change.
@@ -389,7 +400,7 @@ positionnement. L'état des étapes est toujours recalculé à partir des autres
 - Les anciennes données sont migrées automatiquement.
 - Une copie brute est d'abord conservée sous `apprendre-arabe:progress:backup-vN` (N = ancienne
   version).
-- Les migrations v1 → v2 → v3 → v4 → v5 → v6 → v7 → v8 → v9 → v10 sont testées, dont une sur une copie réelle du
+- Les migrations v1 → v2 → v3 → v4 → v5 → v6 → v7 → v8 → v9 → v10 → v11 sont testées, dont une sur une copie réelle du
   localStorage v2 (`src/test-utils/fixtures/localStorage-v2.json`) et sur des sauvegardes v3 et
   v4 construites à partir du format du code (`localStorage-v3.json`, `localStorage-v4.json`),
   et sur des sauvegardes v5 à v9 (`localStorage-v5.json` … `localStorage-v9.json`,

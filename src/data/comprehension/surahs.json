@@ -1,0 +1,1764 @@
+{
+  "version": 1,
+  "source": {
+    "name": "Tanzil Project",
+    "url": "https://tanzil.net",
+    "text": "Uthmani",
+    "textVersion": "1.1",
+    "license": "Creative Commons Attribution 3.0",
+    "retrievedAt": "2026-12-21",
+    "via": "paquet npm quran-validator 1.3.0 (data/quran-verses.json)",
+    "scope": "« textUthmani » est copié à l’identique. Les 12 versets que le projet avait déjà importés depuis tanzil.net ont exactement la même empreinte SHA-256 dans ce fichier. Sens, translittérations et notes : rédaction du projet, à valider.",
+    "notice": [
+      " PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK",
+      "====================================================================",
+      "",
+      "  Tanzil Quran Text (Uthmani, Version 1.1)",
+      "  Copyright (C) 2007-2026 Tanzil Project",
+      "  License: Creative Commons Attribution 3.0",
+      "",
+      "  This copy of the Quran text is carefully produced, highly",
+      "  verified and continuously monitored by a group of specialists",
+      "  at Tanzil Project.",
+      "",
+      "  TERMS OF USE:",
+      "",
+      "  - Permission is granted to copy and distribute verbatim copies",
+      "    of this text, but CHANGING IT IS NOT ALLOWED.",
+      "",
+      "  - This Quran text can be used in any website or application,",
+      "    provided that its source (Tanzil Project) is clearly indicated,",
+      "    and a link is made to tanzil.net to enable users to keep",
+      "    track of changes.",
+      "",
+      "  - This copyright notice shall be included in all verbatim copies",
+      "    of the text, and shall be reproduced appropriately in all files",
+      "    derived from or containing substantial portion of this text.",
+      "",
+      "  Please check updates at: http://tanzil.net/updates/",
+      "",
+      "===================================================================="
+    ]
+  },
+  "surahs": [
+    {
+      "number": 1,
+      "name": {
+        "ar": "الفاتحة",
+        "transliteration": "al-Fātiḥa",
+        "fr": "L’Ouverture"
+      },
+      "intro": "Une louange à Allah, puis une demande : être guidé. Elle est récitée à chaque unité de prière.",
+      "verses": [
+        {
+          "id": "1-1",
+          "ayah": 1,
+          "textUthmani": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+          "meaning": "Au nom d’Allah, le Tout-Miséricordieux, le Très-Miséricordieux.",
+          "note": "« Raḥmān » et « raḥīm » viennent de la même racine que « raḥma », la miséricorde.",
+          "words": [
+            {
+              "transliteration": "bismi",
+              "meaning": "au nom de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "llāhi",
+              "meaning": "Allah",
+              "lexiconId": "allah"
+            },
+            {
+              "transliteration": "r-raḥmāni",
+              "meaning": "le Tout-Miséricordieux",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "r-raḥīm",
+              "meaning": "le Très-Miséricordieux",
+              "lexiconId": "rahim"
+            }
+          ],
+          "quran": {
+            "references": ["1:1"],
+            "verbatim": true,
+            "sha256Uthmani": "1ad501ee473ec3953c6d669513e2ae2550ad333577aef0f156926b52f6972b61"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "1-2",
+          "ayah": 2,
+          "textUthmani": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+          "meaning": "La louange est à Allah, Seigneur des mondes.",
+          "note": "L’arabe n’a pas de verbe « est » au présent : on le comprend tout seul.",
+          "words": [
+            {
+              "transliteration": "al-ḥamdu",
+              "meaning": "la louange",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "li-llāhi",
+              "meaning": "est à Allah",
+              "lexiconId": "allah"
+            },
+            {
+              "transliteration": "rabbi",
+              "meaning": "Seigneur de",
+              "lexiconId": "rabb"
+            },
+            {
+              "transliteration": "l-ʿālamīn",
+              "meaning": "les mondes",
+              "lexiconId": "alam"
+            }
+          ],
+          "quran": {
+            "references": ["1:2"],
+            "verbatim": true,
+            "sha256Uthmani": "463f13295bc7d90e0ea221942d7b39359a137da8686420b58f63d0774eebda09"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "1-3",
+          "ayah": 3,
+          "textUthmani": "ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+          "meaning": "Le Tout-Miséricordieux, le Très-Miséricordieux.",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "ar-raḥmāni",
+              "meaning": "le Tout-Miséricordieux",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "r-raḥīm",
+              "meaning": "le Très-Miséricordieux",
+              "lexiconId": "rahim"
+            }
+          ],
+          "quran": {
+            "references": ["1:3"],
+            "verbatim": true,
+            "sha256Uthmani": "29fdcd850fbbaf0e4b6bb93077b4fb2c6cdbcc2d8d1826a3b8f24131bc7621c5"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "1-4",
+          "ayah": 4,
+          "textUthmani": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+          "meaning": "Maître du Jour de la rétribution.",
+          "note": "« Dīn » veut dire « religion » dans d’autres versets ; ici, c’est la rétribution.",
+          "words": [
+            {
+              "transliteration": "māliki",
+              "meaning": "Maître de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "yawmi",
+              "meaning": "le jour de",
+              "lexiconId": "yawm"
+            },
+            {
+              "transliteration": "d-dīn",
+              "meaning": "la rétribution",
+              "lexiconId": "din"
+            }
+          ],
+          "quran": {
+            "references": ["1:4"],
+            "verbatim": true,
+            "sha256Uthmani": "f19e0a517a68a043e08be6066abc107fff347f785c2ec1efe8b7364663923ee2"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "1-5",
+          "ayah": 5,
+          "textUthmani": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+          "meaning": "C’est Toi seul que nous adorons, et c’est Toi seul dont nous demandons l’aide.",
+          "note": "Le « na- » au début des deux verbes veut dire « nous ».",
+          "words": [
+            {
+              "transliteration": "iyyāka",
+              "meaning": "c’est Toi seul que",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "naʿbudu",
+              "meaning": "nous adorons",
+              "lexiconId": "abada"
+            },
+            {
+              "transliteration": "wa-iyyāka",
+              "meaning": "et c’est Toi seul que",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "nastaʿīn",
+              "meaning": "nous appelons à l’aide",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["1:5"],
+            "verbatim": true,
+            "sha256Uthmani": "c44ba775d0ba7689a0d97e83a27cd9b5d917cb569f98013518018b591b42c015"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "1-6",
+          "ayah": 6,
+          "textUthmani": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+          "meaning": "Guide-nous sur le chemin droit.",
+          "note": "Le « -nā » à la fin de « ihdinā » veut dire « nous ».",
+          "words": [
+            {
+              "transliteration": "ihdinā",
+              "meaning": "guide-nous",
+              "lexiconId": "hada"
+            },
+            {
+              "transliteration": "ṣ-ṣirāṭa",
+              "meaning": "sur le chemin",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "l-mustaqīm",
+              "meaning": "droit",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["1:6"],
+            "verbatim": true,
+            "sha256Uthmani": "e257cf2a178fab0948da4af9d74b8b6152ba03a5d8c0e7179f46203cd3864c39"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "1-7",
+          "ayah": 7,
+          "textUthmani": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+          "meaning": "Le chemin de ceux que Tu as comblés de bienfaits, non de ceux qui sont objet de colère, ni de ceux qui s’égarent.",
+          "note": "Le « -ta » à la fin de « anʿamta » veut dire « tu as ».",
+          "words": [
+            {
+              "transliteration": "ṣirāṭa",
+              "meaning": "le chemin de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "llaḏīna",
+              "meaning": "ceux que",
+              "lexiconId": "alladhi"
+            },
+            {
+              "transliteration": "anʿamta",
+              "meaning": "Tu as comblés de bienfaits",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "ʿalayhim",
+              "meaning": "(sur) eux",
+              "lexiconId": "ala"
+            },
+            {
+              "transliteration": "ġayri",
+              "meaning": "et non pas de",
+              "lexiconId": "ghayr"
+            },
+            {
+              "transliteration": "l-maġḍūbi",
+              "meaning": "ceux qui sont objet de colère",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "ʿalayhim",
+              "meaning": "(contre) eux",
+              "lexiconId": "ala"
+            },
+            {
+              "transliteration": "wa-lā",
+              "meaning": "ni de",
+              "lexiconId": "la"
+            },
+            {
+              "transliteration": "ḍ-ḍāllīn",
+              "meaning": "ceux qui s’égarent",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["1:7"],
+            "verbatim": true,
+            "sha256Uthmani": "4a564d7b057f073d907a3faad63bd2b01eeee4c509d505e5ecf03ec803397eea"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "number": 112,
+      "name": {
+        "ar": "الإخلاص",
+        "transliteration": "al-Iḫlāṣ",
+        "fr": "Le Monothéisme pur"
+      },
+      "intro": "Qui est Allah : un seul, sans parent, sans enfant, sans égal.",
+      "verses": [
+        {
+          "id": "112-1",
+          "ayah": 1,
+          "textUthmani": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+          "meaning": "Dis : « Il est Allah, l’Unique. »",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "qul",
+              "meaning": "dis",
+              "lexiconId": "qala"
+            },
+            {
+              "transliteration": "huwa",
+              "meaning": "Il",
+              "lexiconId": "huwa"
+            },
+            {
+              "transliteration": "llāhu",
+              "meaning": "(est) Allah",
+              "lexiconId": "allah"
+            },
+            {
+              "transliteration": "aḥad",
+              "meaning": "Un, unique",
+              "lexiconId": "ahad"
+            }
+          ],
+          "quran": {
+            "references": ["112:1"],
+            "verbatim": true,
+            "sha256Uthmani": "5479eee85e42dd3315cb339a95115328f2617f0d23214c832cc38f519d6ccd35"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "112-2",
+          "ayah": 2,
+          "textUthmani": "ٱللَّهُ ٱلصَّمَدُ",
+          "meaning": "Allah, l’Absolu, Celui vers qui l’on se tourne.",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "allāhu",
+              "meaning": "Allah",
+              "lexiconId": "allah"
+            },
+            {
+              "transliteration": "ṣ-ṣamad",
+              "meaning": "l’Absolu, Celui vers qui l’on se tourne",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["112:2"],
+            "verbatim": true,
+            "sha256Uthmani": "a30b680c0f56ff9a29c1384eac94f728f9cfd0e8f1d3798a2e4916d91e57f57e"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "112-3",
+          "ayah": 3,
+          "textUthmani": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+          "meaning": "Il n’a pas engendré et n’a pas été engendré.",
+          "note": "Une seule voyelle change tout : « yalid », il engendre ; « yūlad », il est engendré.",
+          "words": [
+            {
+              "transliteration": "lam",
+              "meaning": "ne… pas",
+              "lexiconId": "lam"
+            },
+            {
+              "transliteration": "yalid",
+              "meaning": "Il a engendré",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "wa-lam",
+              "meaning": "et ne… pas",
+              "lexiconId": "lam"
+            },
+            {
+              "transliteration": "yūlad",
+              "meaning": "Il a été engendré",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["112:3"],
+            "verbatim": true,
+            "sha256Uthmani": "fe38e7c9006a6b6032988cba2fbf80978274b83513edc6338bd33cdf8cda5e30"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "112-4",
+          "ayah": 4,
+          "textUthmani": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+          "meaning": "Et nul n’est égal à Lui.",
+          "note": "Mot à mot : « et n’est pas, à Lui, égal, quelqu’un ». Après une négation, « aḥad » veut dire « personne ».",
+          "words": [
+            {
+              "transliteration": "wa-lam",
+              "meaning": "et ne… pas",
+              "lexiconId": "lam"
+            },
+            {
+              "transliteration": "yakun",
+              "meaning": "(il) est",
+              "lexiconId": "kana"
+            },
+            {
+              "transliteration": "lahū",
+              "meaning": "à Lui",
+              "lexiconId": "lahu"
+            },
+            {
+              "transliteration": "kufuwan",
+              "meaning": "égal",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "aḥad",
+              "meaning": "quelqu’un",
+              "lexiconId": "ahad"
+            }
+          ],
+          "quran": {
+            "references": ["112:4"],
+            "verbatim": true,
+            "sha256Uthmani": "501757e7e551d18bc11deafa6e6fc4e5290fc31931b59ac5d12d89716efe273d"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "number": 113,
+      "name": {
+        "ar": "الفلق",
+        "transliteration": "al-Falaq",
+        "fr": "L’Aube naissante"
+      },
+      "intro": "Une demande de protection contre les maux extérieurs.",
+      "verses": [
+        {
+          "id": "113-1",
+          "ayah": 1,
+          "textUthmani": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+          "meaning": "Dis : « Je cherche refuge auprès du Seigneur de l’aube naissante,",
+          "note": "Le « a- » au début de « aʿūḏu » veut dire « je ».",
+          "words": [
+            {
+              "transliteration": "qul",
+              "meaning": "dis",
+              "lexiconId": "qala"
+            },
+            {
+              "transliteration": "aʿūḏu",
+              "meaning": "je cherche refuge",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "bi-rabbi",
+              "meaning": "auprès du Seigneur de",
+              "lexiconId": "rabb"
+            },
+            {
+              "transliteration": "l-falaq",
+              "meaning": "l’aube naissante",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["113:1"],
+            "verbatim": true,
+            "sha256Uthmani": "956b86b784e1ca1be40214d7ec88ee1a92e0ab79c91f1878f5c1c6412cae854c"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "113-2",
+          "ayah": 2,
+          "textUthmani": "مِن شَرِّ مَا خَلَقَ",
+          "meaning": "contre le mal de ce qu’Il a créé,",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "min",
+              "meaning": "contre",
+              "lexiconId": "min"
+            },
+            {
+              "transliteration": "šarri",
+              "meaning": "le mal de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "mā",
+              "meaning": "ce que",
+              "lexiconId": "ma"
+            },
+            {
+              "transliteration": "ḫalaq",
+              "meaning": "Il a créé",
+              "lexiconId": "khalaqa"
+            }
+          ],
+          "quran": {
+            "references": ["113:2"],
+            "verbatim": true,
+            "sha256Uthmani": "e20c1399e94c41de16f60f608354faed7eed0a2fb0e9e5b934979b1cfa963190"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "113-3",
+          "ayah": 3,
+          "textUthmani": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+          "meaning": "contre le mal de la nuit obscure quand elle s’étend,",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "wa-min",
+              "meaning": "et contre",
+              "lexiconId": "min"
+            },
+            {
+              "transliteration": "šarri",
+              "meaning": "le mal de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "ġāsiqin",
+              "meaning": "une nuit obscure",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "iḏā",
+              "meaning": "quand",
+              "lexiconId": "idha"
+            },
+            {
+              "transliteration": "waqab",
+              "meaning": "elle s’étend",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["113:3"],
+            "verbatim": true,
+            "sha256Uthmani": "b3501f9b1a17ac364b30a1e43e18f08c874a06bf01fb355061b6dec1da750a7b"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "113-4",
+          "ayah": 4,
+          "textUthmani": "وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ",
+          "meaning": "contre le mal de celles qui soufflent sur les nœuds,",
+          "note": "Souffler sur des nœuds désigne une pratique de sorcellerie.",
+          "words": [
+            {
+              "transliteration": "wa-min",
+              "meaning": "et contre",
+              "lexiconId": "min"
+            },
+            {
+              "transliteration": "šarri",
+              "meaning": "le mal de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "n-naffāṯāti",
+              "meaning": "celles qui soufflent",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "fī",
+              "meaning": "sur (dans)",
+              "lexiconId": "fi"
+            },
+            {
+              "transliteration": "l-ʿuqad",
+              "meaning": "les nœuds",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["113:4"],
+            "verbatim": true,
+            "sha256Uthmani": "ef38f895ee34750c33169bfa4f3c880e719300d070789d362e73e9890b3e1e8f"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "113-5",
+          "ayah": 5,
+          "textUthmani": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+          "meaning": "et contre le mal de l’envieux quand il envie. »",
+          "note": "« Ḥāsid » (celui qui envie) et « ḥasada » (il a envié) ont la même racine.",
+          "words": [
+            {
+              "transliteration": "wa-min",
+              "meaning": "et contre",
+              "lexiconId": "min"
+            },
+            {
+              "transliteration": "šarri",
+              "meaning": "le mal de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "ḥāsidin",
+              "meaning": "un envieux",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "iḏā",
+              "meaning": "quand",
+              "lexiconId": "idha"
+            },
+            {
+              "transliteration": "ḥasad",
+              "meaning": "il envie",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["113:5"],
+            "verbatim": true,
+            "sha256Uthmani": "2a974f26ea539b4ce14e2d0d8e9b3d63768255658a5cfcfb2cbfeb74117f4daa"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "number": 114,
+      "name": {
+        "ar": "الناس",
+        "transliteration": "an-Nās",
+        "fr": "Les Hommes"
+      },
+      "intro": "Une demande de protection contre la tentation, qui agit de l’intérieur.",
+      "verses": [
+        {
+          "id": "114-1",
+          "ayah": 1,
+          "textUthmani": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+          "meaning": "Dis : « Je cherche refuge auprès du Seigneur des hommes,",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "qul",
+              "meaning": "dis",
+              "lexiconId": "qala"
+            },
+            {
+              "transliteration": "aʿūḏu",
+              "meaning": "je cherche refuge",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "bi-rabbi",
+              "meaning": "auprès du Seigneur de",
+              "lexiconId": "rabb"
+            },
+            {
+              "transliteration": "n-nās",
+              "meaning": "les gens",
+              "lexiconId": "nas"
+            }
+          ],
+          "quran": {
+            "references": ["114:1"],
+            "verbatim": true,
+            "sha256Uthmani": "25f9b2e45068f55fca746c4629406d83837c55fdd3b3dd0061446867bb5e1df4"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "114-2",
+          "ayah": 2,
+          "textUthmani": "مَلِكِ ٱلنَّاسِ",
+          "meaning": "le Roi des hommes,",
+          "note": "« Maliki » (roi) n’a pas de voyelle longue ; « māliki » (maître, 1:4) en a une.",
+          "words": [
+            {
+              "transliteration": "maliki",
+              "meaning": "Roi de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "n-nās",
+              "meaning": "les gens",
+              "lexiconId": "nas"
+            }
+          ],
+          "quran": {
+            "references": ["114:2"],
+            "verbatim": true,
+            "sha256Uthmani": "ee43221a2d70da314a28481e2858b355b84ea76cc5505a17b6d6d8f592ce3dce"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "114-3",
+          "ayah": 3,
+          "textUthmani": "إِلَـٰهِ ٱلنَّاسِ",
+          "meaning": "le Dieu des hommes,",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "ilāhi",
+              "meaning": "Dieu de",
+              "lexiconId": "ilah"
+            },
+            {
+              "transliteration": "n-nās",
+              "meaning": "les gens",
+              "lexiconId": "nas"
+            }
+          ],
+          "quran": {
+            "references": ["114:3"],
+            "verbatim": true,
+            "sha256Uthmani": "701a2453af8b30a59407ad87b7dd98088145b9048e7bb75d13f6cc0607199355"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "114-4",
+          "ayah": 4,
+          "textUthmani": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+          "meaning": "contre le mal du tentateur qui chuchote et se dérobe,",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "min",
+              "meaning": "contre",
+              "lexiconId": "min"
+            },
+            {
+              "transliteration": "šarri",
+              "meaning": "le mal de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "l-waswāsi",
+              "meaning": "le tentateur qui chuchote",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "l-ḫannās",
+              "meaning": "celui qui se dérobe",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["114:4"],
+            "verbatim": true,
+            "sha256Uthmani": "cdb6f393a56ccaa9a72aae865781f619f99768ac74efb2931761b968a3d60d82"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "114-5",
+          "ayah": 5,
+          "textUthmani": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+          "meaning": "qui chuchote dans les poitrines des hommes,",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "allaḏī",
+              "meaning": "celui qui",
+              "lexiconId": "alladhi"
+            },
+            {
+              "transliteration": "yuwaswisu",
+              "meaning": "chuchote",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "fī",
+              "meaning": "dans",
+              "lexiconId": "fi"
+            },
+            {
+              "transliteration": "ṣudūri",
+              "meaning": "les poitrines de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "n-nās",
+              "meaning": "les gens",
+              "lexiconId": "nas"
+            }
+          ],
+          "quran": {
+            "references": ["114:5"],
+            "verbatim": true,
+            "sha256Uthmani": "f8578dc798a33711fa495cb49159b90a9267111f19f5aaa3189c3c184bcd14dd"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "114-6",
+          "ayah": 6,
+          "textUthmani": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+          "meaning": "qu’il soit des djinns ou des hommes. »",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "mina",
+              "meaning": "parmi",
+              "lexiconId": "min"
+            },
+            {
+              "transliteration": "l-ǧinnati",
+              "meaning": "les djinns",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "wa-n-nās",
+              "meaning": "et les gens",
+              "lexiconId": "nas"
+            }
+          ],
+          "quran": {
+            "references": ["114:6"],
+            "verbatim": true,
+            "sha256Uthmani": "afe439d2346201551930d0c231ab3a35f2c90f1a5ebb09fc797707059732d756"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "number": 103,
+      "name": {
+        "ar": "العصر",
+        "transliteration": "al-ʿAṣr",
+        "fr": "Le Temps"
+      },
+      "intro": "Tout être humain est perdant, sauf ceux qui réunissent quatre qualités.",
+      "verses": [
+        {
+          "id": "103-1",
+          "ayah": 1,
+          "textUthmani": "وَٱلْعَصْرِ",
+          "meaning": "Par le temps !",
+          "note": "Ici, « wa » n’est pas « et » : il introduit un serment.",
+          "words": [
+            {
+              "transliteration": "wa-l-ʿaṣr",
+              "meaning": "par le temps",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["103:1"],
+            "verbatim": true,
+            "sha256Uthmani": "78869f0afaa443cf820dc6957322f700d4afb4fe46eba58f6ded73935a0cd51e"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "103-2",
+          "ayah": 2,
+          "textUthmani": "إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ",
+          "meaning": "L’être humain est certes en perdition,",
+          "note": "« Inna » et « la- » insistent tous les deux : l’affirmation est très forte.",
+          "words": [
+            {
+              "transliteration": "inna",
+              "meaning": "certes",
+              "lexiconId": "inna"
+            },
+            {
+              "transliteration": "l-insāna",
+              "meaning": "l’être humain",
+              "lexiconId": "insan"
+            },
+            {
+              "transliteration": "la-fī",
+              "meaning": "est vraiment dans",
+              "lexiconId": "fi"
+            },
+            {
+              "transliteration": "ḫusr",
+              "meaning": "une perte",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["103:2"],
+            "verbatim": true,
+            "sha256Uthmani": "517da9610f5f41ef7e24c4b1597a348ea3df322bc1fc55444dc0b40341eb6e4f"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "103-3",
+          "ayah": 3,
+          "textUthmani": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+          "meaning": "sauf ceux qui croient, accomplissent les bonnes œuvres, se recommandent mutuellement la vérité et se recommandent mutuellement la patience.",
+          "note": "Le « -ū » (ou « -aw ») à la fin des verbes veut dire « ils ont ».",
+          "words": [
+            {
+              "transliteration": "illā",
+              "meaning": "sauf",
+              "lexiconId": "illa"
+            },
+            {
+              "transliteration": "llaḏīna",
+              "meaning": "ceux qui",
+              "lexiconId": "alladhi"
+            },
+            {
+              "transliteration": "āmanū",
+              "meaning": "ont cru",
+              "lexiconId": "amana"
+            },
+            {
+              "transliteration": "wa-ʿamilū",
+              "meaning": "et ont accompli",
+              "lexiconId": "amila"
+            },
+            {
+              "transliteration": "ṣ-ṣāliḥāti",
+              "meaning": "les bonnes œuvres",
+              "lexiconId": "salihat"
+            },
+            {
+              "transliteration": "wa-tawāṣaw",
+              "meaning": "et se sont recommandé mutuellement",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "bi-l-ḥaqqi",
+              "meaning": "la vérité",
+              "lexiconId": "haqq"
+            },
+            {
+              "transliteration": "wa-tawāṣaw",
+              "meaning": "et se sont recommandé mutuellement",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "bi-ṣ-ṣabr",
+              "meaning": "la patience",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["103:3"],
+            "verbatim": true,
+            "sha256Uthmani": "80a0e66b33072202fed4926e542158483943ef21987f1345f9427267a432b68b"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "number": 108,
+      "name": {
+        "ar": "الكوثر",
+        "transliteration": "al-Kawṯar",
+        "fr": "L’Abondance"
+      },
+      "intro": "La plus courte sourate : un don, et la façon d’en remercier.",
+      "verses": [
+        {
+          "id": "108-1",
+          "ayah": 1,
+          "textUthmani": "إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ",
+          "meaning": "Nous t’avons certes donné l’abondance.",
+          "note": "« Aʿṭay-nā-ka » : donner + nous + toi. Une phrase entière en un seul mot.",
+          "words": [
+            {
+              "transliteration": "innā",
+              "meaning": "certes, Nous",
+              "lexiconId": "inna"
+            },
+            {
+              "transliteration": "aʿṭaynāka",
+              "meaning": "t’avons donné",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "l-kawṯar",
+              "meaning": "l’abondance",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["108:1"],
+            "verbatim": true,
+            "sha256Uthmani": "9877756e7706b4f2feccb9755abffb3c12fbc786ff4c6dc744e26889847471aa"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "108-2",
+          "ayah": 2,
+          "textUthmani": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+          "meaning": "Prie donc pour ton Seigneur et sacrifie.",
+          "note": "« Li-rabbi-ka » : pour + Seigneur + ton.",
+          "words": [
+            {
+              "transliteration": "fa-ṣalli",
+              "meaning": "prie donc",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "li-rabbika",
+              "meaning": "pour ton Seigneur",
+              "lexiconId": "rabb"
+            },
+            {
+              "transliteration": "wa-nḥar",
+              "meaning": "et sacrifie",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["108:2"],
+            "verbatim": true,
+            "sha256Uthmani": "0e4d144a930c232a5688579e013b068af63bfcd5a8e20b6e582773caa9fd8bcf"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "108-3",
+          "ayah": 3,
+          "textUthmani": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+          "meaning": "Celui qui te hait, c’est lui qui sera sans postérité.",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "inna",
+              "meaning": "certes",
+              "lexiconId": "inna"
+            },
+            {
+              "transliteration": "šāniʾaka",
+              "meaning": "celui qui te hait",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "huwa",
+              "meaning": "c’est lui",
+              "lexiconId": "huwa"
+            },
+            {
+              "transliteration": "l-abtar",
+              "meaning": "le sans-postérité",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["108:3"],
+            "verbatim": true,
+            "sha256Uthmani": "11bd3add7ae8c7e81f2de90c6c7bc0c7d2cd7ca8ec9f963e0d3688c92d24d1a0"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "number": 109,
+      "name": {
+        "ar": "الكافرون",
+        "transliteration": "al-Kāfirūn",
+        "fr": "Les Mécréants"
+      },
+      "intro": "Une séparation nette entre deux adorations.",
+      "verses": [
+        {
+          "id": "109-1",
+          "ayah": 1,
+          "textUthmani": "قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ",
+          "meaning": "Dis : « Ô vous les mécréants !",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "qul",
+              "meaning": "dis",
+              "lexiconId": "qala"
+            },
+            {
+              "transliteration": "yā-ayyuhā",
+              "meaning": "ô vous",
+              "lexiconId": "ayy"
+            },
+            {
+              "transliteration": "l-kāfirūn",
+              "meaning": "les mécréants",
+              "lexiconId": "kafir"
+            }
+          ],
+          "quran": {
+            "references": ["109:1"],
+            "verbatim": true,
+            "sha256Uthmani": "29d041bb7c6ac64aff1697b542e459af593b9ddfeefe5675ad3a38b1775c3f51"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "109-2",
+          "ayah": 2,
+          "textUthmani": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+          "meaning": "Je n’adore pas ce que vous adorez,",
+          "note": "Même verbe, deux personnes : « a-ʿbudu », j’adore ; « ta-ʿbud-ūna », vous adorez.",
+          "words": [
+            {
+              "transliteration": "lā",
+              "meaning": "ne… pas",
+              "lexiconId": "la"
+            },
+            {
+              "transliteration": "aʿbudu",
+              "meaning": "j’adore",
+              "lexiconId": "abada"
+            },
+            {
+              "transliteration": "mā",
+              "meaning": "ce que",
+              "lexiconId": "ma"
+            },
+            {
+              "transliteration": "taʿbudūn",
+              "meaning": "vous adorez",
+              "lexiconId": "abada"
+            }
+          ],
+          "quran": {
+            "references": ["109:2"],
+            "verbatim": true,
+            "sha256Uthmani": "564a2851da9a6af3b2fbecd3029dfef078358d1dea74feacb792cf3659d1b395"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "109-3",
+          "ayah": 3,
+          "textUthmani": "وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ",
+          "meaning": "et vous n’êtes pas adorateurs de ce que j’adore.",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "wa-lā",
+              "meaning": "et ne… pas",
+              "lexiconId": "la"
+            },
+            {
+              "transliteration": "antum",
+              "meaning": "vous",
+              "lexiconId": "antum"
+            },
+            {
+              "transliteration": "ʿābidūna",
+              "meaning": "(êtes) adorateurs de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "mā",
+              "meaning": "ce que",
+              "lexiconId": "ma"
+            },
+            {
+              "transliteration": "aʿbud",
+              "meaning": "j’adore",
+              "lexiconId": "abada"
+            }
+          ],
+          "quran": {
+            "references": ["109:3"],
+            "verbatim": true,
+            "sha256Uthmani": "32d9bb7b33d235a4626d7c683cbc7fe25008a0a129e4f2c504b86a5ec586b524"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "109-4",
+          "ayah": 4,
+          "textUthmani": "وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ",
+          "meaning": "Je ne suis pas adorateur de ce que vous avez adoré,",
+          "note": "Le « -tum » à la fin de « ʿabadtum » veut dire « vous avez ».",
+          "words": [
+            {
+              "transliteration": "wa-lā",
+              "meaning": "et ne… pas",
+              "lexiconId": "la"
+            },
+            {
+              "transliteration": "ana",
+              "meaning": "moi",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "ʿābidun",
+              "meaning": "(suis) adorateur de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "mā",
+              "meaning": "ce que",
+              "lexiconId": "ma"
+            },
+            {
+              "transliteration": "ʿabadtum",
+              "meaning": "vous avez adoré",
+              "lexiconId": "abada"
+            }
+          ],
+          "quran": {
+            "references": ["109:4"],
+            "verbatim": true,
+            "sha256Uthmani": "163a348e4433fe8ae8536f136b48c057439a45c9d5b42e19af9b6f553d0fac4a"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "109-5",
+          "ayah": 5,
+          "textUthmani": "وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ",
+          "meaning": "et vous n’êtes pas adorateurs de ce que j’adore.",
+          "note": "Ce verset a les mêmes mots que le verset 3.",
+          "words": [
+            {
+              "transliteration": "wa-lā",
+              "meaning": "et ne… pas",
+              "lexiconId": "la"
+            },
+            {
+              "transliteration": "antum",
+              "meaning": "vous",
+              "lexiconId": "antum"
+            },
+            {
+              "transliteration": "ʿābidūna",
+              "meaning": "(êtes) adorateurs de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "mā",
+              "meaning": "ce que",
+              "lexiconId": "ma"
+            },
+            {
+              "transliteration": "aʿbud",
+              "meaning": "j’adore",
+              "lexiconId": "abada"
+            }
+          ],
+          "quran": {
+            "references": ["109:5"],
+            "verbatim": true,
+            "sha256Uthmani": "32d9bb7b33d235a4626d7c683cbc7fe25008a0a129e4f2c504b86a5ec586b524"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "109-6",
+          "ayah": 6,
+          "textUthmani": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+          "meaning": "À vous votre religion, et à moi ma religion. »",
+          "note": "Le « ī » de « dīnī » (ma religion) n’est pas écrit : seule la kasra le rappelle.",
+          "words": [
+            {
+              "transliteration": "lakum",
+              "meaning": "à vous",
+              "lexiconId": "lahu"
+            },
+            {
+              "transliteration": "dīnukum",
+              "meaning": "votre religion",
+              "lexiconId": "din"
+            },
+            {
+              "transliteration": "wa-liya",
+              "meaning": "et à moi",
+              "lexiconId": "lahu"
+            },
+            {
+              "transliteration": "dīn",
+              "meaning": "ma religion",
+              "lexiconId": "din"
+            }
+          ],
+          "quran": {
+            "references": ["109:6"],
+            "verbatim": true,
+            "sha256Uthmani": "dd12685269732fde12e671c993313ffe0cd56cb555c16be189bacfaa3823cfe3"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    },
+    {
+      "number": 110,
+      "name": {
+        "ar": "النصر",
+        "transliteration": "an-Naṣr",
+        "fr": "Le Secours"
+      },
+      "intro": "La victoire arrive : la réponse est la louange et la demande de pardon.",
+      "verses": [
+        {
+          "id": "110-1",
+          "ayah": 1,
+          "textUthmani": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+          "meaning": "Quand vient le secours d’Allah, ainsi que la victoire,",
+          "note": null,
+          "words": [
+            {
+              "transliteration": "iḏā",
+              "meaning": "quand",
+              "lexiconId": "idha"
+            },
+            {
+              "transliteration": "ǧāʾa",
+              "meaning": "vient",
+              "lexiconId": "jaa"
+            },
+            {
+              "transliteration": "naṣru",
+              "meaning": "le secours de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "llāhi",
+              "meaning": "Allah",
+              "lexiconId": "allah"
+            },
+            {
+              "transliteration": "wa-l-fatḥ",
+              "meaning": "et la victoire",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["110:1"],
+            "verbatim": true,
+            "sha256Uthmani": "63812805e0835e5492000c6ed8e82742fc45574e2bcda0b533a8c853ff407d41"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "110-2",
+          "ayah": 2,
+          "textUthmani": "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا",
+          "meaning": "et que tu vois les gens entrer en foule dans la religion d’Allah,",
+          "note": "Mot à mot, « yadḫulūna » veut dire « ils entrent ».",
+          "words": [
+            {
+              "transliteration": "wa-raʾayta",
+              "meaning": "et que tu vois",
+              "lexiconId": "raa"
+            },
+            {
+              "transliteration": "n-nāsa",
+              "meaning": "les gens",
+              "lexiconId": "nas"
+            },
+            {
+              "transliteration": "yadḫulūna",
+              "meaning": "entrer",
+              "lexiconId": "dakhala"
+            },
+            {
+              "transliteration": "fī",
+              "meaning": "dans",
+              "lexiconId": "fi"
+            },
+            {
+              "transliteration": "dīni",
+              "meaning": "la religion de",
+              "lexiconId": "din"
+            },
+            {
+              "transliteration": "llāhi",
+              "meaning": "Allah",
+              "lexiconId": "allah"
+            },
+            {
+              "transliteration": "afwāǧā",
+              "meaning": "en foule",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["110:2"],
+            "verbatim": true,
+            "sha256Uthmani": "8552e83444a67697063012b10e38d9afa427b85e98cc8123e4f3cc821c52e951"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        },
+        {
+          "id": "110-3",
+          "ayah": 3,
+          "textUthmani": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",
+          "meaning": "alors glorifie ton Seigneur par Sa louange et demande-Lui pardon : Il accueille toujours le repentir.",
+          "note": "« Istaġfir-hu » : demande pardon + à Lui.",
+          "words": [
+            {
+              "transliteration": "fa-sabbiḥ",
+              "meaning": "alors glorifie",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "bi-ḥamdi",
+              "meaning": "par la louange de",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "rabbika",
+              "meaning": "ton Seigneur",
+              "lexiconId": "rabb"
+            },
+            {
+              "transliteration": "wa-staġfirhu",
+              "meaning": "et demande-Lui pardon",
+              "lexiconId": null
+            },
+            {
+              "transliteration": "innahū",
+              "meaning": "certes, Il",
+              "lexiconId": "inna"
+            },
+            {
+              "transliteration": "kāna",
+              "meaning": "est (depuis toujours)",
+              "lexiconId": "kana"
+            },
+            {
+              "transliteration": "tawwābā",
+              "meaning": "Celui qui accueille le repentir",
+              "lexiconId": null
+            }
+          ],
+          "quran": {
+            "references": ["110:3"],
+            "verbatim": true,
+            "sha256Uthmani": "3a9da1c2a90819cef9b97df49f5e09492487fa913faf19c567117384b4e1f56f"
+          },
+          "licence": {
+            "name": "Creative Commons Attribution 3.0",
+            "status": "à valider"
+          },
+          "validation": {
+            "status": "à valider",
+            "reviewedBy": null,
+            "date": null
+          }
+        }
+      ]
+    }
+  ]
+}

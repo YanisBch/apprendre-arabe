@@ -32,6 +32,7 @@ export const EXPORT_FORMAT_VERSION = 2;
 /** Ce que contient un fichier exporté (affiché dans le fichier, pour qui l'ouvre). */
 export const EXPORT_CONTENTS = [
   'progression (lettres, harakāt, mots, grammaire, iʿrāb, parcours)',
+  'sens des mots et des versets (Comprendre)',
   'éléments à revoir',
   'notes personnelles',
   'carnet de révision (mots et versets)',
@@ -69,6 +70,7 @@ const PART_LABELS = {
   soundPairs: 'sons proches',
   irab: 'iʿrāb',
   verses: 'carnet de révision (versets)',
+  meaning: 'sens des mots et des versets',
   pathway: 'parcours',
   mistakes: 'éléments à revoir',
   notes: 'notes personnelles',
@@ -160,6 +162,7 @@ export function summarizeAll(progress) {
     ...summarizeProgress(progress),
     irab: Object.keys(progress.irab ?? {}).length,
     verses: Object.keys(progress.verses ?? {}).length,
+    meaning: Object.keys(progress.meaning ?? {}).length,
     activityDays: Object.keys(progress.activity ?? {}).length,
   };
 }

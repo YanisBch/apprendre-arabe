@@ -272,7 +272,7 @@ describe('étape de la leçon', () => {
     const progress = build({
       letters: [[stepIds('lettres'), 5, false]],
       harakat: [[stepIds('voyelles'), 5, false]],
-      words: [[stepIds('mots'), 5, false]],
+      words: [[[...stepIds('mots'), ...stepIds('mots_coran')], 5, false]],
       grammar: [[[...stepIds('regles'), ...stepIds('grammaire')], 5, false]],
     });
     expect(target(progress)).toBeNull();

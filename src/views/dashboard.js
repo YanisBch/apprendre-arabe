@@ -10,8 +10,10 @@
 // Le test de positionnement reste proposé aux nouveaux utilisateurs.
 
 import { steps } from '../content/parcours.js';
+import { lexicon, quranWordCount } from '../content/comprehension.js';
 import { append, h } from '../components/dom.js';
 import { masterySummary } from '../components/masteryControl.js';
+import { formatPercent, quranCoverage } from '../core/comprehension.js';
 import { chooseLessonTarget, planLesson } from '../core/lesson.js';
 import {
   STEP_STATUS,
@@ -191,6 +193,19 @@ export function dashboardView(container) {
         `Série : ${formatStreak(streak.days)}`,
       ),
       h('p', { class: 'muted small' }, streakDetail),
+    ),
+
+    // v12 : le sens des mots, en parallèle de la lecture.
+    h(
+      'section',
+      { class: 'card stack', 'aria-labelledby': 'understand-title' },
+      h('h2', { id: 'understand-title' }, 'Comprendre le Coran'),
+      h(
+        'p',
+        null,
+        `Vous comprenez ${formatPercent(quranCoverage(progress, lexicon, quranWordCount))} des mots du Coran.`,
+      ),
+      h('a', { class: 'btn', href: '#/comprendre' }, 'Apprendre le sens'),
     ),
 
     h(

@@ -1,0 +1,488 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "al",
+      "text": "الـ",
+      "transliteration": "al-",
+      "meaning": "le, la, les",
+      "position": "devant",
+      "near": [],
+      "example": {
+        "verseId": "1-2",
+        "word": 0,
+        "parts": ["ٱلْ"],
+        "meaning": "la louange"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "wa",
+      "text": "وَ",
+      "transliteration": "wa-",
+      "meaning": "et",
+      "position": "devant",
+      "near": ["lien"],
+      "example": {
+        "verseId": "1-5",
+        "word": 2,
+        "parts": ["وَ"],
+        "meaning": "et c’est Toi seul que"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "fa",
+      "text": "فَ",
+      "transliteration": "fa-",
+      "meaning": "alors, donc",
+      "position": "devant",
+      "near": ["lien"],
+      "example": {
+        "verseId": "108-2",
+        "word": 0,
+        "parts": ["فَ"],
+        "meaning": "prie donc"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "bi",
+      "text": "بِـ",
+      "transliteration": "bi-",
+      "meaning": "avec, par, auprès de",
+      "position": "devant",
+      "near": [],
+      "example": {
+        "verseId": "113-1",
+        "word": 2,
+        "parts": ["بِ"],
+        "meaning": "auprès du Seigneur de"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "li",
+      "text": "لِـ",
+      "transliteration": "li-",
+      "meaning": "pour, à",
+      "position": "devant",
+      "near": [],
+      "example": {
+        "verseId": "108-2",
+        "word": 1,
+        "parts": ["لِ"],
+        "meaning": "pour ton Seigneur"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "la_insiste",
+      "text": "لَـ",
+      "transliteration": "la-",
+      "meaning": "vraiment (insistance)",
+      "position": "devant",
+      "near": [],
+      "example": {
+        "verseId": "103-2",
+        "word": 2,
+        "parts": ["لَ"],
+        "meaning": "est vraiment dans"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "je",
+      "text": "أَ",
+      "transliteration": "a-",
+      "meaning": "je",
+      "position": "devant",
+      "near": [],
+      "example": {
+        "verseId": "109-2",
+        "word": 1,
+        "parts": ["أَ"],
+        "meaning": "j’adore"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nous_present",
+      "text": "نَـ",
+      "transliteration": "na-",
+      "meaning": "nous (au présent)",
+      "position": "devant",
+      "near": ["nous"],
+      "example": {
+        "verseId": "1-5",
+        "word": 1,
+        "parts": ["نَ"],
+        "meaning": "nous adorons"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "il_present",
+      "text": "يَـ",
+      "transliteration": "ya-, yu-",
+      "meaning": "il (au présent)",
+      "position": "devant",
+      "near": [],
+      "example": {
+        "verseId": "114-5",
+        "word": 1,
+        "parts": ["يُ"],
+        "meaning": "il chuchote"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vous_present",
+      "text": "تَـ … ـونَ",
+      "transliteration": "ta-…-ūna",
+      "meaning": "vous (au présent)",
+      "position": "autour",
+      "near": ["vous"],
+      "example": {
+        "verseId": "109-2",
+        "word": 3,
+        "parts": ["تَ", "ونَ"],
+        "meaning": "vous adorez"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ils_present",
+      "text": "يَـ … ـونَ",
+      "transliteration": "ya-…-ūna",
+      "meaning": "ils (au présent)",
+      "position": "autour",
+      "near": ["ils"],
+      "example": {
+        "verseId": "110-2",
+        "word": 2,
+        "parts": ["يَ", "ونَ"],
+        "meaning": "ils entrent"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "tu_passe",
+      "text": "ـتَ",
+      "transliteration": "-ta",
+      "meaning": "tu as (au passé)",
+      "position": "fin",
+      "near": ["toi"],
+      "example": {
+        "verseId": "1-7",
+        "word": 2,
+        "parts": ["تَ"],
+        "meaning": "Tu as comblés de bienfaits"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vous_passe",
+      "text": "ـتُمْ",
+      "transliteration": "-tum",
+      "meaning": "vous avez (au passé)",
+      "position": "fin",
+      "near": ["vous"],
+      "example": {
+        "verseId": "109-4",
+        "word": 4,
+        "parts": ["تُّمْ"],
+        "meaning": "vous avez adoré"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ils_passe",
+      "text": "ـوا",
+      "transliteration": "-ū",
+      "meaning": "ils ont (au passé)",
+      "position": "fin",
+      "near": ["ils"],
+      "example": {
+        "verseId": "103-3",
+        "word": 2,
+        "parts": ["وا۟"],
+        "meaning": "ils ont cru"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ka",
+      "text": "ـكَ",
+      "transliteration": "-ka",
+      "meaning": "ton, toi",
+      "position": "fin",
+      "near": ["toi"],
+      "example": {
+        "verseId": "108-2",
+        "word": 1,
+        "parts": ["كَ"],
+        "meaning": "pour ton Seigneur"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hu",
+      "text": "ـهُ",
+      "transliteration": "-hu",
+      "meaning": "son, lui",
+      "position": "fin",
+      "near": [],
+      "example": {
+        "verseId": "110-3",
+        "word": 4,
+        "parts": ["هُۥ"],
+        "meaning": "certes, Il"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "na",
+      "text": "ـنَا",
+      "transliteration": "-nā",
+      "meaning": "notre, nous",
+      "position": "fin",
+      "near": ["nous"],
+      "example": {
+        "verseId": "1-6",
+        "word": 0,
+        "parts": ["نَا"],
+        "meaning": "guide-nous"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kum",
+      "text": "ـكُمْ",
+      "transliteration": "-kum",
+      "meaning": "votre, vous",
+      "position": "fin",
+      "near": ["vous"],
+      "example": {
+        "verseId": "109-6",
+        "word": 1,
+        "parts": ["كُمْ"],
+        "meaning": "votre religion"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "him",
+      "text": "ـهِمْ",
+      "transliteration": "-him, -hum",
+      "meaning": "leur, eux",
+      "position": "fin",
+      "near": ["ils"],
+      "example": {
+        "verseId": "1-7",
+        "word": 3,
+        "parts": ["هِمْ"],
+        "meaning": "(sur) eux"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "pluriel_masc",
+      "text": "ـونَ، ـينَ",
+      "transliteration": "-ūna, -īna",
+      "meaning": "un groupe (pluriel d’un nom)",
+      "position": "fin",
+      "near": ["pluriel"],
+      "example": {
+        "verseId": "109-1",
+        "word": 2,
+        "parts": ["ونَ"],
+        "meaning": "les mécréants"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "pluriel_fem",
+      "text": "ـات",
+      "transliteration": "-āt",
+      "meaning": "un pluriel féminin",
+      "position": "fin",
+      "near": ["pluriel"],
+      "example": {
+        "verseId": "103-3",
+        "word": 4,
+        "parts": ["ـٰتِ"],
+        "meaning": "les bonnes œuvres"
+      },
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    }
+  ]
+}

@@ -10,7 +10,13 @@ import { MASTERY_LABELS, vocabularyKey, wordMasteryStatus } from '../../core/wor
 import { getProgress } from '../../store.js';
 import { renderHub } from '../hub.js';
 
-const LEVEL_TITLES = { 1: 'Niveau 1 · 2 à 3 lettres', 2: 'Niveau 2 · 4 à 5 lettres' };
+// v11 : niveau 3 (5 lettres et plus) ; le niveau 2 ne contient plus que des mots de 4 lettres.
+const LEVEL_TITLES = {
+  1: 'Niveau 1 · 2 à 3 lettres',
+  2: 'Niveau 2 · 4 lettres',
+  3: 'Niveau 3 · 5 lettres et plus',
+};
+const LEVELS = Object.keys(LEVEL_TITLES).map(Number);
 
 /** @type {import('../../router.js').View} */
 export function readingHubView(container) {
@@ -63,7 +69,7 @@ export function readingHubView(container) {
       'section',
       { class: 'card', 'aria-labelledby': 'words-title' },
       h('h2', { id: 'words-title' }, 'Les mots'),
-      [1, 2].map((level) => [
+      LEVELS.map((level) => [
         h('h3', { class: 'muted level-title' }, LEVEL_TITLES[level]),
         h(
           'ul',

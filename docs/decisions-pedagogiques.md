@@ -173,6 +173,9 @@ au-dessus du trait, alors qu'ils sont bien positionnés sur le cercle.
 
 - Niveau 1 : 18 mots de 2 à 3 lettres.
 - Niveau 2 : 17 mots de 4 à 5 lettres.
+- **v11** : 57 mots ajoutés et un niveau 3 (voir la décision 81). Le niveau 2 ne contient plus
+  que des mots de 4 lettres (c'était déjà le cas des 17 mots) ; le niveau 3, ceux de 5 lettres
+  et plus.
 - Les mots sont choisis pour leur fréquence ou leur présence dans le Coran.
 - **Exclus volontairement**, car pas encore enseignés : la hamza (ء أ إ ؤ ئ), le tā' marbūṭa
   (ة), l'alif maqṣūra (ى), le lām-alif (لا), l'article « al- », l'alif waṣla, l'alif suscrit
@@ -353,12 +356,13 @@ Ils sont rédigés par le projet et doivent être validés, comme pour al-Fāti�
   - **À trancher** : d'autres mots de la liste figurent dans le Coran (samīʿun, baṣīrun,
     ʿalīmun, malikun, muḥammadun…) mais n'ont pas été marqués, car ce sont des mots courants.
     L'enseignant peut étendre la liste (le test `src/data/provenance.test.js` la fixe).
+  - **v11** : les 57 mots ajoutés portent tous une référence (décision 81).
 - **Vérification** : `npm run check:content` ne signale plus aucun élément « sans licence ».
   Il reste les licences « non validées » et les textes coraniques « à valider ».
 
 ## v4 : parcours d'apprentissage (`src/data/parcours.json`, `src/core/pathway.js`)
 
-### 39. Découpage en 6 étapes ☐
+### 39. Découpage en 6 étapes ☐ (7 depuis la v11, voir la décision 81)
 
 1. **Les lettres** (28 lettres)
 2. **Les harakāt** (11 signes), après les lettres
@@ -369,6 +373,9 @@ Ils sont rédigés par le projet et doivent être validés, comme pour al-Fāti�
 6. **Lire des versets** (al-Fātiḥa), « bientôt disponible » : l'écran existe, mais il ne note
    pas l'apprenant, donc aucun pourcentage ne peut être calculé. Il reste accessible depuis
    Lecture.
+
+Depuis la v11, une étape **Mots du Coran** (57 mots) est placée entre la grammaire et les
+versets. Elle ne demande que « Lire des mots » (décision 81).
 
 Les 9 règles de la v3 sont réparties entre les étapes 4 et 5. Les objectifs (« Vous saurez… »)
 et les durées estimées (60, 30, 45, 45, 30 et 30 min) sont des propositions à relire.
@@ -927,7 +934,7 @@ les déblocages et le contenu ne changent pas.
 
 ### 79. Carte du parcours ☐ (`src/core/pathwayMap.js`, `src/views/dashboard.js`)
 
-- L'accueil est une carte verticale des 6 étapes (décision 39), avec les états de la
+- L'accueil est une carte verticale des 6 étapes (7 depuis la v11, décision 39), avec les états de la
   décision 42 et le pourcentage global de la décision 46, inchangés.
 - **Étape verrouillée** : la carte dit ce qu'il faut faire pour l'ouvrir, avec le seuil de
   l'étape à acquérir et le pourcentage actuel (« atteignez 80 % de maîtrise dans « Les
@@ -953,6 +960,88 @@ les déblocages et le contenu ne changent pas.
 - **Réglages** : thème, taille du texte, raccourcis, et « Ma progression » (statistiques,
   sauvegarde, test de positionnement, réinitialisation).
 - Aucun écran n'est retiré et aucune adresse ne change : les anciens liens fonctionnent.
+
+## Version 11 : nouveaux mots
+
+### 81. 57 mots ajoutés et niveau 3 ☐ (`src/data/words.json`, `src/data/parcours.json`)
+
+- **Choix** : des mots d'al-Fātiḥa, d'al-Ikhlāṣ, d'al-Falaq, d'an-Nās, d'al-ʿAṣr et
+  d'al-Masad, puis des mots fréquents du Coran (particules, verbes, attributs). Les exclusions
+  de la décision 19 s'appliquent toujours : Allāh, raḥmān, aḥad, ilāh, an-nās, ʿālamīn, yawm,
+  ġayr, kawṯar, hāḏā… ne sont pas proposés.
+- **Niveaux** (nombre de lettres, lettres de prolongation et alif muet compris) :
+  - niveau 1, 2 à 3 lettres (34 mots ajoutés, 52 au total) : maʿa, lahu, qad, hum, mā, fī,
+    ṯumma, šarrun, ḥaqqun ; waqaba, kasaba, ḥasada, falaqun, lahabun, ʿuqadun, ṣamadun ; bismi,
+    naḥnu, yalid, yakun, ḥamdun, ʿabdun, ʿaṣrun, ḫusrun, ṣabrun, ḥablun, nafsun, qalbun,
+    ḏikrun ; qāla, kāna, ḫāfa, mālun, nārun ;
+  - niveau 2, 4 lettres (14 ajoutés, 31 au total) : mālikun, ġāsiqun, ḥāsidun, maqāmun,
+    ḥakīmun, qadīrun, sabīlun, ġafūrun, ʿaḏābun, yaqūlu, ṣudūrun, yūlad, kufuwan, ḫannāsun ;
+  - niveau 3, 5 lettres et plus (9) : qālū, kafarū, ʿamilū, maġḍūbun, waswāsun, yuwaswisu,
+    ṣāliḥātun, nastaʿīnu, mustaqīmun.
+- **Ordre** : les mots ajoutés suivent les anciens mots de leur niveau, du plus simple au plus
+  difficile (deux lettres, voyelles brèves, sukūn, prolongation, shadda). La lecture guidée
+  prend les mots nouveaux dans cet ordre : après les 18 mots du niveau 1 viennent les mots
+  ajoutés du niveau 1, puis le niveau 2, puis le niveau 3. Aucune règle de déblocage nouvelle.
+- **Points à relire** :
+  - formes après lam, données seules : yalid, yūlad, yakun (traduites « engendrer (après lam) »,
+    « être engendré (après lam) », « être (après lam) ») ;
+  - mots isolés tirés d'une expression : bismi (bi + ismi, l'alif ne s'écrit pas), ʿuqadun
+    (pluriel), ṣāliḥātun (« de bonnes œuvres ») ;
+  - kufuwan est donné à l'accusatif, comme en 112:4 ;
+  - toutes les traductions (formulations courtes, provisoires).
+- **Références coraniques** (`quran`, `verbatim: false`) : chaque mot ajouté porte la
+  référence qui a motivé son choix. `words.test.js` compare le squelette du mot (lettres sans
+  signes) aux mots du verset quand ce verset est présent dans le projet (al-Fātiḥa 1 à 6,
+  exemples de grammaire, versets importés). C'est le cas de 13 mots ajoutés : bismi 1:1,
+  ḥamdun 1:2, mālikun 1:4, nastaʿīnu 1:5, mustaqīmun 1:6, yakun, lahu et kufuwan 112:4, naḥnu
+  et ḏikrun 15:9, maʿa 2:43, ḫāfa et maqāmun 55:46. Les 44 autres références ont été données
+  sans vérification possible dans le projet : **à valider** contre le texte de Tanzil.
+- **Même identifiant que dans le lexique de grammaire** : nar (2:24), nafs (2:48), qalb
+  (26:89), dhikr (15:9), avec la référence de `nouns.json`. maʿa a l'identifiant `maaa`, car
+  `maa` est déjà pris par māʾun dans `nouns.json`.
+- **Parcours** : l'étape « Lire des mots » garde la liste explicite des 35 mots d'origine
+  (elle portait sur « tous les mots ») : son pourcentage et son seuil ne changent pas. Les
+  57 mots forment l'étape **Mots du Coran** (`mots_coran`, seuil 80 %, 60 min estimées), qui
+  ne demande que « Lire des mots » et n'est le prérequis d'aucune étape. Le test de
+  positionnement compte 2 questions de plus. **Conséquence** : le pourcentage global
+  (décision 46) baisse, car une étape disponible de plus compte pour 0 % tant qu'elle n'est pas
+  commencée.
+- **Exercices** : la dictée des voyelles connaît désormais shadda + ḍammatān (šarrun,
+  ḥaqqun). Pour mā et fī, la lecture guidée propose aussi la lecture où la prolongation est
+  oubliée (ma, fi). Les propositions des 35 anciens mots ne changent pas.
+- **Aucune migration** : le format de `words.json` (version 1) ne change pas et les
+  progressions n'enregistrent que des identifiants. Les 35 mots gardent les leurs.
+- **Audio** : aucun fichier. Chaque mot a son chemin (`audio/mots/<id>.mp3`) et `audioMeta`
+  « à renseigner » (docs/audio.md).
+- **Statut** : source, licence et validation « à valider », comme les autres mots.
+
+## Version 12 : comprendre le sens
+
+### 82. Module « Comprendre » ☐ (`src/core/comprehension.js`, `src/data/comprehension/`, `#/comprendre`)
+
+- **But** : comprendre le Coran, et non seulement le lire. Le module est séparé du parcours de
+  lecture : il est ouvert dès le début (la translittération est toujours donnée), et ne change
+  ni les étapes, ni leur pourcentage, ni le bouton « Continuer » de l'accueil.
+- **Mots fréquents** (`lexicon.json`, 145 mots) : presque tous les mots les plus fréquents du
+  Coran, présentés dans l'ordre de leur fréquence. Les verbes sont donnés au passé, « il a… » ;
+  les noms sans tanwīn, comme dans un dictionnaire (différent de `words.json`, qui travaille la
+  lecture des terminaisons).
+- **Pourcentage de mots compris** : occurrences des mots compris ÷ 77 429 mots du Coran.
+  Chaque mot du Coran est rattaché à une seule entrée, d'après son mot principal, toutes formes
+  confondues. Reconnaître une forme conjuguée reste plus difficile que la forme apprise : ce
+  pourcentage est un **ordre de grandeur**, pas une mesure de la compréhension des versets.
+- **Compris** : niveau 2, soit deux bonnes réponses sans erreur ; une erreur fait redescendre.
+  C'est moins exigeant que la maîtrise d'un mot (décision 76). **À valider.**
+- **Questions** : quatre propositions ; les sens trop proches (champ `near`) ne sont jamais
+  opposés. Un mot déjà répondu juste est aussi demandé du français vers l'arabe.
+- **Sourates** : pour chaque verset, le sens d'un mot (non noté) puis celui du verset (noté).
+- **Série de jours** : une série menée au bout compte comme une leçon (précise la décision 78).
+- **Sources** : texte Tanzil « Uthmani » 1.1, repris du paquet npm quran-validator 1.3.0 ; les
+  12 versets déjà importés depuis tanzil.net y ont la même empreinte SHA-256. Fréquences et
+  racines : Quranic Arabic Corpus (version mustafa0x/quran-morphology).
+- **À relire par un enseignant** : tous les sens (mots, morceaux, versets), les translittérations
+  et les remarques, rédigés pour le projet. Ils ne remplacent ni une traduction de référence ni
+  un tafsīr.
 
 ## Textes coraniques
 

@@ -58,48 +58,105 @@ Dans `public/audio/harakat/`. Contenu suggéré : la syllabe d’exemple (« ba 
 | 10  | بُو     | wāw de prolongation (ū)  | `public/audio/harakat/10-long-u.mp3`   |
 | 11  | بِي     | yā' de prolongation (ī)  | `public/audio/harakat/11-long-i.mp3`   |
 
-## Mots vocalisés (v2)
+## Mots vocalisés (v2, complétés en v11)
 
 Dans `public/audio/mots/`. Contenu suggéré : le mot lu une fois, à vitesse normale, avec sa
 terminaison complète (« kitābun »).
 
-| Niveau | Mot       | Translittération | Fichier attendu                  |
-| ------ | --------- | ---------------- | -------------------------------- |
-| 1      | مِنْ      | min              | `public/audio/mots/min.mp3`      |
-| 1      | عَنْ      | ʿan              | `public/audio/mots/an.mp3`       |
-| 1      | قُلْ      | qul              | `public/audio/mots/qul.mp3`      |
-| 1      | لَمْ      | lam              | `public/audio/mots/lam.mp3`      |
-| 1      | هُوَ      | huwa             | `public/audio/mots/huwa.mp3`     |
-| 1      | هِيَ      | hiya             | `public/audio/mots/hiya.mp3`     |
-| 1      | رَبِّ     | rabbi            | `public/audio/mots/rabbi.mp3`    |
-| 1      | كَتَبَ    | kataba           | `public/audio/mots/kataba.mp3`   |
-| 1      | خَلَقَ    | ḫalaqa           | `public/audio/mots/khalaqa.mp3`  |
-| 1      | ذَهَبَ    | ḏahaba           | `public/audio/mots/dhahaba.mp3`  |
-| 1      | قَلَمٌ    | qalamun          | `public/audio/mots/qalam.mp3`    |
-| 1      | يَدٌ      | yadun            | `public/audio/mots/yad.mp3`      |
-| 1      | بَابٌ     | bābun            | `public/audio/mots/bab.mp3`      |
-| 1      | نُورٌ     | nūrun            | `public/audio/mots/nur.mp3`      |
-| 1      | دِينٌ     | dīnun            | `public/audio/mots/din.mp3`      |
-| 1      | عِلْمٌ    | ʿilmun           | `public/audio/mots/ilm.mp3`      |
-| 1      | شَمْسٌ    | šamsun           | `public/audio/mots/shams.mp3`    |
-| 1      | مَلِكٌ    | malikun          | `public/audio/mots/malik.mp3`    |
-| 2      | كِتَابٌ   | kitābun          | `public/audio/mots/kitab.mp3`    |
-| 2      | مَسْجِدٌ  | masǧidun         | `public/audio/mots/masjid.mp3`   |
-| 2      | رَسُولٌ   | rasūlun          | `public/audio/mots/rasul.mp3`    |
-| 2      | رَحِيمٌ   | raḥīmun          | `public/audio/mots/rahim.mp3`    |
-| 2      | كَرِيمٌ   | karīmun          | `public/audio/mots/karim.mp3`    |
-| 2      | مُسْلِمٌ  | muslimun         | `public/audio/mots/muslim.mp3`   |
-| 2      | مُحَمَّدٌ | muḥammadun       | `public/audio/mots/muhammad.mp3` |
-| 2      | شُكْرًا   | šukran           | `public/audio/mots/shukran.mp3`  |
-| 2      | سَمِيعٌ   | samīʿun          | `public/audio/mots/sami.mp3`     |
-| 2      | بَصِيرٌ   | baṣīrun          | `public/audio/mots/basir.mp3`    |
-| 2      | كَبِيرٌ   | kabīrun          | `public/audio/mots/kabir.mp3`    |
-| 2      | صَغِيرٌ   | ṣaġīrun          | `public/audio/mots/saghir.mp3`   |
-| 2      | جَمِيلٌ   | ǧamīlun          | `public/audio/mots/jamil.mp3`    |
-| 2      | عَلِيمٌ   | ʿalīmun          | `public/audio/mots/alim.mp3`     |
-| 2      | صِرَاطٌ   | ṣirāṭun          | `public/audio/mots/sirat.mp3`    |
-| 2      | يَعْلَمُ  | yaʿlamu          | `public/audio/mots/yalamu.mp3`   |
-| 2      | نَعْبُدُ  | naʿbudu          | `public/audio/mots/nabudu.mp3`   |
+| Niveau | Mot         | Translittération | Fichier attendu                   |
+| ------ | ----------- | ---------------- | --------------------------------- |
+| 1      | مِنْ        | min              | `public/audio/mots/min.mp3`       |
+| 1      | عَنْ        | ʿan              | `public/audio/mots/an.mp3`        |
+| 1      | قُلْ        | qul              | `public/audio/mots/qul.mp3`       |
+| 1      | لَمْ        | lam              | `public/audio/mots/lam.mp3`       |
+| 1      | هُوَ        | huwa             | `public/audio/mots/huwa.mp3`      |
+| 1      | هِيَ        | hiya             | `public/audio/mots/hiya.mp3`      |
+| 1      | رَبِّ       | rabbi            | `public/audio/mots/rabbi.mp3`     |
+| 1      | كَتَبَ      | kataba           | `public/audio/mots/kataba.mp3`    |
+| 1      | خَلَقَ      | ḫalaqa           | `public/audio/mots/khalaqa.mp3`   |
+| 1      | ذَهَبَ      | ḏahaba           | `public/audio/mots/dhahaba.mp3`   |
+| 1      | قَلَمٌ      | qalamun          | `public/audio/mots/qalam.mp3`     |
+| 1      | يَدٌ        | yadun            | `public/audio/mots/yad.mp3`       |
+| 1      | بَابٌ       | bābun            | `public/audio/mots/bab.mp3`       |
+| 1      | نُورٌ       | nūrun            | `public/audio/mots/nur.mp3`       |
+| 1      | دِينٌ       | dīnun            | `public/audio/mots/din.mp3`       |
+| 1      | عِلْمٌ      | ʿilmun           | `public/audio/mots/ilm.mp3`       |
+| 1      | شَمْسٌ      | šamsun           | `public/audio/mots/shams.mp3`     |
+| 1      | مَلِكٌ      | malikun          | `public/audio/mots/malik.mp3`     |
+| 1      | مَعَ        | maʿa             | `public/audio/mots/maaa.mp3`      |
+| 1      | لَهُ        | lahu             | `public/audio/mots/lahu.mp3`      |
+| 1      | قَدْ        | qad              | `public/audio/mots/qad.mp3`       |
+| 1      | هُمْ        | hum              | `public/audio/mots/hum.mp3`       |
+| 1      | مَا         | mā               | `public/audio/mots/ma.mp3`        |
+| 1      | فِي         | fī               | `public/audio/mots/fi.mp3`        |
+| 1      | ثُمَّ       | ṯumma            | `public/audio/mots/thumma.mp3`    |
+| 1      | شَرٌّ       | šarrun           | `public/audio/mots/sharr.mp3`     |
+| 1      | حَقٌّ       | ḥaqqun           | `public/audio/mots/haqq.mp3`      |
+| 1      | وَقَبَ      | waqaba           | `public/audio/mots/waqaba.mp3`    |
+| 1      | كَسَبَ      | kasaba           | `public/audio/mots/kasaba.mp3`    |
+| 1      | حَسَدَ      | ḥasada           | `public/audio/mots/hasada.mp3`    |
+| 1      | فَلَقٌ      | falaqun          | `public/audio/mots/falaq.mp3`     |
+| 1      | لَهَبٌ      | lahabun          | `public/audio/mots/lahab.mp3`     |
+| 1      | عُقَدٌ      | ʿuqadun          | `public/audio/mots/uqad.mp3`      |
+| 1      | صَمَدٌ      | ṣamadun          | `public/audio/mots/samad.mp3`     |
+| 1      | بِسْمِ      | bismi            | `public/audio/mots/bismi.mp3`     |
+| 1      | نَحْنُ      | naḥnu            | `public/audio/mots/nahnu.mp3`     |
+| 1      | يَلِدْ      | yalid            | `public/audio/mots/yalid.mp3`     |
+| 1      | يَكُنْ      | yakun            | `public/audio/mots/yakun.mp3`     |
+| 1      | حَمْدٌ      | ḥamdun           | `public/audio/mots/hamd.mp3`      |
+| 1      | عَبْدٌ      | ʿabdun           | `public/audio/mots/abd.mp3`       |
+| 1      | عَصْرٌ      | ʿaṣrun           | `public/audio/mots/asr.mp3`       |
+| 1      | خُسْرٌ      | ḫusrun           | `public/audio/mots/khusr.mp3`     |
+| 1      | صَبْرٌ      | ṣabrun           | `public/audio/mots/sabr.mp3`      |
+| 1      | حَبْلٌ      | ḥablun           | `public/audio/mots/habl.mp3`      |
+| 1      | نَفْسٌ      | nafsun           | `public/audio/mots/nafs.mp3`      |
+| 1      | قَلْبٌ      | qalbun           | `public/audio/mots/qalb.mp3`      |
+| 1      | ذِكْرٌ      | ḏikrun           | `public/audio/mots/dhikr.mp3`     |
+| 1      | قَالَ       | qāla             | `public/audio/mots/qala.mp3`      |
+| 1      | كَانَ       | kāna             | `public/audio/mots/kana.mp3`      |
+| 1      | خَافَ       | ḫāfa             | `public/audio/mots/khafa.mp3`     |
+| 1      | مَالٌ       | mālun            | `public/audio/mots/mal.mp3`       |
+| 1      | نَارٌ       | nārun            | `public/audio/mots/nar.mp3`       |
+| 2      | كِتَابٌ     | kitābun          | `public/audio/mots/kitab.mp3`     |
+| 2      | مَسْجِدٌ    | masǧidun         | `public/audio/mots/masjid.mp3`    |
+| 2      | رَسُولٌ     | rasūlun          | `public/audio/mots/rasul.mp3`     |
+| 2      | رَحِيمٌ     | raḥīmun          | `public/audio/mots/rahim.mp3`     |
+| 2      | كَرِيمٌ     | karīmun          | `public/audio/mots/karim.mp3`     |
+| 2      | مُسْلِمٌ    | muslimun         | `public/audio/mots/muslim.mp3`    |
+| 2      | مُحَمَّدٌ   | muḥammadun       | `public/audio/mots/muhammad.mp3`  |
+| 2      | شُكْرًا     | šukran           | `public/audio/mots/shukran.mp3`   |
+| 2      | سَمِيعٌ     | samīʿun          | `public/audio/mots/sami.mp3`      |
+| 2      | بَصِيرٌ     | baṣīrun          | `public/audio/mots/basir.mp3`     |
+| 2      | كَبِيرٌ     | kabīrun          | `public/audio/mots/kabir.mp3`     |
+| 2      | صَغِيرٌ     | ṣaġīrun          | `public/audio/mots/saghir.mp3`    |
+| 2      | جَمِيلٌ     | ǧamīlun          | `public/audio/mots/jamil.mp3`     |
+| 2      | عَلِيمٌ     | ʿalīmun          | `public/audio/mots/alim.mp3`      |
+| 2      | صِرَاطٌ     | ṣirāṭun          | `public/audio/mots/sirat.mp3`     |
+| 2      | يَعْلَمُ    | yaʿlamu          | `public/audio/mots/yalamu.mp3`    |
+| 2      | نَعْبُدُ    | naʿbudu          | `public/audio/mots/nabudu.mp3`    |
+| 2      | مَالِكٌ     | mālikun          | `public/audio/mots/maalik.mp3`    |
+| 2      | غَاسِقٌ     | ġāsiqun          | `public/audio/mots/ghasiq.mp3`    |
+| 2      | حَاسِدٌ     | ḥāsidun          | `public/audio/mots/hasid.mp3`     |
+| 2      | مَقَامٌ     | maqāmun          | `public/audio/mots/maqam.mp3`     |
+| 2      | حَكِيمٌ     | ḥakīmun          | `public/audio/mots/hakim.mp3`     |
+| 2      | قَدِيرٌ     | qadīrun          | `public/audio/mots/qadir.mp3`     |
+| 2      | سَبِيلٌ     | sabīlun          | `public/audio/mots/sabil.mp3`     |
+| 2      | غَفُورٌ     | ġafūrun          | `public/audio/mots/ghafur.mp3`    |
+| 2      | عَذَابٌ     | ʿaḏābun          | `public/audio/mots/adhab.mp3`     |
+| 2      | يَقُولُ     | yaqūlu           | `public/audio/mots/yaqulu.mp3`    |
+| 2      | صُدُورٌ     | ṣudūrun          | `public/audio/mots/sudur.mp3`     |
+| 2      | يُولَدْ     | yūlad            | `public/audio/mots/yulad.mp3`     |
+| 2      | كُفُوًا     | kufuwan          | `public/audio/mots/kufuwan.mp3`   |
+| 2      | خَنَّاسٌ    | ḫannāsun         | `public/audio/mots/khannas.mp3`   |
+| 3      | قَالُوا     | qālū             | `public/audio/mots/qalu.mp3`      |
+| 3      | كَفَرُوا    | kafarū           | `public/audio/mots/kafaru.mp3`    |
+| 3      | عَمِلُوا    | ʿamilū           | `public/audio/mots/amilu.mp3`     |
+| 3      | مَغْضُوبٌ   | maġḍūbun         | `public/audio/mots/maghdub.mp3`   |
+| 3      | وَسْوَاسٌ   | waswāsun         | `public/audio/mots/waswas.mp3`    |
+| 3      | يُوَسْوِسُ  | yuwaswisu        | `public/audio/mots/yuwaswisu.mp3` |
+| 3      | صَالِحَاتٌ  | ṣāliḥātun        | `public/audio/mots/salihat.mp3`   |
+| 3      | نَسْتَعِينُ | nastaʿīnu        | `public/audio/mots/nastain.mp3`   |
+| 3      | مُسْتَقِيمٌ | mustaqīmun       | `public/audio/mots/mustaqim.mp3`  |
 
 ## Al-Fātiḥa (v2)
 

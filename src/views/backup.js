@@ -32,6 +32,7 @@ const SUMMARY_LABELS = [
   // v8
   ['verses', 'versets au carnet de révision'],
   ['irab', 'exercices d’iʿrāb commencés'],
+  ['meaning', 'sens de mots et de versets commencés'],
   ['activityDays', 'jours au journal d’activité'],
 ];
 

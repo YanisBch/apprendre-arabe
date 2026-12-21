@@ -19,8 +19,9 @@ describe('collections', () => {
     // v6 : collections « sunMoon » et « soundPairs ». v7 : collection « irab ».
     // v8 : collection « verses » et journal d'activité. v9 : historique des mots.
     // v10 : leçons terminées par jour, dans le journal (aucun nouveau champ).
+    // v11 : collection « meaning » (sens des mots et des versets).
     expect(createEmptyProgress()).toEqual({
-      version: 10,
+      version: 11,
       letters: {},
       harakat: {},
       words: {},
@@ -29,6 +30,7 @@ describe('collections', () => {
       soundPairs: {},
       irab: {},
       verses: {},
+      meaning: {},
       pathway: { acquired: {}, placement: null },
       mistakes: {},
       notes: {},

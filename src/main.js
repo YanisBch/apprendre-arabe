@@ -29,6 +29,9 @@ import {
   vowelReadingView,
   vowelsLessonView,
 } from './views/basics/vowels.js';
+import { comprehensionHubView } from './views/comprehension/hub.js';
+import { affixSessionView, surahQuizView, wordSessionView } from './views/comprehension/session.js';
+import { surahView } from './views/comprehension/surah.js';
 import { dashboardView } from './views/dashboard.js';
 import { discoveryStartView, discoveryView } from './views/discovery.js';
 import { grammarHubView } from './views/grammar/hub.js';
@@ -57,7 +60,7 @@ import { reviewView } from './views/review.js';
 
 /**
  * Routes de l'application. `nav` indique l'onglet de la barre du bas à mettre en évidence
- * (v10 : `home` Parcours, `practice` Pratiquer, `settings` Réglages).
+ * (v10 : `home` Parcours, `understand` Comprendre (v12), `practice` Pratiquer, `settings` Réglages).
  * Les routes de la v1 (alphabet) sont inchangées.
  * v10 : `immersive` masque la barre du bas (leçon courte : un seul fil, sans écran de choix).
  * @type {import('./router.js').Route[]}
@@ -74,6 +77,32 @@ const routes = [
   // Leçon courte (v10) : « Continuer », ou une étape ouverte de la carte
   { pattern: '/lecon', view: lessonView, title: 'Leçon', nav: 'home', immersive: true },
   { pattern: '/lecon/:stepId', view: lessonView, title: 'Leçon', nav: 'home', immersive: true },
+  // Comprendre (v12) : le sens des mots et des versets
+  { pattern: '/comprendre', view: comprehensionHubView, title: 'Comprendre', nav: 'understand' },
+  {
+    pattern: '/comprendre/mots',
+    view: wordSessionView,
+    title: 'Mots fréquents',
+    nav: 'understand',
+  },
+  {
+    pattern: '/comprendre/morceaux',
+    view: affixSessionView,
+    title: 'Morceaux collés',
+    nav: 'understand',
+  },
+  {
+    pattern: '/comprendre/sourate/:number',
+    view: surahView,
+    title: 'Sourate mot à mot',
+    nav: 'understand',
+  },
+  {
+    pattern: '/comprendre/sourate/:number/exercice',
+    view: surahQuizView,
+    title: 'Comprendre la sourate',
+    nav: 'understand',
+  },
   // Pratiquer (v10) : les modes secondaires et l'accès à tous les exercices
   { pattern: '/pratiquer', view: practiceHubView, title: 'Pratiquer', nav: 'practice' },
   // Revoir les erreurs (v5)
@@ -212,10 +241,11 @@ const routes = [
   { pattern: '/grammaire/modes', view: verbMoodsView, title: 'Modes du verbe', nav: 'practice' },
 ];
 
-// v10 : trois entrées. Les modules (Alphabet, Harakāt, Lecture, Grammaire) et les modes
+// v10 : trois entrées ; v12 : « Comprendre » s'y ajoute. Les modules (Alphabet, Harakāt, Lecture, Grammaire) et les modes
 // secondaires sont dans « Pratiquer » ; tous les anciens chemins fonctionnent toujours.
 const NAV_ITEMS = [
   { id: 'home', href: '#/', icon: '⌂', label: 'Parcours' },
+  { id: 'understand', href: '#/comprendre', icon: 'فهم', label: 'Comprendre', arabicIcon: true },
   { id: 'practice', href: '#/pratiquer', icon: 'ب', label: 'Pratiquer', arabicIcon: true },
   { id: 'settings', href: '#/reglages', icon: '⚙', label: 'Réglages' },
 ];

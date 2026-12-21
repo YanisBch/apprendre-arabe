@@ -132,6 +132,8 @@ export function readingVariants(word) {
     soundVariants(segment).forEach((sound) => variants.add(withSound({ [i]: sound })));
   });
   // Mots très courts : on combine deux changements pour avoir assez de propositions.
+  // (v11 : la bonne lecture, qui peut réapparaître après une prolongation, n'est pas comptée.)
+  variants.delete(word.transliteration);
   if (variants.size < 3) {
     segments.forEach((a, i) => {
       segments.forEach((b, j) => {
@@ -140,6 +142,12 @@ export function readingVariants(word) {
           soundVariants(b).forEach((sb) => variants.add(withSound({ [i]: sa, [j]: sb })));
         });
       });
+    });
+    // v11 : mots de deux lettres terminés par une prolongation (mā, fī) : on ajoute la
+    // lecture où la prolongation est oubliée (ma, fi).
+    segments.forEach((segment, i) => {
+      if (segment.role !== 'madd') return;
+      variants.add(joinSounds(segments.map((s, j) => (j === i ? { ...s, role: 'silent' } : s))));
     });
   }
   variants.delete(word.transliteration);

@@ -128,6 +128,7 @@ describe('chargement des anciennes sauvegardes', () => {
       mots: STEP_STATUS.LOCKED,
       regles: STEP_STATUS.LOCKED,
       grammaire: STEP_STATUS.LOCKED,
+      mots_coran: STEP_STATUS.LOCKED,
       versets: STEP_STATUS.SOON,
     });
     expect(progress.pathway.acquired).toEqual({ lettres: NOW });

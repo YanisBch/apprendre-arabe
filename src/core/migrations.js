@@ -29,6 +29,17 @@ export const COLLECTIONS_BY_VERSION = {
   8: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab', 'verses'],
   9: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab', 'verses'],
   10: ['letters', 'harakat', 'words', 'grammar', 'sunMoon', 'soundPairs', 'irab', 'verses'],
+  11: [
+    'letters',
+    'harakat',
+    'words',
+    'grammar',
+    'sunMoon',
+    'soundPairs',
+    'irab',
+    'verses',
+    'meaning',
+  ],
 };
 
 /**
@@ -180,6 +191,10 @@ export const MIGRATIONS = {
     activity: withLessonCounts(data.activity),
     wordHistory: data.wordHistory,
   }),
+  // v10 → v11 : ajout de la collection « meaning » (sens des mots et des versets, module
+  // « Comprendre »). Tout le reste est conservé sans aucune modification. Elle part vide :
+  // savoir lire un mot ne dit pas qu'on en connaît le sens.
+  10: (data) => ({ ...data, version: 11, meaning: {} }),
 };
 
 /**

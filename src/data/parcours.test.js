@@ -15,13 +15,14 @@ describe('parcours.json', () => {
     expect(validateParcours(raw, CONTENT_IDS)).toEqual([]);
   });
 
-  it('contient les 6 étapes prévues, dans l’ordre', () => {
+  it('contient les 7 étapes prévues, dans l’ordre', () => {
     expect(raw.map((s) => s.id)).toEqual([
       'lettres',
       'voyelles',
       'mots',
       'regles',
       'grammaire',
+      'mots_coran',
       'versets',
     ]);
   });
@@ -37,7 +38,27 @@ describe('parcours.json', () => {
 
   it('chaque étape disponible couvre bien son contenu', () => {
     const count = Object.fromEntries(steps.map((s) => [s.id, s.itemIds.length]));
-    expect(count).toMatchObject({ lettres: 28, voyelles: 11, mots: 35, regles: 6, grammaire: 3 });
+    expect(count).toMatchObject({
+      lettres: 28,
+      voyelles: 11,
+      mots: 35,
+      regles: 6,
+      grammaire: 3,
+      mots_coran: 57,
+    });
+  });
+
+  // v11 (décision 81) : les 35 mots d'origine gardent leur étape ; les mots ajoutés forment
+  // « Mots du Coran », qui n'est le prérequis d'aucune autre étape.
+  it('« Lire des mots » et « Mots du Coran » se partagent tous les mots, sans doublon', () => {
+    const ids = [...steps[2].itemIds, ...steps[5].itemIds];
+    expect([...ids].sort()).toEqual([...CONTENT_IDS.words].sort());
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('« Mots du Coran » suit « Lire des mots » sans bloquer les autres étapes', () => {
+    expect(raw.find((s) => s.id === 'mots_coran').prerequis).toEqual(['mots']);
+    for (const step of raw) expect(step.prerequis).not.toContain('mots_coran');
   });
 
   it('les règles de lecture et la grammaire se partagent les 9 règles, sans doublon', () => {
@@ -107,7 +128,7 @@ describe('validateParcours', () => {
 
   it('refuse une étape disponible sur un contenu non suivi', () => {
     const s = base();
-    s[5].disponible = true;
+    s.find((step) => step.id === 'versets').disponible = true;
     expect(errorsOf(s).join()).toMatch(/contenu suivi/);
   });
 });

@@ -33,6 +33,9 @@ const vowelLessons = read('vowelLessons.json');
 const irabAccord = read('grammar/irabAccord.json');
 const verbMoods = read('grammar/verbMoods.json');
 const versesFile = read('verses.json');
+const lexicon = read('comprehension/lexicon.json');
+const affixes = read('comprehension/affixes.json');
+const surahs = read('comprehension/surahs.json');
 
 const datasets = [
   { file: 'src/data/alphabet.json', entries: entries(alphabet.letters) },
@@ -88,6 +91,14 @@ const datasets = [
     file: 'src/data/verses.json',
     quranic: true,
     entries: versesFile.verses.map((v) => ({ id: v.ref, entry: v })),
+  },
+  // v12 : module « Comprendre »
+  { file: 'src/data/comprehension/lexicon.json', entries: entries(lexicon.entries) },
+  { file: 'src/data/comprehension/affixes.json', entries: entries(affixes.items) },
+  {
+    file: 'src/data/comprehension/surahs.json',
+    quranic: true,
+    entries: entries(surahs.surahs.flatMap((s) => s.verses)),
   },
 ];
 

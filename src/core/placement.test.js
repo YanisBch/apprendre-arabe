@@ -18,14 +18,14 @@ import { seededRandom } from '../test-utils/seededRandom.js';
 
 const CONTENT = { letters, harakat, words, rules, nouns, pronouns };
 const NOW = 1_700_000_000_000;
-const AVAILABLE = ['lettres', 'voyelles', 'mots', 'regles', 'grammaire'];
+const AVAILABLE = ['lettres', 'voyelles', 'mots', 'regles', 'grammaire', 'mots_coran'];
 const allPass = (ids) =>
   Object.fromEntries(ids.map((id) => [id, Array(PLACEMENT_QUESTIONS_PER_STEP).fill(true)]));
 
 describe('étapes couvertes', () => {
-  it('le test porte sur les 5 étapes disponibles, soit 10 questions', () => {
+  it('le test porte sur les 6 étapes disponibles, soit 12 questions', () => {
     expect(placementSteps(steps).map((s) => s.id)).toEqual(AVAILABLE);
-    expect(placementSteps(steps).length * PLACEMENT_QUESTIONS_PER_STEP).toBe(10);
+    expect(placementSteps(steps).length * PLACEMENT_QUESTIONS_PER_STEP).toBe(12);
   });
 });
 
@@ -125,6 +125,8 @@ describe('effet sur le parcours', () => {
       mots: STEP_STATUS.ACQUIRED,
       regles: STEP_STATUS.TODO,
       grammaire: STEP_STATUS.LOCKED,
+      // « Mots du Coran » ne dépend que de « Lire des mots » : elle s'ouvre aussi.
+      mots_coran: STEP_STATUS.TODO,
       versets: STEP_STATUS.SOON,
     });
   });

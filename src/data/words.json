@@ -787,6 +787,1625 @@
       }
     },
     {
+      "id": "maaa",
+      "level": 1,
+      "text": "مَعَ",
+      "transliteration": "maʿa",
+      "translation": "avec",
+      "segments": [
+        {
+          "letterId": "mim",
+          "marks": ["fatha"],
+          "text": "مَ",
+          "sound": "ma"
+        },
+        {
+          "letterId": "ayn",
+          "marks": ["fatha"],
+          "text": "عَ",
+          "sound": "ʿa"
+        }
+      ],
+      "audio": "audio/mots/maaa.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:43"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "lahu",
+      "level": 1,
+      "text": "لَهُ",
+      "transliteration": "lahu",
+      "translation": "à lui, il a",
+      "segments": [
+        {
+          "letterId": "lam",
+          "marks": ["fatha"],
+          "text": "لَ",
+          "sound": "la"
+        },
+        {
+          "letterId": "ha",
+          "marks": ["damma"],
+          "text": "هُ",
+          "sound": "hu"
+        }
+      ],
+      "audio": "audio/mots/lahu.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["112:4"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qad",
+      "level": 1,
+      "text": "قَدْ",
+      "transliteration": "qad",
+      "translation": "déjà, certes",
+      "segments": [
+        {
+          "letterId": "qaf",
+          "marks": ["fatha"],
+          "text": "قَ",
+          "sound": "qa"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["sukun"],
+          "text": "دْ",
+          "sound": "d"
+        }
+      ],
+      "audio": "audio/mots/qad.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["87:14"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hum",
+      "level": 1,
+      "text": "هُمْ",
+      "transliteration": "hum",
+      "translation": "eux, ils",
+      "segments": [
+        {
+          "letterId": "ha",
+          "marks": ["damma"],
+          "text": "هُ",
+          "sound": "hu"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["sukun"],
+          "text": "مْ",
+          "sound": "m"
+        }
+      ],
+      "audio": "audio/mots/hum.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["107:5"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ma",
+      "level": 1,
+      "text": "مَا",
+      "transliteration": "mā",
+      "translation": "ce que",
+      "segments": [
+        {
+          "letterId": "mim",
+          "marks": ["fatha"],
+          "text": "مَ",
+          "sound": "ma"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        }
+      ],
+      "audio": "audio/mots/ma.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["113:2"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "fi",
+      "level": 1,
+      "text": "فِي",
+      "transliteration": "fī",
+      "translation": "dans",
+      "segments": [
+        {
+          "letterId": "fa",
+          "marks": ["kasra"],
+          "text": "فِ",
+          "sound": "fi"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        }
+      ],
+      "audio": "audio/mots/fi.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["114:5"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "thumma",
+      "level": 1,
+      "text": "ثُمَّ",
+      "transliteration": "ṯumma",
+      "translation": "puis",
+      "segments": [
+        {
+          "letterId": "tha",
+          "marks": ["damma"],
+          "text": "ثُ",
+          "sound": "ṯu"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["shadda", "fatha"],
+          "text": "مَّ",
+          "sound": "mma"
+        }
+      ],
+      "audio": "audio/mots/thumma.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["102:4"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sharr",
+      "level": 1,
+      "text": "شَرٌّ",
+      "transliteration": "šarrun",
+      "translation": "un mal",
+      "segments": [
+        {
+          "letterId": "shin",
+          "marks": ["fatha"],
+          "text": "شَ",
+          "sound": "ša"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["shadda", "dammatan"],
+          "text": "رٌّ",
+          "sound": "rrun"
+        }
+      ],
+      "audio": "audio/mots/sharr.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["113:2"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "haqq",
+      "level": 1,
+      "text": "حَقٌّ",
+      "transliteration": "ḥaqqun",
+      "translation": "la vérité, un droit",
+      "segments": [
+        {
+          "letterId": "hha",
+          "marks": ["fatha"],
+          "text": "حَ",
+          "sound": "ḥa"
+        },
+        {
+          "letterId": "qaf",
+          "marks": ["shadda", "dammatan"],
+          "text": "قٌّ",
+          "sound": "qqun"
+        }
+      ],
+      "audio": "audio/mots/haqq.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["103:3"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "waqaba",
+      "level": 1,
+      "text": "وَقَبَ",
+      "transliteration": "waqaba",
+      "translation": "il s’est répandu (l’obscurité)",
+      "segments": [
+        {
+          "letterId": "waw",
+          "marks": ["fatha"],
+          "text": "وَ",
+          "sound": "wa"
+        },
+        {
+          "letterId": "qaf",
+          "marks": ["fatha"],
+          "text": "قَ",
+          "sound": "qa"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["fatha"],
+          "text": "بَ",
+          "sound": "ba"
+        }
+      ],
+      "audio": "audio/mots/waqaba.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["113:3"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kasaba",
+      "level": 1,
+      "text": "كَسَبَ",
+      "transliteration": "kasaba",
+      "translation": "il a acquis",
+      "segments": [
+        {
+          "letterId": "kaf",
+          "marks": ["fatha"],
+          "text": "كَ",
+          "sound": "ka"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["fatha"],
+          "text": "سَ",
+          "sound": "sa"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["fatha"],
+          "text": "بَ",
+          "sound": "ba"
+        }
+      ],
+      "audio": "audio/mots/kasaba.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["111:2"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hasada",
+      "level": 1,
+      "text": "حَسَدَ",
+      "transliteration": "ḥasada",
+      "translation": "il a envié",
+      "segments": [
+        {
+          "letterId": "hha",
+          "marks": ["fatha"],
+          "text": "حَ",
+          "sound": "ḥa"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["fatha"],
+          "text": "سَ",
+          "sound": "sa"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["fatha"],
+          "text": "دَ",
+          "sound": "da"
+        }
+      ],
+      "audio": "audio/mots/hasada.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["113:5"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "falaq",
+      "level": 1,
+      "text": "فَلَقٌ",
+      "transliteration": "falaqun",
+      "translation": "l’aube",
+      "segments": [
+        {
+          "letterId": "fa",
+          "marks": ["fatha"],
+          "text": "فَ",
+          "sound": "fa"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["fatha"],
+          "text": "لَ",
+          "sound": "la"
+        },
+        {
+          "letterId": "qaf",
+          "marks": ["dammatan"],
+          "text": "قٌ",
+          "sound": "qun"
+        }
+      ],
+      "audio": "audio/mots/falaq.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["113:1"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "lahab",
+      "level": 1,
+      "text": "لَهَبٌ",
+      "transliteration": "lahabun",
+      "translation": "une flamme",
+      "segments": [
+        {
+          "letterId": "lam",
+          "marks": ["fatha"],
+          "text": "لَ",
+          "sound": "la"
+        },
+        {
+          "letterId": "ha",
+          "marks": ["fatha"],
+          "text": "هَ",
+          "sound": "ha"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["dammatan"],
+          "text": "بٌ",
+          "sound": "bun"
+        }
+      ],
+      "audio": "audio/mots/lahab.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["111:1"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "uqad",
+      "level": 1,
+      "text": "عُقَدٌ",
+      "transliteration": "ʿuqadun",
+      "translation": "des nœuds",
+      "segments": [
+        {
+          "letterId": "ayn",
+          "marks": ["damma"],
+          "text": "عُ",
+          "sound": "ʿu"
+        },
+        {
+          "letterId": "qaf",
+          "marks": ["fatha"],
+          "text": "قَ",
+          "sound": "qa"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["dammatan"],
+          "text": "دٌ",
+          "sound": "dun"
+        }
+      ],
+      "audio": "audio/mots/uqad.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["113:4"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "samad",
+      "level": 1,
+      "text": "صَمَدٌ",
+      "transliteration": "ṣamadun",
+      "translation": "l’Absolu, celui vers qui l’on se tourne",
+      "segments": [
+        {
+          "letterId": "sad",
+          "marks": ["fatha"],
+          "text": "صَ",
+          "sound": "ṣa"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["fatha"],
+          "text": "مَ",
+          "sound": "ma"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["dammatan"],
+          "text": "دٌ",
+          "sound": "dun"
+        }
+      ],
+      "audio": "audio/mots/samad.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["112:2"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "bismi",
+      "level": 1,
+      "text": "بِسْمِ",
+      "transliteration": "bismi",
+      "translation": "au nom de",
+      "segments": [
+        {
+          "letterId": "ba",
+          "marks": ["kasra"],
+          "text": "بِ",
+          "sound": "bi"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["sukun"],
+          "text": "سْ",
+          "sound": "s"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["kasra"],
+          "text": "مِ",
+          "sound": "mi"
+        }
+      ],
+      "audio": "audio/mots/bismi.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:1"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nahnu",
+      "level": 1,
+      "text": "نَحْنُ",
+      "transliteration": "naḥnu",
+      "translation": "nous",
+      "segments": [
+        {
+          "letterId": "nun",
+          "marks": ["fatha"],
+          "text": "نَ",
+          "sound": "na"
+        },
+        {
+          "letterId": "hha",
+          "marks": ["sukun"],
+          "text": "حْ",
+          "sound": "ḥ"
+        },
+        {
+          "letterId": "nun",
+          "marks": ["damma"],
+          "text": "نُ",
+          "sound": "nu"
+        }
+      ],
+      "audio": "audio/mots/nahnu.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["15:9"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "yalid",
+      "level": 1,
+      "text": "يَلِدْ",
+      "transliteration": "yalid",
+      "translation": "engendrer (après lam)",
+      "segments": [
+        {
+          "letterId": "ya",
+          "marks": ["fatha"],
+          "text": "يَ",
+          "sound": "ya"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["kasra"],
+          "text": "لِ",
+          "sound": "li"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["sukun"],
+          "text": "دْ",
+          "sound": "d"
+        }
+      ],
+      "audio": "audio/mots/yalid.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["112:3"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "yakun",
+      "level": 1,
+      "text": "يَكُنْ",
+      "transliteration": "yakun",
+      "translation": "être (après lam)",
+      "segments": [
+        {
+          "letterId": "ya",
+          "marks": ["fatha"],
+          "text": "يَ",
+          "sound": "ya"
+        },
+        {
+          "letterId": "kaf",
+          "marks": ["damma"],
+          "text": "كُ",
+          "sound": "ku"
+        },
+        {
+          "letterId": "nun",
+          "marks": ["sukun"],
+          "text": "نْ",
+          "sound": "n"
+        }
+      ],
+      "audio": "audio/mots/yakun.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["112:4"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hamd",
+      "level": 1,
+      "text": "حَمْدٌ",
+      "transliteration": "ḥamdun",
+      "translation": "une louange",
+      "segments": [
+        {
+          "letterId": "hha",
+          "marks": ["fatha"],
+          "text": "حَ",
+          "sound": "ḥa"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["sukun"],
+          "text": "مْ",
+          "sound": "m"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["dammatan"],
+          "text": "دٌ",
+          "sound": "dun"
+        }
+      ],
+      "audio": "audio/mots/hamd.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:2"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "abd",
+      "level": 1,
+      "text": "عَبْدٌ",
+      "transliteration": "ʿabdun",
+      "translation": "un serviteur",
+      "segments": [
+        {
+          "letterId": "ayn",
+          "marks": ["fatha"],
+          "text": "عَ",
+          "sound": "ʿa"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["sukun"],
+          "text": "بْ",
+          "sound": "b"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["dammatan"],
+          "text": "دٌ",
+          "sound": "dun"
+        }
+      ],
+      "audio": "audio/mots/abd.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["96:10"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "asr",
+      "level": 1,
+      "text": "عَصْرٌ",
+      "transliteration": "ʿaṣrun",
+      "translation": "le temps qui passe",
+      "segments": [
+        {
+          "letterId": "ayn",
+          "marks": ["fatha"],
+          "text": "عَ",
+          "sound": "ʿa"
+        },
+        {
+          "letterId": "sad",
+          "marks": ["sukun"],
+          "text": "صْ",
+          "sound": "ṣ"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["dammatan"],
+          "text": "رٌ",
+          "sound": "run"
+        }
+      ],
+      "audio": "audio/mots/asr.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["103:1"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "khusr",
+      "level": 1,
+      "text": "خُسْرٌ",
+      "transliteration": "ḫusrun",
+      "translation": "une perte",
+      "segments": [
+        {
+          "letterId": "kha",
+          "marks": ["damma"],
+          "text": "خُ",
+          "sound": "ḫu"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["sukun"],
+          "text": "سْ",
+          "sound": "s"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["dammatan"],
+          "text": "رٌ",
+          "sound": "run"
+        }
+      ],
+      "audio": "audio/mots/khusr.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["103:2"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sabr",
+      "level": 1,
+      "text": "صَبْرٌ",
+      "transliteration": "ṣabrun",
+      "translation": "la patience",
+      "segments": [
+        {
+          "letterId": "sad",
+          "marks": ["fatha"],
+          "text": "صَ",
+          "sound": "ṣa"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["sukun"],
+          "text": "بْ",
+          "sound": "b"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["dammatan"],
+          "text": "رٌ",
+          "sound": "run"
+        }
+      ],
+      "audio": "audio/mots/sabr.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["103:3"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "habl",
+      "level": 1,
+      "text": "حَبْلٌ",
+      "transliteration": "ḥablun",
+      "translation": "une corde",
+      "segments": [
+        {
+          "letterId": "hha",
+          "marks": ["fatha"],
+          "text": "حَ",
+          "sound": "ḥa"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["sukun"],
+          "text": "بْ",
+          "sound": "b"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["dammatan"],
+          "text": "لٌ",
+          "sound": "lun"
+        }
+      ],
+      "audio": "audio/mots/habl.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["111:5"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nafs",
+      "level": 1,
+      "text": "نَفْسٌ",
+      "transliteration": "nafsun",
+      "translation": "une âme, soi-même",
+      "segments": [
+        {
+          "letterId": "nun",
+          "marks": ["fatha"],
+          "text": "نَ",
+          "sound": "na"
+        },
+        {
+          "letterId": "fa",
+          "marks": ["sukun"],
+          "text": "فْ",
+          "sound": "f"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["dammatan"],
+          "text": "سٌ",
+          "sound": "sun"
+        }
+      ],
+      "audio": "audio/mots/nafs.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:48"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qalb",
+      "level": 1,
+      "text": "قَلْبٌ",
+      "transliteration": "qalbun",
+      "translation": "un cœur",
+      "segments": [
+        {
+          "letterId": "qaf",
+          "marks": ["fatha"],
+          "text": "قَ",
+          "sound": "qa"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["sukun"],
+          "text": "لْ",
+          "sound": "l"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["dammatan"],
+          "text": "بٌ",
+          "sound": "bun"
+        }
+      ],
+      "audio": "audio/mots/qalb.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["26:89"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dhikr",
+      "level": 1,
+      "text": "ذِكْرٌ",
+      "transliteration": "ḏikrun",
+      "translation": "un rappel",
+      "segments": [
+        {
+          "letterId": "dhal",
+          "marks": ["kasra"],
+          "text": "ذِ",
+          "sound": "ḏi"
+        },
+        {
+          "letterId": "kaf",
+          "marks": ["sukun"],
+          "text": "كْ",
+          "sound": "k"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["dammatan"],
+          "text": "رٌ",
+          "sound": "run"
+        }
+      ],
+      "audio": "audio/mots/dhikr.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["15:9"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qala",
+      "level": 1,
+      "text": "قَالَ",
+      "transliteration": "qāla",
+      "translation": "il a dit",
+      "segments": [
+        {
+          "letterId": "qaf",
+          "marks": ["fatha"],
+          "text": "قَ",
+          "sound": "qa"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["fatha"],
+          "text": "لَ",
+          "sound": "la"
+        }
+      ],
+      "audio": "audio/mots/qala.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:30"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kana",
+      "level": 1,
+      "text": "كَانَ",
+      "transliteration": "kāna",
+      "translation": "il était",
+      "segments": [
+        {
+          "letterId": "kaf",
+          "marks": ["fatha"],
+          "text": "كَ",
+          "sound": "ka"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "nun",
+          "marks": ["fatha"],
+          "text": "نَ",
+          "sound": "na"
+        }
+      ],
+      "audio": "audio/mots/kana.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["110:3"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "khafa",
+      "level": 1,
+      "text": "خَافَ",
+      "transliteration": "ḫāfa",
+      "translation": "il a craint",
+      "segments": [
+        {
+          "letterId": "kha",
+          "marks": ["fatha"],
+          "text": "خَ",
+          "sound": "ḫa"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "fa",
+          "marks": ["fatha"],
+          "text": "فَ",
+          "sound": "fa"
+        }
+      ],
+      "audio": "audio/mots/khafa.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["55:46"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "mal",
+      "level": 1,
+      "text": "مَالٌ",
+      "transliteration": "mālun",
+      "translation": "des biens",
+      "segments": [
+        {
+          "letterId": "mim",
+          "marks": ["fatha"],
+          "text": "مَ",
+          "sound": "ma"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["dammatan"],
+          "text": "لٌ",
+          "sound": "lun"
+        }
+      ],
+      "audio": "audio/mots/mal.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["111:2"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nar",
+      "level": 1,
+      "text": "نَارٌ",
+      "transliteration": "nārun",
+      "translation": "un feu",
+      "segments": [
+        {
+          "letterId": "nun",
+          "marks": ["fatha"],
+          "text": "نَ",
+          "sound": "na"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["dammatan"],
+          "text": "رٌ",
+          "sound": "run"
+        }
+      ],
+      "audio": "audio/mots/nar.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:24"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
       "id": "kitab",
       "level": 2,
       "text": "كِتَابٌ",
@@ -1681,6 +3300,1370 @@
       },
       "quran": {
         "references": ["1:5"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "maalik",
+      "level": 2,
+      "text": "مَالِكٌ",
+      "transliteration": "mālikun",
+      "translation": "un possesseur, un maître",
+      "segments": [
+        {
+          "letterId": "mim",
+          "marks": ["fatha"],
+          "text": "مَ",
+          "sound": "ma"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["kasra"],
+          "text": "لِ",
+          "sound": "li"
+        },
+        {
+          "letterId": "kaf",
+          "marks": ["dammatan"],
+          "text": "كٌ",
+          "sound": "kun"
+        }
+      ],
+      "audio": "audio/mots/maalik.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:4"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ghasiq",
+      "level": 2,
+      "text": "غَاسِقٌ",
+      "transliteration": "ġāsiqun",
+      "translation": "la nuit qui s’étend",
+      "segments": [
+        {
+          "letterId": "ghayn",
+          "marks": ["fatha"],
+          "text": "غَ",
+          "sound": "ġa"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["kasra"],
+          "text": "سِ",
+          "sound": "si"
+        },
+        {
+          "letterId": "qaf",
+          "marks": ["dammatan"],
+          "text": "قٌ",
+          "sound": "qun"
+        }
+      ],
+      "audio": "audio/mots/ghasiq.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["113:3"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hasid",
+      "level": 2,
+      "text": "حَاسِدٌ",
+      "transliteration": "ḥāsidun",
+      "translation": "un envieux",
+      "segments": [
+        {
+          "letterId": "hha",
+          "marks": ["fatha"],
+          "text": "حَ",
+          "sound": "ḥa"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["kasra"],
+          "text": "سِ",
+          "sound": "si"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["dammatan"],
+          "text": "دٌ",
+          "sound": "dun"
+        }
+      ],
+      "audio": "audio/mots/hasid.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["113:5"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "maqam",
+      "level": 2,
+      "text": "مَقَامٌ",
+      "transliteration": "maqāmun",
+      "translation": "un rang, une station",
+      "segments": [
+        {
+          "letterId": "mim",
+          "marks": ["fatha"],
+          "text": "مَ",
+          "sound": "ma"
+        },
+        {
+          "letterId": "qaf",
+          "marks": ["fatha"],
+          "text": "قَ",
+          "sound": "qa"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["dammatan"],
+          "text": "مٌ",
+          "sound": "mun"
+        }
+      ],
+      "audio": "audio/mots/maqam.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["55:46"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hakim",
+      "level": 2,
+      "text": "حَكِيمٌ",
+      "transliteration": "ḥakīmun",
+      "translation": "sage",
+      "segments": [
+        {
+          "letterId": "hha",
+          "marks": ["fatha"],
+          "text": "حَ",
+          "sound": "ḥa"
+        },
+        {
+          "letterId": "kaf",
+          "marks": ["kasra"],
+          "text": "كِ",
+          "sound": "ki"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["dammatan"],
+          "text": "مٌ",
+          "sound": "mun"
+        }
+      ],
+      "audio": "audio/mots/hakim.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:32"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qadir",
+      "level": 2,
+      "text": "قَدِيرٌ",
+      "transliteration": "qadīrun",
+      "translation": "qui a pouvoir sur tout",
+      "segments": [
+        {
+          "letterId": "qaf",
+          "marks": ["fatha"],
+          "text": "قَ",
+          "sound": "qa"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["kasra"],
+          "text": "دِ",
+          "sound": "di"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["dammatan"],
+          "text": "رٌ",
+          "sound": "run"
+        }
+      ],
+      "audio": "audio/mots/qadir.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:20"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sabil",
+      "level": 2,
+      "text": "سَبِيلٌ",
+      "transliteration": "sabīlun",
+      "translation": "une voie",
+      "segments": [
+        {
+          "letterId": "sin",
+          "marks": ["fatha"],
+          "text": "سَ",
+          "sound": "sa"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["kasra"],
+          "text": "بِ",
+          "sound": "bi"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["dammatan"],
+          "text": "لٌ",
+          "sound": "lun"
+        }
+      ],
+      "audio": "audio/mots/sabil.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:154"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ghafur",
+      "level": 2,
+      "text": "غَفُورٌ",
+      "transliteration": "ġafūrun",
+      "translation": "qui pardonne beaucoup",
+      "segments": [
+        {
+          "letterId": "ghayn",
+          "marks": ["fatha"],
+          "text": "غَ",
+          "sound": "ġa"
+        },
+        {
+          "letterId": "fa",
+          "marks": ["damma"],
+          "text": "فُ",
+          "sound": "fu"
+        },
+        {
+          "letterId": "waw",
+          "marks": [],
+          "text": "و",
+          "sound": "ū",
+          "role": "madd"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["dammatan"],
+          "text": "رٌ",
+          "sound": "run"
+        }
+      ],
+      "audio": "audio/mots/ghafur.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:173"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "adhab",
+      "level": 2,
+      "text": "عَذَابٌ",
+      "transliteration": "ʿaḏābun",
+      "translation": "un châtiment",
+      "segments": [
+        {
+          "letterId": "ayn",
+          "marks": ["fatha"],
+          "text": "عَ",
+          "sound": "ʿa"
+        },
+        {
+          "letterId": "dhal",
+          "marks": ["fatha"],
+          "text": "ذَ",
+          "sound": "ḏa"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["dammatan"],
+          "text": "بٌ",
+          "sound": "bun"
+        }
+      ],
+      "audio": "audio/mots/adhab.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:7"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "yaqulu",
+      "level": 2,
+      "text": "يَقُولُ",
+      "transliteration": "yaqūlu",
+      "translation": "il dit",
+      "segments": [
+        {
+          "letterId": "ya",
+          "marks": ["fatha"],
+          "text": "يَ",
+          "sound": "ya"
+        },
+        {
+          "letterId": "qaf",
+          "marks": ["damma"],
+          "text": "قُ",
+          "sound": "qu"
+        },
+        {
+          "letterId": "waw",
+          "marks": [],
+          "text": "و",
+          "sound": "ū",
+          "role": "madd"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["damma"],
+          "text": "لُ",
+          "sound": "lu"
+        }
+      ],
+      "audio": "audio/mots/yaqulu.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:8"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sudur",
+      "level": 2,
+      "text": "صُدُورٌ",
+      "transliteration": "ṣudūrun",
+      "translation": "des poitrines",
+      "segments": [
+        {
+          "letterId": "sad",
+          "marks": ["damma"],
+          "text": "صُ",
+          "sound": "ṣu"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["damma"],
+          "text": "دُ",
+          "sound": "du"
+        },
+        {
+          "letterId": "waw",
+          "marks": [],
+          "text": "و",
+          "sound": "ū",
+          "role": "madd"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["dammatan"],
+          "text": "رٌ",
+          "sound": "run"
+        }
+      ],
+      "audio": "audio/mots/sudur.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["114:5"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "yulad",
+      "level": 2,
+      "text": "يُولَدْ",
+      "transliteration": "yūlad",
+      "translation": "être engendré (après lam)",
+      "segments": [
+        {
+          "letterId": "ya",
+          "marks": ["damma"],
+          "text": "يُ",
+          "sound": "yu"
+        },
+        {
+          "letterId": "waw",
+          "marks": [],
+          "text": "و",
+          "sound": "ū",
+          "role": "madd"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["fatha"],
+          "text": "لَ",
+          "sound": "la"
+        },
+        {
+          "letterId": "dal",
+          "marks": ["sukun"],
+          "text": "دْ",
+          "sound": "d"
+        }
+      ],
+      "audio": "audio/mots/yulad.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["112:3"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kufuwan",
+      "level": 2,
+      "text": "كُفُوًا",
+      "transliteration": "kufuwan",
+      "translation": "un égal",
+      "segments": [
+        {
+          "letterId": "kaf",
+          "marks": ["damma"],
+          "text": "كُ",
+          "sound": "ku"
+        },
+        {
+          "letterId": "fa",
+          "marks": ["damma"],
+          "text": "فُ",
+          "sound": "fu"
+        },
+        {
+          "letterId": "waw",
+          "marks": ["fathatan"],
+          "text": "وً",
+          "sound": "wan"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "",
+          "role": "silent"
+        }
+      ],
+      "audio": "audio/mots/kufuwan.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["112:4"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "khannas",
+      "level": 2,
+      "text": "خَنَّاسٌ",
+      "transliteration": "ḫannāsun",
+      "translation": "celui qui se dérobe",
+      "segments": [
+        {
+          "letterId": "kha",
+          "marks": ["fatha"],
+          "text": "خَ",
+          "sound": "ḫa"
+        },
+        {
+          "letterId": "nun",
+          "marks": ["shadda", "fatha"],
+          "text": "نَّ",
+          "sound": "nna"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["dammatan"],
+          "text": "سٌ",
+          "sound": "sun"
+        }
+      ],
+      "audio": "audio/mots/khannas.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["114:4"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qalu",
+      "level": 3,
+      "text": "قَالُوا",
+      "transliteration": "qālū",
+      "translation": "ils ont dit",
+      "segments": [
+        {
+          "letterId": "qaf",
+          "marks": ["fatha"],
+          "text": "قَ",
+          "sound": "qa"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["damma"],
+          "text": "لُ",
+          "sound": "lu"
+        },
+        {
+          "letterId": "waw",
+          "marks": [],
+          "text": "و",
+          "sound": "ū",
+          "role": "madd"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "",
+          "role": "silent"
+        }
+      ],
+      "audio": "audio/mots/qalu.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:11"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kafaru",
+      "level": 3,
+      "text": "كَفَرُوا",
+      "transliteration": "kafarū",
+      "translation": "ils ont mécru",
+      "segments": [
+        {
+          "letterId": "kaf",
+          "marks": ["fatha"],
+          "text": "كَ",
+          "sound": "ka"
+        },
+        {
+          "letterId": "fa",
+          "marks": ["fatha"],
+          "text": "فَ",
+          "sound": "fa"
+        },
+        {
+          "letterId": "ra",
+          "marks": ["damma"],
+          "text": "رُ",
+          "sound": "ru"
+        },
+        {
+          "letterId": "waw",
+          "marks": [],
+          "text": "و",
+          "sound": "ū",
+          "role": "madd"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "",
+          "role": "silent"
+        }
+      ],
+      "audio": "audio/mots/kafaru.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["2:6"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "amilu",
+      "level": 3,
+      "text": "عَمِلُوا",
+      "transliteration": "ʿamilū",
+      "translation": "ils ont œuvré",
+      "segments": [
+        {
+          "letterId": "ayn",
+          "marks": ["fatha"],
+          "text": "عَ",
+          "sound": "ʿa"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["kasra"],
+          "text": "مِ",
+          "sound": "mi"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["damma"],
+          "text": "لُ",
+          "sound": "lu"
+        },
+        {
+          "letterId": "waw",
+          "marks": [],
+          "text": "و",
+          "sound": "ū",
+          "role": "madd"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "",
+          "role": "silent"
+        }
+      ],
+      "audio": "audio/mots/amilu.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["103:3"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "maghdub",
+      "level": 3,
+      "text": "مَغْضُوبٌ",
+      "transliteration": "maġḍūbun",
+      "translation": "objet de colère",
+      "segments": [
+        {
+          "letterId": "mim",
+          "marks": ["fatha"],
+          "text": "مَ",
+          "sound": "ma"
+        },
+        {
+          "letterId": "ghayn",
+          "marks": ["sukun"],
+          "text": "غْ",
+          "sound": "ġ"
+        },
+        {
+          "letterId": "dad",
+          "marks": ["damma"],
+          "text": "ضُ",
+          "sound": "ḍu"
+        },
+        {
+          "letterId": "waw",
+          "marks": [],
+          "text": "و",
+          "sound": "ū",
+          "role": "madd"
+        },
+        {
+          "letterId": "ba",
+          "marks": ["dammatan"],
+          "text": "بٌ",
+          "sound": "bun"
+        }
+      ],
+      "audio": "audio/mots/maghdub.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:7"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "waswas",
+      "level": 3,
+      "text": "وَسْوَاسٌ",
+      "transliteration": "waswāsun",
+      "translation": "le murmure qui tente",
+      "segments": [
+        {
+          "letterId": "waw",
+          "marks": ["fatha"],
+          "text": "وَ",
+          "sound": "wa"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["sukun"],
+          "text": "سْ",
+          "sound": "s"
+        },
+        {
+          "letterId": "waw",
+          "marks": ["fatha"],
+          "text": "وَ",
+          "sound": "wa"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["dammatan"],
+          "text": "سٌ",
+          "sound": "sun"
+        }
+      ],
+      "audio": "audio/mots/waswas.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["114:4"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "yuwaswisu",
+      "level": 3,
+      "text": "يُوَسْوِسُ",
+      "transliteration": "yuwaswisu",
+      "translation": "il souffle de mauvaises pensées",
+      "segments": [
+        {
+          "letterId": "ya",
+          "marks": ["damma"],
+          "text": "يُ",
+          "sound": "yu"
+        },
+        {
+          "letterId": "waw",
+          "marks": ["fatha"],
+          "text": "وَ",
+          "sound": "wa"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["sukun"],
+          "text": "سْ",
+          "sound": "s"
+        },
+        {
+          "letterId": "waw",
+          "marks": ["kasra"],
+          "text": "وِ",
+          "sound": "wi"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["damma"],
+          "text": "سُ",
+          "sound": "su"
+        }
+      ],
+      "audio": "audio/mots/yuwaswisu.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["114:5"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "salihat",
+      "level": 3,
+      "text": "صَالِحَاتٌ",
+      "transliteration": "ṣāliḥātun",
+      "translation": "de bonnes œuvres",
+      "segments": [
+        {
+          "letterId": "sad",
+          "marks": ["fatha"],
+          "text": "صَ",
+          "sound": "ṣa"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "lam",
+          "marks": ["kasra"],
+          "text": "لِ",
+          "sound": "li"
+        },
+        {
+          "letterId": "hha",
+          "marks": ["fatha"],
+          "text": "حَ",
+          "sound": "ḥa"
+        },
+        {
+          "letterId": "alif",
+          "marks": [],
+          "text": "ا",
+          "sound": "ā",
+          "role": "madd"
+        },
+        {
+          "letterId": "ta",
+          "marks": ["dammatan"],
+          "text": "تٌ",
+          "sound": "tun"
+        }
+      ],
+      "audio": "audio/mots/salihat.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["103:3"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nastain",
+      "level": 3,
+      "text": "نَسْتَعِينُ",
+      "transliteration": "nastaʿīnu",
+      "translation": "nous demandons de l’aide",
+      "segments": [
+        {
+          "letterId": "nun",
+          "marks": ["fatha"],
+          "text": "نَ",
+          "sound": "na"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["sukun"],
+          "text": "سْ",
+          "sound": "s"
+        },
+        {
+          "letterId": "ta",
+          "marks": ["fatha"],
+          "text": "تَ",
+          "sound": "ta"
+        },
+        {
+          "letterId": "ayn",
+          "marks": ["kasra"],
+          "text": "عِ",
+          "sound": "ʿi"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "nun",
+          "marks": ["damma"],
+          "text": "نُ",
+          "sound": "nu"
+        }
+      ],
+      "audio": "audio/mots/nastain.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:5"],
+        "verbatim": false
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "mustaqim",
+      "level": 3,
+      "text": "مُسْتَقِيمٌ",
+      "transliteration": "mustaqīmun",
+      "translation": "droit",
+      "segments": [
+        {
+          "letterId": "mim",
+          "marks": ["damma"],
+          "text": "مُ",
+          "sound": "mu"
+        },
+        {
+          "letterId": "sin",
+          "marks": ["sukun"],
+          "text": "سْ",
+          "sound": "s"
+        },
+        {
+          "letterId": "ta",
+          "marks": ["fatha"],
+          "text": "تَ",
+          "sound": "ta"
+        },
+        {
+          "letterId": "qaf",
+          "marks": ["kasra"],
+          "text": "قِ",
+          "sound": "qi"
+        },
+        {
+          "letterId": "ya",
+          "marks": [],
+          "text": "ي",
+          "sound": "ī",
+          "role": "madd"
+        },
+        {
+          "letterId": "mim",
+          "marks": ["dammatan"],
+          "text": "مٌ",
+          "sound": "mun"
+        }
+      ],
+      "audio": "audio/mots/mustaqim.mp3",
+      "audioMeta": {
+        "source": "à renseigner",
+        "licence": {
+          "name": "à renseigner",
+          "status": "à valider"
+        }
+      },
+      "source": "Rédaction du projet",
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "quran": {
+        "references": ["1:6"],
         "verbatim": false
       },
       "validation": {

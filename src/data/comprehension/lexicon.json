@@ -1,0 +1,2767 @@
+{
+  "version": 1,
+  "source": {
+    "name": "Quranic Arabic Corpus (morphologie), version mustafa0x/quran-morphology",
+    "url": "https://github.com/mustafa0x/quran-morphology",
+    "scope": "Seuls les nombres d’occurrences (« count », « totalWords ») et les racines en sont tirés. Traductions et translittérations : rédaction du projet, à valider.",
+    "countRule": "Chaque mot graphique du Coran est compté une seule fois, d’après son mot principal, sans les particules collées ni les pronoms suffixes."
+  },
+  "totalWords": 77429,
+  "entries": [
+    {
+      "id": "min",
+      "text": "مِنْ",
+      "transliteration": "min",
+      "meaning": "de, parmi",
+      "type": "outil",
+      "count": 3226,
+      "root": null,
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "allah",
+      "text": "اللَّهُ",
+      "transliteration": "allāhu",
+      "meaning": "Allah, Dieu",
+      "type": "nom",
+      "count": 2699,
+      "root": "أ ل ه",
+      "near": ["dieu"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ma",
+      "text": "مَا",
+      "transliteration": "mā",
+      "meaning": "ce que ; parfois « ne… pas »",
+      "type": "outil",
+      "count": 2192,
+      "root": null,
+      "near": ["neg", "qui"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "fi",
+      "text": "فِي",
+      "transliteration": "fī",
+      "meaning": "dans",
+      "type": "outil",
+      "count": 1701,
+      "root": null,
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "la",
+      "text": "لَا",
+      "transliteration": "lā",
+      "meaning": "non, ne… pas",
+      "type": "outil",
+      "count": 1691,
+      "root": null,
+      "near": ["neg"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "inna",
+      "text": "إِنَّ",
+      "transliteration": "inna",
+      "meaning": "certes, vraiment",
+      "type": "outil",
+      "count": 1682,
+      "root": null,
+      "near": ["certes"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qala",
+      "text": "قَالَ",
+      "transliteration": "qāla",
+      "meaning": "il a dit",
+      "type": "verbe",
+      "count": 1618,
+      "root": "ق و ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "alladhi",
+      "text": "الَّذِي",
+      "transliteration": "allaḏī",
+      "meaning": "celui qui",
+      "type": "outil",
+      "count": 1468,
+      "root": null,
+      "near": ["qui"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ala",
+      "text": "عَلَى",
+      "transliteration": "ʿalā",
+      "meaning": "sur",
+      "type": "outil",
+      "count": 1444,
+      "root": null,
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "lahu",
+      "text": "لَهُ",
+      "transliteration": "lahu",
+      "meaning": "à lui ; lakum : à vous",
+      "type": "outil",
+      "count": 1394,
+      "root": null,
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kana",
+      "text": "كَانَ",
+      "transliteration": "kāna",
+      "meaning": "il était",
+      "type": "verbe",
+      "count": 1358,
+      "root": "ك و ن",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "rabb",
+      "text": "رَبّ",
+      "transliteration": "rabb",
+      "meaning": "un seigneur, le Seigneur",
+      "type": "nom",
+      "count": 975,
+      "root": "ر ب ب",
+      "near": ["dieu"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "man",
+      "text": "مَنْ",
+      "transliteration": "man",
+      "meaning": "qui, quiconque",
+      "type": "outil",
+      "count": 824,
+      "root": null,
+      "near": ["qui"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ila",
+      "text": "إِلَى",
+      "transliteration": "ilā",
+      "meaning": "vers, jusqu’à",
+      "type": "outil",
+      "count": 742,
+      "root": null,
+      "near": ["jusque"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "in",
+      "text": "إِنْ",
+      "transliteration": "in",
+      "meaning": "si",
+      "type": "outil",
+      "count": 703,
+      "root": null,
+      "near": ["si"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "illa",
+      "text": "إِلَّا",
+      "transliteration": "illā",
+      "meaning": "sauf, excepté",
+      "type": "outil",
+      "count": 659,
+      "root": null,
+      "near": ["autre"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "an",
+      "text": "أَنْ",
+      "transliteration": "an",
+      "meaning": "que (devant un verbe)",
+      "type": "outil",
+      "count": 616,
+      "root": null,
+      "near": ["que"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "amana",
+      "text": "آمَنَ",
+      "transliteration": "āmana",
+      "meaning": "il a cru, il a eu la foi",
+      "type": "verbe",
+      "count": 537,
+      "root": "أ م ن",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dhalika",
+      "text": "ذَٰلِكَ",
+      "transliteration": "ḏālika",
+      "meaning": "cela, celui-là",
+      "type": "outil",
+      "count": 530,
+      "root": null,
+      "near": ["demo"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hum",
+      "text": "هُمْ",
+      "transliteration": "hum",
+      "meaning": "eux, ils",
+      "type": "outil",
+      "count": 483,
+      "root": null,
+      "near": ["pron"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "huwa",
+      "text": "هُوَ",
+      "transliteration": "huwa",
+      "meaning": "lui, il",
+      "type": "outil",
+      "count": 481,
+      "root": null,
+      "near": ["pron"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "yawm",
+      "text": "يَوْم",
+      "transliteration": "yawm",
+      "meaning": "un jour",
+      "type": "nom",
+      "count": 475,
+      "root": "ي و م",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "an_sujet",
+      "text": "عَنْ",
+      "transliteration": "ʿan",
+      "meaning": "au sujet de, loin de",
+      "type": "outil",
+      "count": 465,
+      "root": null,
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ard",
+      "text": "أَرْض",
+      "transliteration": "arḍ",
+      "meaning": "la terre",
+      "type": "nom",
+      "count": 461,
+      "root": "أ ر ض",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qad",
+      "text": "قَدْ",
+      "transliteration": "qad",
+      "meaning": "déjà, certes (devant un verbe)",
+      "type": "outil",
+      "count": 406,
+      "root": null,
+      "near": ["certes"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "idha",
+      "text": "إِذَا",
+      "transliteration": "iḏā",
+      "meaning": "quand, lorsque",
+      "type": "outil",
+      "count": 383,
+      "root": null,
+      "near": ["quand"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qawm",
+      "text": "قَوْم",
+      "transliteration": "qawm",
+      "meaning": "un peuple",
+      "type": "nom",
+      "count": 383,
+      "root": "ق و م",
+      "near": ["gens"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "alima",
+      "text": "عَلِمَ",
+      "transliteration": "ʿalima",
+      "meaning": "il a su",
+      "type": "verbe",
+      "count": 382,
+      "root": "ع ل م",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "aya",
+      "text": "آيَة",
+      "transliteration": "āya",
+      "meaning": "un signe, un verset",
+      "type": "nom",
+      "count": 382,
+      "root": "أ ي ي",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "anna",
+      "text": "أَنَّ",
+      "transliteration": "anna",
+      "meaning": "que (devant un nom)",
+      "type": "outil",
+      "count": 362,
+      "root": null,
+      "near": ["que"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kull",
+      "text": "كُلّ",
+      "transliteration": "kull",
+      "meaning": "tout, chaque",
+      "type": "nom",
+      "count": 359,
+      "root": "ك ل ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "lam",
+      "text": "لَمْ",
+      "transliteration": "lam",
+      "meaning": "ne… pas (au passé)",
+      "type": "outil",
+      "count": 347,
+      "root": null,
+      "near": ["neg"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "jaala",
+      "text": "جَعَلَ",
+      "transliteration": "ǧaʿala",
+      "meaning": "il a rendu, il a placé",
+      "type": "verbe",
+      "count": 340,
+      "root": "ج ع ل",
+      "near": ["faire"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "thumma",
+      "text": "ثُمَّ",
+      "transliteration": "ṯumma",
+      "meaning": "puis, ensuite",
+      "type": "outil",
+      "count": 338,
+      "root": null,
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "rasul",
+      "text": "رَسُول",
+      "transliteration": "rasūl",
+      "meaning": "un messager",
+      "type": "nom",
+      "count": 332,
+      "root": "ر س ل",
+      "near": ["prophete"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hadha",
+      "text": "هَٰذَا",
+      "transliteration": "hāḏā",
+      "meaning": "ceci, celui-ci",
+      "type": "outil",
+      "count": 322,
+      "root": null,
+      "near": ["demo"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "adhab",
+      "text": "عَذَاب",
+      "transliteration": "ʿaḏāb",
+      "meaning": "un châtiment",
+      "type": "nom",
+      "count": 322,
+      "root": "ع ذ ب",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sama",
+      "text": "سَمَاء",
+      "transliteration": "samāʾ",
+      "meaning": "le ciel",
+      "type": "nom",
+      "count": 310,
+      "root": "س م و",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nafs",
+      "text": "نَفْس",
+      "transliteration": "nafs",
+      "meaning": "une âme, soi-même",
+      "type": "nom",
+      "count": 295,
+      "root": "ن ف س",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kafara",
+      "text": "كَفَرَ",
+      "transliteration": "kafara",
+      "meaning": "il a mécru",
+      "type": "verbe",
+      "count": 289,
+      "root": "ك ف ر",
+      "near": ["dementir"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "shay",
+      "text": "شَيْء",
+      "transliteration": "šayʾ",
+      "meaning": "une chose",
+      "type": "nom",
+      "count": 283,
+      "root": "ش ي أ",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "aw",
+      "text": "أَوْ",
+      "transliteration": "aw",
+      "meaning": "ou, ou bien",
+      "type": "outil",
+      "count": 280,
+      "root": null,
+      "near": ["ou"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "jaa",
+      "text": "جَاءَ",
+      "transliteration": "ǧāʾa",
+      "meaning": "il est venu",
+      "type": "verbe",
+      "count": 278,
+      "root": "ج ي أ",
+      "near": ["venir"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "amila",
+      "text": "عَمِلَ",
+      "transliteration": "ʿamila",
+      "meaning": "il a agi, il a œuvré",
+      "type": "verbe",
+      "count": 276,
+      "root": "ع م ل",
+      "near": ["faire"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ata",
+      "text": "آتَى",
+      "transliteration": "ātā",
+      "meaning": "il a donné",
+      "type": "verbe",
+      "count": 271,
+      "root": "أ ت ي",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "raa",
+      "text": "رَأَى",
+      "transliteration": "raʾā",
+      "meaning": "il a vu",
+      "type": "verbe",
+      "count": 271,
+      "root": "ر أ ي",
+      "near": ["voir"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "bayna",
+      "text": "بَيْنَ",
+      "transliteration": "bayna",
+      "meaning": "entre",
+      "type": "outil",
+      "count": 266,
+      "root": "ب ي ن",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ataa",
+      "text": "أَتَى",
+      "transliteration": "atā",
+      "meaning": "il est venu, il est arrivé",
+      "type": "verbe",
+      "count": 264,
+      "root": "أ ت ي",
+      "near": ["venir"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kitab",
+      "text": "كِتَاب",
+      "transliteration": "kitāb",
+      "meaning": "un livre, un écrit",
+      "type": "nom",
+      "count": 260,
+      "root": "ك ت ب",
+      "near": ["livre"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "haqq",
+      "text": "حَقّ",
+      "transliteration": "ḥaqq",
+      "meaning": "la vérité, un droit",
+      "type": "nom",
+      "count": 247,
+      "root": "ح ق ق",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qabla",
+      "text": "قَبْلَ",
+      "transliteration": "qabla",
+      "meaning": "avant",
+      "type": "outil",
+      "count": 242,
+      "root": "ق ب ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nas",
+      "text": "نَاس",
+      "transliteration": "nās",
+      "meaning": "les gens, les humains",
+      "type": "nom",
+      "count": 241,
+      "root": "أ ن س",
+      "near": ["gens"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "idh",
+      "text": "إِذْ",
+      "transliteration": "iḏ",
+      "meaning": "quand (dans le passé)",
+      "type": "outil",
+      "count": 239,
+      "root": null,
+      "near": ["quand"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "shaa",
+      "text": "شَاءَ",
+      "transliteration": "šāʾa",
+      "meaning": "il a voulu",
+      "type": "verbe",
+      "count": 236,
+      "root": "ش ي أ",
+      "near": ["vouloir"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ayy",
+      "text": "أَيّ",
+      "transliteration": "ayy",
+      "meaning": "quel ; « ô » dans yā ayyuhā",
+      "type": "outil",
+      "count": 215,
+      "root": "أ ي ي",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ulaika",
+      "text": "أُولَٰئِكَ",
+      "transliteration": "ulāʾika",
+      "meaning": "ceux-là",
+      "type": "outil",
+      "count": 206,
+      "root": null,
+      "near": ["demo"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "mumin",
+      "text": "مُؤْمِن",
+      "transliteration": "muʾmin",
+      "meaning": "un croyant",
+      "type": "nom",
+      "count": 202,
+      "root": "أ م ن",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "law",
+      "text": "لَوْ",
+      "transliteration": "law",
+      "meaning": "si (ce qui n’est pas arrivé)",
+      "type": "outil",
+      "count": 200,
+      "root": null,
+      "near": ["si"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "bada",
+      "text": "بَعْدَ",
+      "transliteration": "baʿda",
+      "meaning": "après",
+      "type": "outil",
+      "count": 199,
+      "root": "ب ع د",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "inda",
+      "text": "عِنْدَ",
+      "transliteration": "ʿinda",
+      "meaning": "auprès de, chez",
+      "type": "outil",
+      "count": 197,
+      "root": "ع ن د",
+      "near": ["avec"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "khalaqa",
+      "text": "خَلَقَ",
+      "transliteration": "ḫalaqa",
+      "meaning": "il a créé",
+      "type": "verbe",
+      "count": 184,
+      "root": "خ ل ق",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "anzala",
+      "text": "أَنْزَلَ",
+      "transliteration": "anzala",
+      "meaning": "il a fait descendre, il a révélé",
+      "type": "verbe",
+      "count": 183,
+      "root": "ن ز ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "khayr",
+      "text": "خَيْر",
+      "transliteration": "ḫayr",
+      "meaning": "un bien ; meilleur",
+      "type": "nom",
+      "count": 178,
+      "root": "خ ي ر",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kadhdhaba",
+      "text": "كَذَّبَ",
+      "transliteration": "kaḏḏaba",
+      "meaning": "il a traité de mensonge",
+      "type": "verbe",
+      "count": 176,
+      "root": "ك ذ ب",
+      "near": ["dementir"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sabil",
+      "text": "سَبِيل",
+      "transliteration": "sabīl",
+      "meaning": "un chemin, une voie",
+      "type": "nom",
+      "count": 176,
+      "root": "س ب ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "daa",
+      "text": "دَعَا",
+      "transliteration": "daʿā",
+      "meaning": "il a appelé, il a invoqué",
+      "type": "verbe",
+      "count": 170,
+      "root": "د ع و",
+      "near": ["adorer"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ittaqa",
+      "text": "اتَّقَى",
+      "transliteration": "ittaqā",
+      "meaning": "il a craint Allah, il s’est préservé",
+      "type": "verbe",
+      "count": 166,
+      "root": "و ق ي",
+      "near": ["craindre"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "amr",
+      "text": "أَمْر",
+      "transliteration": "amr",
+      "meaning": "un ordre, une affaire",
+      "type": "nom",
+      "count": 166,
+      "root": "أ م ر",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "lamma",
+      "text": "لَمَّا",
+      "transliteration": "lammā",
+      "meaning": "lorsque, après que",
+      "type": "outil",
+      "count": 165,
+      "root": null,
+      "near": ["quand"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "maa",
+      "text": "مَعَ",
+      "transliteration": "maʿa",
+      "meaning": "avec",
+      "type": "outil",
+      "count": 164,
+      "root": null,
+      "near": ["avec"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "alim",
+      "text": "عَلِيم",
+      "transliteration": "ʿalīm",
+      "meaning": "qui sait tout",
+      "type": "adjectif",
+      "count": 163,
+      "root": "ع ل م",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "badd",
+      "text": "بَعْض",
+      "transliteration": "baʿḍ",
+      "meaning": "une partie, certains",
+      "type": "nom",
+      "count": 157,
+      "root": "ب ع ض",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kafir",
+      "text": "كَافِر",
+      "transliteration": "kāfir",
+      "meaning": "un mécréant",
+      "type": "nom",
+      "count": 156,
+      "root": "ك ف ر",
+      "near": ["injuste"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dhu",
+      "text": "ذُو",
+      "transliteration": "ḏū",
+      "meaning": "qui possède, doué de",
+      "type": "outil",
+      "count": 156,
+      "root": null,
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "akhir",
+      "text": "آخِر",
+      "transliteration": "āḫir",
+      "meaning": "dernier ; au féminin, l’au-delà",
+      "type": "adjectif",
+      "count": 155,
+      "root": "أ خ ر",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ghayr",
+      "text": "غَيْر",
+      "transliteration": "ġayr",
+      "meaning": "autre que",
+      "type": "outil",
+      "count": 147,
+      "root": "غ ي ر",
+      "near": ["autre"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "janna",
+      "text": "جَنَّة",
+      "transliteration": "ǧanna",
+      "meaning": "un jardin, le Paradis",
+      "type": "nom",
+      "count": 147,
+      "root": "ج ن ن",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ilah",
+      "text": "إِلَٰه",
+      "transliteration": "ilāh",
+      "meaning": "une divinité",
+      "type": "nom",
+      "count": 147,
+      "root": "أ ل ه",
+      "near": ["dieu"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nar",
+      "text": "نَار",
+      "transliteration": "nār",
+      "meaning": "le feu",
+      "type": "nom",
+      "count": 145,
+      "root": "ن و ر",
+      "near": ["enfer"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hada",
+      "text": "هَدَى",
+      "transliteration": "hadā",
+      "meaning": "il a guidé",
+      "type": "verbe",
+      "count": 144,
+      "root": "ه د ي",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "duna",
+      "text": "دُونَ",
+      "transliteration": "dūna",
+      "meaning": "en dehors de, à la place de",
+      "type": "outil",
+      "count": 144,
+      "root": "د و ن",
+      "near": ["autre"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hatta",
+      "text": "حَتَّى",
+      "transliteration": "ḥattā",
+      "meaning": "jusqu’à ce que",
+      "type": "outil",
+      "count": 142,
+      "root": null,
+      "near": ["jusque"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "arada",
+      "text": "أَرَادَ",
+      "transliteration": "arāda",
+      "meaning": "il a voulu, il a désiré",
+      "type": "verbe",
+      "count": 139,
+      "root": "ر و د",
+      "near": ["vouloir"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "am",
+      "text": "أَمْ",
+      "transliteration": "am",
+      "meaning": "ou bien ? (dans une question)",
+      "type": "outil",
+      "count": 137,
+      "root": null,
+      "near": ["ou"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "musa",
+      "text": "مُوسَى",
+      "transliteration": "mūsā",
+      "meaning": "Moïse",
+      "type": "nom",
+      "count": 136,
+      "root": null,
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ittabaa",
+      "text": "اتَّبَعَ",
+      "transliteration": "ittabaʿa",
+      "meaning": "il a suivi",
+      "type": "verbe",
+      "count": 136,
+      "root": "ت ب ع",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "antum",
+      "text": "أَنْتُمْ",
+      "transliteration": "antum",
+      "meaning": "vous",
+      "type": "outil",
+      "count": 135,
+      "root": null,
+      "near": ["pron"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qalb",
+      "text": "قَلْب",
+      "transliteration": "qalb",
+      "meaning": "un cœur",
+      "type": "nom",
+      "count": 132,
+      "root": "ق ل ب",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "abd",
+      "text": "عَبْد",
+      "transliteration": "ʿabd",
+      "meaning": "un serviteur",
+      "type": "nom",
+      "count": 131,
+      "root": "ع ب د",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "arsala",
+      "text": "أَرْسَلَ",
+      "transliteration": "arsala",
+      "meaning": "il a envoyé",
+      "type": "verbe",
+      "count": 130,
+      "root": "ر س ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "laalla",
+      "text": "لَعَلَّ",
+      "transliteration": "laʿalla",
+      "meaning": "peut-être que, afin que",
+      "type": "outil",
+      "count": 129,
+      "root": null,
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "zalim",
+      "text": "ظَالِم",
+      "transliteration": "ẓālim",
+      "meaning": "un injuste",
+      "type": "nom",
+      "count": 129,
+      "root": "ظ ل م",
+      "near": ["injuste"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "akhadha",
+      "text": "أَخَذَ",
+      "transliteration": "aḫaḏa",
+      "meaning": "il a pris, il a saisi",
+      "type": "verbe",
+      "count": 127,
+      "root": "أ خ ذ",
+      "near": ["prendre"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "bal",
+      "text": "بَلْ",
+      "transliteration": "bal",
+      "meaning": "au contraire, bien plutôt",
+      "type": "outil",
+      "count": 127,
+      "root": null,
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ahl",
+      "text": "أَهْل",
+      "transliteration": "ahl",
+      "meaning": "les gens de, la famille",
+      "type": "nom",
+      "count": 127,
+      "root": "أ ه ل",
+      "near": ["gens"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ittakhadha",
+      "text": "اتَّخَذَ",
+      "transliteration": "ittaḫaḏa",
+      "meaning": "il a pris pour, il a adopté",
+      "type": "verbe",
+      "count": 124,
+      "root": "أ خ ذ",
+      "near": ["prendre"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "abada",
+      "text": "عَبَدَ",
+      "transliteration": "ʿabada",
+      "meaning": "il a adoré",
+      "type": "verbe",
+      "count": 122,
+      "root": "ع ب د",
+      "near": ["adorer"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "yad",
+      "text": "يَد",
+      "transliteration": "yad",
+      "meaning": "une main",
+      "type": "nom",
+      "count": 120,
+      "root": "ي د ي",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "mubin",
+      "text": "مُبِين",
+      "transliteration": "mubīn",
+      "meaning": "clair, évident",
+      "type": "adjectif",
+      "count": 119,
+      "root": "ب ي ن",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "rahim",
+      "text": "رَحِيم",
+      "transliteration": "raḥīm",
+      "meaning": "très miséricordieux",
+      "type": "adjectif",
+      "count": 116,
+      "root": "ر ح م",
+      "near": ["pardon"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dunya",
+      "text": "دُنْيَا",
+      "transliteration": "dunyā",
+      "meaning": "ce monde, la vie d’ici-bas",
+      "type": "nom",
+      "count": 115,
+      "root": "د ن و",
+      "near": ["monde"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "rahma",
+      "text": "رَحْمَة",
+      "transliteration": "raḥma",
+      "meaning": "une miséricorde",
+      "type": "nom",
+      "count": 114,
+      "root": "ر ح م",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "zalama",
+      "text": "ظَلَمَ",
+      "transliteration": "ẓalama",
+      "meaning": "il a été injuste",
+      "type": "verbe",
+      "count": 110,
+      "root": "ظ ل م",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "azim",
+      "text": "عَظِيم",
+      "transliteration": "ʿaẓīm",
+      "meaning": "immense",
+      "type": "adjectif",
+      "count": 107,
+      "root": "ع ظ م",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "saala",
+      "text": "سَأَلَ",
+      "transliteration": "saʾala",
+      "meaning": "il a demandé, il a interrogé",
+      "type": "verbe",
+      "count": 106,
+      "root": "س أ ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "wajada",
+      "text": "وَجَدَ",
+      "transliteration": "waǧada",
+      "meaning": "il a trouvé",
+      "type": "verbe",
+      "count": 106,
+      "root": "و ج د",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ilm",
+      "text": "عِلْم",
+      "transliteration": "ʿilm",
+      "meaning": "un savoir, une science",
+      "type": "nom",
+      "count": 105,
+      "root": "ع ل م",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ajr",
+      "text": "أَجْر",
+      "transliteration": "aǧr",
+      "meaning": "une récompense",
+      "type": "nom",
+      "count": 105,
+      "root": "أ ج ر",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "lan",
+      "text": "لَنْ",
+      "transliteration": "lan",
+      "meaning": "ne… pas (au futur)",
+      "type": "outil",
+      "count": 104,
+      "root": null,
+      "near": ["neg"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "aziz",
+      "text": "عَزِيز",
+      "transliteration": "ʿazīz",
+      "meaning": "puissant",
+      "type": "adjectif",
+      "count": 101,
+      "root": "ع ز ز",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "akhraja",
+      "text": "أَخْرَجَ",
+      "transliteration": "aḫraǧa",
+      "meaning": "il a fait sortir",
+      "type": "verbe",
+      "count": 99,
+      "root": "خ ر ج",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hakim",
+      "text": "حَكِيم",
+      "transliteration": "ḥakīm",
+      "meaning": "sage",
+      "type": "adjectif",
+      "count": 97,
+      "root": "ح ك م",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "akala",
+      "text": "أَكَلَ",
+      "transliteration": "akala",
+      "meaning": "il a mangé",
+      "type": "verbe",
+      "count": 93,
+      "root": "أ ك ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hal",
+      "text": "هَلْ",
+      "transliteration": "hal",
+      "meaning": "est-ce que ?",
+      "type": "outil",
+      "count": 93,
+      "root": null,
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "din",
+      "text": "دِين",
+      "transliteration": "dīn",
+      "meaning": "une religion ; la rétribution",
+      "type": "nom",
+      "count": 92,
+      "root": "د ي ن",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "qawl",
+      "text": "قَوْل",
+      "transliteration": "qawl",
+      "meaning": "une parole",
+      "type": "nom",
+      "count": 92,
+      "root": "ق و ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ghafur",
+      "text": "غَفُور",
+      "transliteration": "ġafūr",
+      "meaning": "qui pardonne beaucoup",
+      "type": "adjectif",
+      "count": 91,
+      "root": "غ ف ر",
+      "near": ["pardon"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "laysa",
+      "text": "لَيْسَ",
+      "transliteration": "laysa",
+      "meaning": "il n’est pas",
+      "type": "verbe",
+      "count": 89,
+      "root": "ل ي س",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "shaytan",
+      "text": "شَيْطَان",
+      "transliteration": "šayṭān",
+      "meaning": "un diable, un démon",
+      "type": "nom",
+      "count": 88,
+      "root": "ش ط ن",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "mathal",
+      "text": "مَثَل",
+      "transliteration": "maṯal",
+      "meaning": "un exemple, une parabole",
+      "type": "nom",
+      "count": 88,
+      "root": "م ث ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "faala",
+      "text": "فَعَلَ",
+      "transliteration": "faʿala",
+      "meaning": "il a fait",
+      "type": "verbe",
+      "count": 88,
+      "root": "ف ع ل",
+      "near": ["faire"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "malak",
+      "text": "مَلَك",
+      "transliteration": "malak",
+      "meaning": "un ange",
+      "type": "nom",
+      "count": 88,
+      "root": "م ل ك",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nazara",
+      "text": "نَظَرَ",
+      "transliteration": "naẓara",
+      "meaning": "il a regardé",
+      "type": "verbe",
+      "count": 87,
+      "root": "ن ظ ر",
+      "near": ["voir"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "wali",
+      "text": "وَلِيّ",
+      "transliteration": "waliyy",
+      "meaning": "un allié, un protecteur",
+      "type": "nom",
+      "count": 86,
+      "root": "و ل ي",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "mal",
+      "text": "مَال",
+      "transliteration": "māl",
+      "meaning": "des biens, une fortune",
+      "type": "nom",
+      "count": 86,
+      "root": "م و ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dhakara",
+      "text": "ذَكَرَ",
+      "transliteration": "ḏakara",
+      "meaning": "il a mentionné, il s’est rappelé",
+      "type": "verbe",
+      "count": 84,
+      "root": "ذ ك ر",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "fadl",
+      "text": "فَضْل",
+      "transliteration": "faḍl",
+      "meaning": "une faveur, une grâce",
+      "type": "nom",
+      "count": 84,
+      "root": "ف ض ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "layl",
+      "text": "لَيْل",
+      "transliteration": "layl",
+      "meaning": "la nuit",
+      "type": "nom",
+      "count": 84,
+      "root": "ل ي ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "salat",
+      "text": "صَلَاة",
+      "transliteration": "ṣalāt",
+      "meaning": "la prière",
+      "type": "nom",
+      "count": 83,
+      "root": "ص ل و",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "kayfa",
+      "text": "كَيْفَ",
+      "transliteration": "kayfa",
+      "meaning": "comment",
+      "type": "outil",
+      "count": 83,
+      "root": "ك ي ف",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "khafa",
+      "text": "خَافَ",
+      "transliteration": "ḫāfa",
+      "meaning": "il a eu peur",
+      "type": "verbe",
+      "count": 83,
+      "root": "خ و ف",
+      "near": ["craindre"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "awwal",
+      "text": "أَوَّل",
+      "transliteration": "awwal",
+      "meaning": "premier",
+      "type": "adjectif",
+      "count": 82,
+      "root": "أ و ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "samia",
+      "text": "سَمِعَ",
+      "transliteration": "samiʿa",
+      "meaning": "il a entendu",
+      "type": "verbe",
+      "count": 78,
+      "root": "س م ع",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "jahannam",
+      "text": "جَهَنَّم",
+      "transliteration": "ǧahannam",
+      "meaning": "la Géhenne, l’enfer",
+      "type": "nom",
+      "count": 77,
+      "root": null,
+      "near": ["enfer"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "hayat",
+      "text": "حَيَاة",
+      "transliteration": "ḥayāt",
+      "meaning": "la vie",
+      "type": "nom",
+      "count": 76,
+      "root": "ح ي ي",
+      "near": ["monde"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dhikr",
+      "text": "ذِكْر",
+      "transliteration": "ḏikr",
+      "meaning": "un rappel",
+      "type": "nom",
+      "count": 76,
+      "root": "ذ ك ر",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dakhala",
+      "text": "دَخَلَ",
+      "transliteration": "daḫala",
+      "meaning": "il est entré",
+      "type": "verbe",
+      "count": 76,
+      "root": "د خ ل",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "nabi",
+      "text": "نَبِيّ",
+      "transliteration": "nabiyy",
+      "meaning": "un prophète",
+      "type": "nom",
+      "count": 75,
+      "root": "ن ب أ",
+      "near": ["prophete"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "salih",
+      "text": "صَالِح",
+      "transliteration": "ṣāliḥ",
+      "meaning": "vertueux, bon",
+      "type": "adjectif",
+      "count": 74,
+      "root": "ص ل ح",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ahad",
+      "text": "أَحَد",
+      "transliteration": "aḥad",
+      "meaning": "un, unique ; quelqu’un",
+      "type": "nom",
+      "count": 74,
+      "root": "أ ح د",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "alam",
+      "text": "عَالَم",
+      "transliteration": "ʿālam",
+      "meaning": "un monde, un univers",
+      "type": "nom",
+      "count": 73,
+      "root": "ع ل م",
+      "near": ["monde"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "insan",
+      "text": "إِنْسَان",
+      "transliteration": "insān",
+      "meaning": "l’être humain",
+      "type": "nom",
+      "count": 71,
+      "root": "أ ن س",
+      "near": ["gens"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "quran",
+      "text": "قُرْآن",
+      "transliteration": "qurʾān",
+      "meaning": "le Coran, une récitation",
+      "type": "nom",
+      "count": 70,
+      "root": "ق ر أ",
+      "near": ["livre"],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "ghafara",
+      "text": "غَفَرَ",
+      "transliteration": "ġafara",
+      "meaning": "il a pardonné",
+      "type": "verbe",
+      "count": 65,
+      "root": "غ ف ر",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    },
+    {
+      "id": "salihat",
+      "text": "صَالِحَات",
+      "transliteration": "ṣāliḥāt",
+      "meaning": "les bonnes œuvres",
+      "type": "nom",
+      "count": 62,
+      "root": "ص ل ح",
+      "near": [],
+      "licence": {
+        "name": "Licence du projet (à définir)",
+        "status": "à valider"
+      },
+      "validation": {
+        "status": "à valider",
+        "reviewedBy": null,
+        "date": null
+      }
+    }
+  ]
+}

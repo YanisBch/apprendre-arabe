@@ -4,7 +4,10 @@ import data from '../data/words.json';
 
 /** @typedef {typeof data.words[number]} Word */
 
-/** Tous les mots, du niveau 1 (2 à 3 lettres) au niveau 2 (4 à 5 lettres). */
+/**
+ * Tous les mots, dans l'ordre de la lecture guidée : niveau 1 (2 à 3 lettres),
+ * niveau 2 (4 lettres), niveau 3 (5 lettres et plus).
+ */
 export const words = data.words;
 
 /** Identifiants de tous les mots. */

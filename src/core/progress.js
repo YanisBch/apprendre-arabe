@@ -17,6 +17,8 @@
 // l'état de maîtrise, voir wordMastery.js).
 // v10 : le journal d'activité compte les leçons terminées par jour (série de jours d'affilée,
 // voir streak.js) ; aucun nouveau champ à la racine.
+// v11 : s'y ajoute la collection `meaning` (sens des mots, des morceaux collés et des versets,
+// module « Comprendre », voir comprehension.js).
 // Chaque élément suivi a le même état de répétition espacée (voir spacedRepetition.js).
 // Toutes les fonctions sont pures : elles renvoient un nouvel objet
 // au lieu de modifier celui qu'on leur passe.
@@ -30,7 +32,7 @@ import { appendEvent, getWordHistory, vocabularyKey } from './wordMastery.js';
  * À incrémenter à chaque changement de format, en ajoutant une migration
  * dans migrations.js.
  */
-export const PROGRESS_VERSION = 10;
+export const PROGRESS_VERSION = 11;
 
 /** Collections suivies dans la progression. */
 export const COLLECTIONS = ['letters', 'harakat', 'words', 'grammar'];
@@ -45,11 +47,15 @@ export const IRAB_COLLECTION = 'irab';
 /** Collection ajoutée en v8 : versets (carnet de révision, répétition espacée). */
 export const VERSES_COLLECTION = 'verses';
 
+/** Collection ajoutée en v11 : sens des mots et des versets (module « Comprendre »). */
+export const MEANING_COLLECTION = 'meaning';
+
 export const ALL_COLLECTIONS = [
   ...COLLECTIONS,
   ...BASICS_COLLECTIONS,
   IRAB_COLLECTION,
   VERSES_COLLECTION,
+  MEANING_COLLECTION,
 ];
 
 /** Vitesses de lecture proposées pour l'audio (v5). */
@@ -64,7 +70,7 @@ export const MIN_LETTERS_FOR_EXERCISES = 4;
 /**
  * @typedef {import('./spacedRepetition.js').LetterState} ItemState
  * @typedef {ItemState} LetterState
- * @typedef {'letters' | 'harakat' | 'words' | 'grammar' | 'sunMoon' | 'soundPairs' | 'irab' | 'verses'} Collection
+ * @typedef {'letters' | 'harakat' | 'words' | 'grammar' | 'sunMoon' | 'soundPairs' | 'irab' | 'verses' | 'meaning'} Collection
  * @typedef {{
  *   version: number,
  *   letters: Record<string, ItemState>,
@@ -75,6 +81,7 @@ export const MIN_LETTERS_FOR_EXERCISES = 4;
  *   soundPairs: Record<string, ItemState>,
  *   irab: Record<string, ItemState>,
  *   verses: Record<string, ItemState>,
+ *   meaning: Record<string, ItemState>,
  *   activity: import('./activity.js').Activity,
  *   pathway: Pathway,
  *   mistakes: import('./mistakes.js').Mistakes,
@@ -110,6 +117,7 @@ export function createEmptyProgress() {
     soundPairs: {},
     irab: {},
     verses: {},
+    meaning: {},
     pathway: createEmptyPathway(),
     mistakes: {},
     notes: {},

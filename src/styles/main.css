@@ -1975,3 +1975,123 @@ kbd {
   font-weight: 700;
   color: var(--primary);
 }
+
+/* ---------- v12 : Comprendre ---------- */
+.meaning-word {
+  margin: 0;
+  font-size: 3.5rem;
+}
+
+.meaning-word .segment.is-current {
+  color: var(--primary);
+}
+
+.meaning-french {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.surah-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.surah-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.surah-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.surah-list a > span:first-child {
+  display: grid;
+}
+
+.surah-list-ar {
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: var(--primary);
+}
+
+.surah-count[data-done='true'] {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.lexicon-list li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.lexicon-status {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.lexicon-list li[data-status='learning'] .lexicon-status {
+  color: var(--learning);
+}
+
+.lexicon-list li[data-status='mastered'] .lexicon-status {
+  color: var(--success);
+}
+
+.surah-verses {
+  margin-top: var(--gap);
+}
+
+/* Mot à mot : l'arabe, sa lecture et son sens, de droite à gauche. */
+.interlinear {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.1rem;
+  padding: 0;
+  margin: 0 0 1rem;
+  list-style: none;
+}
+
+.interlinear li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 9rem;
+  text-align: center;
+}
+
+.interlinear-ar {
+  font-size: 2.1rem;
+  line-height: 2.1;
+  white-space: nowrap;
+}
+
+.interlinear-fr {
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.verse-meaning {
+  font-weight: 700;
+}
+
+.verse-note {
+  margin: 0;
+}
+
+.reveal {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}

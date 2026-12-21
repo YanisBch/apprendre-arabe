@@ -114,7 +114,7 @@ describe('chargement et sauvegarde en v10', () => {
   it('v9 : réenregistrée en v10, elle est relue sans nouvelle migration', () => {
     const storage = memoryStorage({ [STORAGE_KEY]: V9_RAW });
     saveProgress(loadProgress(storage), storage);
-    expect(loadProgress(storage).version).toBe(10);
+    expect(loadProgress(storage).version).toBe(PROGRESS_VERSION); // v11 : version actuelle
     expect(Object.keys(storage.data).sort()).toEqual([migrationBackupKey(9), STORAGE_KEY].sort());
   });
 

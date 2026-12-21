@@ -24,6 +24,8 @@ export const MARK_OPTIONS = [
   ['shadda', 'fatha'],
   ['shadda', 'damma'],
   ['shadda', 'kasra'],
+  // v11 : shadda et tanwīn (šarrun, ḥaqqun).
+  ['shadda', 'dammatan'],
   ['fathatan'],
   ['dammatan'],
   ['kasratan'],

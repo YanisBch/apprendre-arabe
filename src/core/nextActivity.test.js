@@ -155,7 +155,7 @@ describe('nextActivity', () => {
   it('tout est acquis : révision de l’étape qui a le plus d’éléments à réviser', () => {
     const progress = applyPlacement(
       build({ words: [[ids('mots').slice(0, 3), 2, true]] }),
-      ['lettres', 'voyelles', 'mots', 'regles', 'grammaire'],
+      ['lettres', 'voyelles', 'mots', 'regles', 'grammaire', 'mots_coran'],
       NOW,
     );
     expect(next(progress)).toMatchObject({
@@ -168,7 +168,7 @@ describe('nextActivity', () => {
   it('tout est acquis et rien à réviser : tout est à jour', () => {
     const progress = applyPlacement(
       createEmptyProgress(),
-      ['lettres', 'voyelles', 'mots', 'regles', 'grammaire'],
+      ['lettres', 'voyelles', 'mots', 'regles', 'grammaire', 'mots_coran'],
       NOW,
     );
     expect(next(progress)).toEqual({
@@ -182,7 +182,7 @@ describe('nextActivity', () => {
   it('n’ouvre jamais une étape bientôt disponible', () => {
     const progress = applyPlacement(
       createEmptyProgress(),
-      ['lettres', 'voyelles', 'mots', 'regles', 'grammaire'],
+      ['lettres', 'voyelles', 'mots', 'regles', 'grammaire', 'mots_coran'],
       NOW,
     );
     expect(next(progress).stepId).not.toBe('versets');
